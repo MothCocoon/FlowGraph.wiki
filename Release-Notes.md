@@ -25,7 +25,8 @@ This set of changes attempts to provide generic support for networked projects, 
 * Changing inputs/outputs of the Flow Node blueprint isn't reflected in opened Flow Graphs.
 * Optimized obtaining Flow Node blueprints by editor's Palette.
 * Fixed Clang compilation. Fixed compilation with unity disabled. (submitted by sturcotte06)
-* Solved filename conflicts with Dungeon Architect plugin which caused compilation errors. Make sure you updated the Dungeon Architect plugin to the newest version.
+* Fixed a few compilation warnings. (submitted by moadib)
+* Solved filename conflicts with Dungeon Architect plugin which caused compilation errors. Make sure you updated the Dungeon Architect plugin to the latest version.
 * Removed links to the Flow discord server in plugin's SupportURL and ReadMe.
 
 ## API changes
