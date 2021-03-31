@@ -18,6 +18,7 @@ This set of changes attempts to provide generic support for networked projects, 
 * Initial support for loading/saving instanced Flow Graphs. (#15) - todo!
 
 ## Other features
+* Added methods for adding/removing Identity Tags (in Flow Component) during gameplay. These methods update the Flow Component Registry in Flow Subsystem.
 * Owner of the Root Flow instance is now passed to all dependent Flow Asset instances. Makes it possible to obtain a reference to the Root Flow owner. By default is Flow World Settings actor, but it might any other object that created Root Flow. i.e Player Controller. (submitted by sturcotte06)
 * Added InitializeInstance function to Flow Node. It's called just after creating the node instance while initializing the Flow Asset instance. This happens before executing the graph, only called during gameplay. (proposed by sturcotte06)
 * Implemented IsDataValid function in the UFlowAsset, so it would return validation result of Flow Nodes. (submitted by sturcotte06)
@@ -26,7 +27,7 @@ This set of changes attempts to provide generic support for networked projects, 
 * Changing inputs/outputs of the Flow Node blueprint isn't reflected in opened Flow Graphs.
 * Optimized obtaining Flow Node blueprints by editor's Palette.
 * Fixed Clang compilation. Fixed compilation with unity disabled. (submitted by sturcotte06)
-* Fixed a few compilation warnings. (submitted by moadib)
+* Fixed a few compilation issues. (submitted by moadib)
 * Solved filename conflicts with Dungeon Architect plugin which caused compilation errors. Make sure you updated the Dungeon Architect plugin to the latest version.
 * Removed links to the Flow discord server in plugin's SupportURL and ReadMe.
 
