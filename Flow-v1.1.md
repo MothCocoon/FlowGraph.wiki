@@ -4,10 +4,10 @@ Check [Roadmap](https://github.com/MothCocoon/FlowGraph/projects/1) board for al
 This release addresses the first wave of feedback I'm receiving from early adopters.
 This is gonna be the first version of the plugin released on the Marketplace.
 
-## Blueprint features
+## Blueprint-specific features
 * Flow Components marked as blueprintable, so people could extend it freely.
 * Exposed Flow Subsystem functions and delegates to blueprints. This exposes obtaining references to actors in the world containing Flow Component with valid Identity Tag.
-* Added methods to get active Flows and Flow Nodes. It allows for creating custom debug UI.
+* Exposed methods to get active Flows and Flow Nodes. It allows for creating custom debug UI.
 * Generate Pin Name dropdown on Trigger Output node. (#10) - todo!
 
 ## Generic multiplayer support - entirely new!
@@ -36,7 +36,7 @@ This set of changes attempts to provide generic support for networked projects, 
 
 ## API changes
 * Flow Node blueprints no longer use custom "Category" property from the Flow Node class. You need to set the category again, from now on we use the "Blueprint Category" property in Class Details.
-* A few nodes now use a Gameplay Tag Container instead of a single Gameplay Tag. Your code might need to be updated if you inherited after any of these classes: UFlowComponent, UFlowNode_ComponentObserver, UFlowNode_NotifyActor, UFlowNode_NotifyFromActor.
+* A few nodes now use a Gameplay Tag Container instead of a single Gameplay Tag. Your code might need to be updated if you have a class inheriting after: UFlowComponent, UFlowNode_ComponentObserver, UFlowNode_NotifyActor, UFlowNode_NotifyFromActor.
 * Custom Event node has been renamed to Custom Input node. It should fix the confusion caused by the previous name. Now we have pair of nodes working with custom pins on the SubGraph node: Custom Input and Custom Output.
 * If you changed anything in the Flow Editor settings, you need to perform a manual fixup. This class has been renamed to the FlowGraphSettings (as part of fixing filename conflict with Dungeon Architect). You need to edit your DefaultEditor.ini and change the old section name "[/Script/FlowEditor.FlowEditorSettings]" to "[/Script/FlowEditor.FlowGraphSettings]".
 * Two delegates in Flow Subystem became dynamic (exposed to blueprint): OnComponentRegistered and OnComponentUnregistered. You might need to add UFUNCTION() above your methods bound to these delegates in C++.
