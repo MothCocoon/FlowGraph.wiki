@@ -45,6 +45,8 @@ This set of changes attempts to provide generic support for networked projects, 
 * GetComponents method in Flow Subsystem now returns TSet instead of TArray. Actually, there was no advantage of using TArray here, since we can't rely on the order of elements returned from the component registry.
 * TemplateAsset property in FlowAsset is now private. Use GetTemplateAsset method, if you need to access it.
 
+
+
 # Flow v1.0 <a name="1.0"></a>
 The first publicly released version of the plugin!
 This version is available from UE 4.22 to UE 4.26. Example content is available for 4.26 only.
