@@ -1,4 +1,6 @@
-# Flow v1.1 - the next update, planned tasks might change
+The (Roadmap)[https://github.com/MothCocoon/FlowGraph/projects/1] board is frequently updated to give you a nice overview of what is planned in the near and distant future.
+
+# Flow v1.1 (upcoming)
 This release addresses the first wave of feedback I'm receiving from early adopters.
 This is gonna be the first version of the plugin released on the Marketplace.
 
@@ -38,3 +40,30 @@ This set of changes attempts to provide generic support for networked projects, 
 * Two delegates in Flow Subystem became dynamic (exposed to blueprint): OnComponentRegistered and OnComponentUnregistered. You might need to add UFUNCTION() above your methods bound to these delegates in C++.
 * GetComponents method in Flow Subsystem now returns TSet instead of TArray. Actually, there was no advantage of using TArray here, since we can't rely on the order of elements returned from the component registry.
 * TemplateAsset property in FlowAsset is now private. Use GetTemplateAsset method, if you need to access it.
+
+# Flow v1.0
+The first publicly released version of the plugin!
+This version is available from UE 4.22 to UE 4.26. Example content is available for 4.26 only.
+
+## Flow Graph
+* Flow Graph is a custom visual scripting system in which a single node (FlowNode) represents UObject, while a blueprint node (K2Node) represents UFunction.
+* Unlike blueprints, Flow Node is async/latent by design. Active nodes usually subscribe to delegates, so they can react to events by triggering output pins (or whatever you choose to).
+* Its concept is described in this (24-minute in-depth presentation)[https://www.youtube.com/watch?v=Rj76JP1f-I4].
+
+## Flow Subsystem
+* Flow Subsystem is a runtime (programming subsystem)[https://docs.unrealengine.com/en-US/ProgrammingAndScripting/Subsystems/index.html].
+* It manages the lifetime of Flow Assets that contain Flow Graph (and its Flow Nodes). In other words, the Flow Subsystem creates instances of Flow Assets.
+* Flow World Settings provides a method to automatically instantiate Flow Asset assigned to the persistent level. The new toolbar in the main editor window is used to assign this asset to the Flow World Settings. You have to set Flow World Settings as your World Settings class in Project Settings.
+* Flow Subsystem allows instantiating Flow Assets from any script in the game by calling StartRootFlow method. Conceptually, it's like you could instantiate your own Level Blueprint from anywhere - a graph controlling events in the level, but not part of any actor or component.
+
+## Flow Component Registry
+* Instantiated Flow Asset isn't part of the world, and it doesn't allow to reference level actors like Level Blueprints. How do we access actors then? Every actor you want to access in Flow Graph needs to have a simple Flow Component (part of the plugin). Every Flow Component in the world is registered on BeginPlay to the Flow Subsystem. 
+* This what I call the "Flow Component Registry". This registry is a map of all Flow Components existing in loaded levels and spawned actors.
+* It exposes methods to quickly obtain references to Flow Components existing in the world, identified by Identity Tags - a Gameplay Tag container included in Flow Component. Since you can get components, you can easily get an actor that owns a given component.
+* It's possible to access Flow Component Registry in Flow Subsystem from any script. It's a cheap way of getting actor references because it filters out optimized TMap instead of iterating all actors in the world every time (like GetAllActorsOfClass method).
+
+## Things not included
+There are few things I described in that 24-minute presentation, but they're not part of the plugin.
+* Variables support. Adding variables to assets and passing values to nodes. This is a core blueprint feature that I'd like to implement in some way in Flow Asset. It's not a trivial thing to do. I don't know when this would be done.
+* You won't find any game-specific systems in the Flow plugin, like quest system or dialogue system. The fundamental idea of this plugin is to provide you an excellent framework for building your project-specific system. I might only provide some examples in the future. This would be added to the separate (FlowSamples)[https://github.com/MothCocoon/FlowSamples] repository.
+* FactsDB isn't implemented, but I have task for implementing something similar (a generic UFlowRegistry)[https://github.com/MothCocoon/FlowGraph/issues/25]. 
