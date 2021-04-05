@@ -1,6 +1,9 @@
 The first publicly released version of the plugin!
 
 This version is available from UE 4.22 to UE 4.26. Example content is available for 4.26 only.
+* [UE 4.26](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.0-4.26)
+* [UE 4.26](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.0-4.26)
+* [UE 4.26](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.0-4.26)
 
 ## Flow Graph
 * `Flow Graph` is a custom visual scripting system in which a single node (`FlowNode`) represents UObject, while a blueprint node (K2Node) represents UFunction.
