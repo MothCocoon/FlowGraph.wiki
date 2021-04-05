@@ -34,7 +34,7 @@ This set of changes attempts to provide generic support for networked projects, 
 ## Root Flow
 Root Flow is Flow Asset instanced by an object outside of Flow System, i.e. World Settings or Player Controller. This Root Flow can create child Flow Assets in runtime by using `SubGraph` node. This plugin release adds more flexibility in managing Root Flows.
 * Added `StartRootFlow()` and `StartRootFlow()` methods to the Flow Component, so it's possible to reduce boilerplate code in actor classes.
-* You can now specify on Flow Component, should it start RootFlow on BeginPlay? If not, you can freely script when it would be started.
+* You can now specify on Flow Component, should it start RootFlow on `BeginPlay`? If not, you can freely script when it would be started.
 * You can now specify on Flow Component, under which Net Mode would be allowed to start RootFlow? Single-player only (Standalone), Server-only, Authority (both single-player and server), Client-only, Any Mode. Change it by selecting the appropriate `RootFlowMode`.
 * Flow Toolbar (available above the main editor viewport) isn't tied to AFlowWorldSettings class anymore. It works with Flow Component which needs to be a part of your `AWorldSettings` class.
 * Added comments in code to clarify what is the `Owner` of the Root Flow instance. It's any object passed as parameter of `UFlowSubsystem::StartRootFlow()`. Typically it would be an object that called this method.
