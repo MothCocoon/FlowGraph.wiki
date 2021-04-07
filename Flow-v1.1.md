@@ -26,14 +26,17 @@ It includes pull requests from the community: BorMor (Sergey Vikhirev), moadib (
 
 ## Flow Component
 * Flow Components marked as blueprintable, so people could extend it freely.
-* Exposed Flow Subsystem functions and delegates to blueprints. This exposes obtaining references to actors in the world containing Flow Component with valid Identity Tag.
 * Added methods for adding/removing `IdentityTags` (in Flow Component) during gameplay. These methods update the Flow Component Registry in Flow Subsystem.
+* Exposed Flow Subsystem functions and delegates to blueprints. This exposes obtaining references to actors in the world containing Flow Component with valid Identity Tag.
+* `GetComponents()` method in Flow Subsystem now returns TSet instead of TArray. Actually, there was no advantage of using TArray here, since we can't rely on the order of elements returned from the component registry.
+* Two delegates in Flow Subystem became dynamic (exposed to blueprint): `OnComponentRegistered()` and `OnComponentUnregistered()`. You might need to add UFUNCTION() above your methods bound to these delegates in C++.
 
 ## Generic multiplayer support - entirely new!
-This set of changes attempts to provide generic support for networked projects, in order to minimize the need to modify the plugin's code. It's tricky to figure out what this generic behavior should be. Great thanks to developers know as sturcotte06 and dean which helped to clarify that. 
+This set of changes attempts to provide generic support for networked projects, in order to minimize the need to modify the plugin's code. It's tricky to figure out what this generic behavior should be.
 * By default, Flow Subsystem is created on clients. This allows to access the `Flow Component Registry` - an optimized way to find "event actors" in the world. It's also possible to instantiate client-only Flow Graphs. You can disable Flow Subsystem on clients by changing `bCreateFlowSubsystemOnClients` flag in Flow Settings (Flow section in Project Settings).
-* By default, the Flow asset assigned to the world (via Flow Toolbar above the main viewport) isn't instantiated on clients. This kind of Flow usually contains gameplay-critical logic, which should exist only on the server. If you need to call some code there on the client, I would recommend handling it inside a specific Flow Node. However, you can change it by selecting another `RootFlowMode" on the Flow Component in World Settings.
-* Added generic support for replicating `NotifyTags` in Flow Component. This way designers can script custom multiplayer logic in their actors. (#8) - todo!
+* By default, the Flow asset assigned to the world (via Flow Toolbar above the main viewport) isn't instantiated on clients. This kind of Flow usually contains gameplay-critical logic (i.e. quests), which should exist only on the server. If you need to call some code there on the client, I would recommend handling it inside a specific Flow Node. However, you can change it by selecting another `RootFlowMode" on the Flow Component in World Settings.
+* Added network replication of `IdentityTags` in Flow Component.
+* Added network replication of `NotifyTags` in Flow Component. This way designers can script custom multiplayer logic in their actors.
 
 ## Root Flow
 Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e. World Settings or Player Controller. This Root Flow can create child Flow Assets in runtime by using the `SubGraph` node. This plugin release adds more flexibility in managing Root Flows.
@@ -43,6 +46,7 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 * Flow Toolbar (available above the main editor viewport) isn't tied to AFlowWorldSettings class anymore. It works with the Flow Component which needs to be a part of your `AWorldSettings` class.
 * Added comments in code to clarify what is the `Owner` of the Root Flow instance. It's any object passed as parameter of `UFlowSubsystem::StartRootFlow()`. Typically it would be an object that called this method, i.e. Flow Component.
 * `Owner` of the Root Flow instance is now passed to all dependent Flow Asset instances, for easier access. (submitted by sturcotte06)
+* Removed `FlowAsset` input argument from `UFlowSubsystem::FinishRootFlow()` method, it was redundant.
 
 ## Fixes
 * Fixed Clang compilation. Fixed compilation with unity disabled. (submitted by sturcotte06)
@@ -52,7 +56,4 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 
 ## API changes
 * If you changed anything in the Flow Editor settings, you need to perform a manual fixup. This class has been renamed to the FlowGraphSettings (as part of fixing filename conflict with Dungeon Architect). You need to edit your DefaultEditor.ini and change the old section name `[/Script/FlowEditor.FlowEditorSettings]` to `[/Script/FlowEditor.FlowGraphSettings]`.
-* Two delegates in Flow Subystem became dynamic (exposed to blueprint): `OnComponentRegistered()` and `OnComponentUnregistered()`. You might need to add UFUNCTION() above your methods bound to these delegates in C++.
-* `GetComponents()` method in Flow Subsystem now returns TSet instead of TArray. Actually, there was no advantage of using TArray here, since we can't rely on the order of elements returned from the component registry.
 * `TemplateAsset` property in FlowAsset is now private. Use `GetTemplateAsset()` method, if you need to access it.
-* Removed `FlowAsset` input argument from `UFlowSubsystem::FinishRootFlow()` method, it was redundant.
