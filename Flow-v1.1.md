@@ -5,7 +5,11 @@ This release addresses the first wave of feedback I'm receiving from early adopt
 
 It includes pull requests from the community: BorMor (Sergey Vikhirev), moadib (Marat Yakupov), sturcotte06.
 
+## Serialization out of the box - entirely new!
+* Initial support for loading/saving instanced Flow Graphs. (#15) - todo!
+
 ## Specific Flow Nodes
+* New node: `MultiGate` node which replicates blueprint node of the same. (submitted by BorMor)
 * Nodes based on `UFlowNode_ComponentObserver` class can be set to work indefinitely, i.e. On Trigger Enter node would continue to work after player entered trigger once. The node would trigger the `Success` output pin every time player entered the trigger. Obviously, a node can be stopped anytime by calling the `Stop` input pin. If you have any custom Component Observer nodes, you just need to change a single function call in order to use new options. Replace `TriggerOutput(TEXT("Success"), true)` with `OnEventReceived()`.
 * A few nodes now use a Gameplay Tag Container instead of a single Gameplay Tag. So now we have an `IdentityTags` container instead of a single `IdentityTag`. And `NotifyTags` container instead of a single `NotifyTag`. Changed nodes are: `UFlowNode_ComponentObserver`, `UFlowNode_NotifyActor`, `UFlowNode_NotifyFromActor`. Your code might need to be updated if you have a class inheriting after any of these node classes. (partially implemented by moadib)
 * `CustomEvent` node has been renamed to the `CustomInput`. It should fix the confusion caused by the previous name. Now we have pair of nodes working with custom pins on the `SubGraph` node: `CustomInput` and `CustomOutput`.
@@ -15,7 +19,7 @@ It includes pull requests from the community: BorMor (Sergey Vikhirev), moadib (
 * API change. Flow Node blueprints no longer use the custom "Category" property from the Flow Node class. You need to set the category again, from now on we use the `Blueprint Category` property in Class Details.
 * Generate Pin Name dropdown on Trigger Output node. (#10) - todo!
 * Added `InitializeInstance` function to Flow Node. It's called just after creating the node instance while initializing the Flow Asset instance. This happens before executing the graph, only called during gameplay. (proposed by sturcotte06)
-* Implemented `IsDataValid` function in the UFlowAsset, so it would return the validation result of Flow Nodes. (submitted by sturcotte06)
+* Implemented `IsDataValid()` method in the UFlowAsset, so it would return the validation result of Flow Nodes. (submitted by sturcotte06)
 * Exposed methods to get active Flows and Flow Nodes. It allows for creating custom debug UI.
 * Fixed. Changing inputs/outputs of the Flow Node blueprint isn't reflected in opened Flow Graphs.
 * Fixed. Optimized obtaining Flow Node blueprints by editor's Palette.
@@ -32,16 +36,13 @@ This set of changes attempts to provide generic support for networked projects, 
 * Added generic support for replicating `NotifyTags` in Flow Component. This way designers can script custom multiplayer logic in their actors. (#8) - todo!
 
 ## Root Flow
-Root Flow is Flow Asset instanced by an object outside of Flow System, i.e. World Settings or Player Controller. This Root Flow can create child Flow Assets in runtime by using `SubGraph` node. This plugin release adds more flexibility in managing Root Flows.
+Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e. World Settings or Player Controller. This Root Flow can create child Flow Assets in runtime by using the `SubGraph` node. This plugin release adds more flexibility in managing Root Flows.
 * Added `StartRootFlow()` and `StartRootFlow()` methods to the Flow Component, so it's possible to reduce boilerplate code in actor classes.
 * You can now specify on Flow Component, should it start RootFlow on `BeginPlay`? If not, you can freely script when it would be started.
 * You can now specify on Flow Component, under which Net Mode would be allowed to start RootFlow? Single-player only (Standalone), Server-only, Authority (both single-player and server), Client-only, Any Mode. Change it by selecting the appropriate `RootFlowMode`.
-* Flow Toolbar (available above the main editor viewport) isn't tied to AFlowWorldSettings class anymore. It works with Flow Component which needs to be a part of your `AWorldSettings` class.
-* Added comments in code to clarify what is the `Owner` of the Root Flow instance. It's any object passed as parameter of `UFlowSubsystem::StartRootFlow()`. Typically it would be an object that called this method.
+* Flow Toolbar (available above the main editor viewport) isn't tied to AFlowWorldSettings class anymore. It works with the Flow Component which needs to be a part of your `AWorldSettings` class.
+* Added comments in code to clarify what is the `Owner` of the Root Flow instance. It's any object passed as parameter of `UFlowSubsystem::StartRootFlow()`. Typically it would be an object that called this method, i.e. Flow Component.
 * `Owner` of the Root Flow instance is now passed to all dependent Flow Asset instances, for easier access. (submitted by sturcotte06)
-
-## Serialization out of the box - entirely new!
-* Initial support for loading/saving instanced Flow Graphs. (#15) - todo!
 
 ## Fixes
 * Fixed Clang compilation. Fixed compilation with unity disabled. (submitted by sturcotte06)
