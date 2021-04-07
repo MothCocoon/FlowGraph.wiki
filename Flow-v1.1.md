@@ -52,7 +52,7 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 * Fixed Clang compilation. Fixed compilation with unity disabled. (submitted by sturcotte06)
 * Fixed a few compilation issues. (submitted by moadib)
 * Solved filename conflicts with Dungeon Architect plugin which caused compilation errors. Make sure you updated the Dungeon Architect plugin to the latest version.
-* Removed links to the Flow discord server in plugin's SupportURL and ReadMe.
+* Added permanent invite link to the Flow discord server in plugin's SupportURL and ReadMe.
 
 ## API changes
 * If you changed anything in the Flow Editor settings, you need to perform a manual fixup. This class has been renamed to the FlowGraphSettings (as part of fixing filename conflict with Dungeon Architect). You need to edit your DefaultEditor.ini and change the old section name `[/Script/FlowEditor.FlowEditorSettings]` to `[/Script/FlowEditor.FlowGraphSettings]`.
