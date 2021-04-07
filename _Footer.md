@@ -1,0 +1,1 @@
+Got any questions? Discuss things related to the plugin on the dedicated [Discord server](https://discord.gg/zMtMQ2vUUa).
