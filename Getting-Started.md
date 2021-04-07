@@ -11,6 +11,3 @@ You can include this plugin repository as a dependency of your own Git project. 
 ```
 git submodule add -b 4.26 https://github.com/MothCocoon/FlowGraph.git Plugins/Flow
 ```
-
-Got any questions?
-* Discuss things related to the plugin on the dedicated [Discord server](https://discord.gg/zMtMQ2vUUa).
