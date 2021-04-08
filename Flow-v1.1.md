@@ -46,6 +46,7 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 * Flow Toolbar (available above the main editor viewport) isn't tied to AFlowWorldSettings class anymore. It works with the Flow Component which needs to be a part of your `AWorldSettings` class.
 * Added comments in code to clarify what is the `Owner` of the Root Flow instance. It's any object passed as parameter of `UFlowSubsystem::StartRootFlow()`. Typically it would be an object that called this method, i.e. Flow Component.
 * `Owner` of the Root Flow instance is now passed to all dependent Flow Asset instances, for easier access. (submitted by sturcotte06)
+* Flow Asset is now a blueprint type, so it's possible to create blueprint variables of this type.
 * Removed `FlowAsset` input argument from `UFlowSubsystem::FinishRootFlow()` method, it was redundant.
 
 ## Fixes
