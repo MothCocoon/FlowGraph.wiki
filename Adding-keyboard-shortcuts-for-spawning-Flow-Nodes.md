@@ -8,6 +8,7 @@
 +Node=(Class=FlowNode_Finish Key=F Shift=false Ctrl=false Alt=false)
 +Node=(Class=FlowNode_SubGraph Key=G Shift=false Ctrl=false Alt=false)
 +Node=(Class=FlowNode_Log Key=L Shift=false Ctrl=false Alt=false)
++Node=(Class=FlowNode_ExecutionMultiGate Key=M Shift=false Ctrl=false Alt=false)
 +Node=(Class=FlowNode_NotifyActor Key=N Shift=false Ctrl=false Alt=false)
 +Node=(Class=FlowNode_CustomOutput Key=O Shift=false Ctrl=false Alt=false)
 +Node=(Class=FlowNode_Reroute Key=R Shift=false Ctrl=false Alt=false)
