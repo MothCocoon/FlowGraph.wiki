@@ -1,8 +1,8 @@
 ## Example project
 In Releases, you can find an [example project called Flower](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.0-example), so you can easily check how this plug-in works. It includes
 * Flow plugin
-* additional C++ nodes
-* simple map with a single Flow Graph - which I used to create a video presentation.
+* Additional C++ nodes. Code from this project has been already extracted to the 2nd repository: [FlowSamples](https://github.com/MothCocoon/FlowSamples). This is where I gonna put modules containing example quest/dialogue systems.
+* Simple map with a single Flow Graph - which I used to create a video presentation.
 
 ## Adding Flow plugin to your own project
 1. Unpack plug-in to the Plugins folder in your project folder. If you don't have such a folder yet, simply create it.
