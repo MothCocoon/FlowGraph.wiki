@@ -21,7 +21,7 @@ It includes pull requests from the community: BorMor (Sergey Vikhirev), moadib (
 * Generate Pin Name dropdown on Trigger Output node. (#10) - todo!
 * Added `InitializeInstance` function to Flow Node. It's called just after creating the node instance while initializing the Flow Asset instance. This happens before executing the graph, only called during gameplay. (proposed by sturcotte06)
 * Implemented `IsDataValid()` method in the UFlowAsset, so it would return the validation result of Flow Nodes. (submitted by sturcotte06)
-* Added `GetNodeTitleColor()` method to the `UFlowNode`, so it's possible to have a different color of the node based on custom logic. Node color could even change in runtime!
+* Added `GetNodeTitleColor()` method to the `UFlowNode`, so every node instance can have a different color based on the runtime logic. Node color could even change in runtime!
 * Exposed methods to get active Flows and Flow Nodes. It allows for creating custom debug UI.
 * Fixed. Changing inputs/outputs of the Flow Node blueprint isn't reflected in opened Flow Graphs.
 * Fixed. Optimized obtaining Flow Node blueprints by editor's Palette.
