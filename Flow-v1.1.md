@@ -17,10 +17,11 @@ It includes pull requests from the community: BorMor (Sergey Vikhirev), moadib (
 ## Flow Node
 * Flow Graph editor now displays the description for Flow Node blueprints. Simply type text into the `Blueprint Description` property in Class Details.
 * API change. Flow Node blueprints no longer use the custom "Category" property from the Flow Node class. You need to set the category again, from now on we use the `Blueprint Category` property in Class Details.
-* Exposed `CanUserAddInput` and `CanUserAddOutput` to the blueprint Flow Node. If method is returning True, user will be able to add numbered pins on a node in the graph. See Sequence node for reference.
+* Exposed `CanUserAddInput` and `CanUserAddOutput` to the blueprint Flow Node. If a method is returning True, user will be able to add numbered pins on a node in the graph. See Sequence node for reference.
 * Generate Pin Name dropdown on Trigger Output node. (#10) - todo!
 * Added `InitializeInstance` function to Flow Node. It's called just after creating the node instance while initializing the Flow Asset instance. This happens before executing the graph, only called during gameplay. (proposed by sturcotte06)
 * Implemented `IsDataValid()` method in the UFlowAsset, so it would return the validation result of Flow Nodes. (submitted by sturcotte06)
+* Added `GetNodeTitleColor()` method to the `UFlowNode`, so it's possible to have a different color of the node based on custom logic. Node color could even change in runtime!
 * Exposed methods to get active Flows and Flow Nodes. It allows for creating custom debug UI.
 * Fixed. Changing inputs/outputs of the Flow Node blueprint isn't reflected in opened Flow Graphs.
 * Fixed. Optimized obtaining Flow Node blueprints by editor's Palette.
