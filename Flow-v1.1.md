@@ -17,6 +17,8 @@ It includes pull requests from the community: BorMor (Sergey Vikhirev), moadib (
 ## Flow Node
 * Flow Graph editor now displays the description for Flow Node blueprints. Simply type text into the `Blueprint Description` property in Class Details.
 * API change. Flow Node blueprints no longer use the custom "Category" property from the Flow Node class. You need to set the category again, from now on we use the `Blueprint Category` property in Class Details.
+* API change. Refactored Flow Node pins, now defined as `FFlowPin` struct. Pins now can have tooltips. In the future having this struct might simplifying the implementation of (variable support)[https://github.com/MothCocoon/FlowGraph/issues/20].
+** Blueprint nodes and Flow Assets are automagically updated. C++ nodes need a manual update as defining pins has changed a bit.
 * Exposed `CanUserAddInput` and `CanUserAddOutput` to the blueprint Flow Node. If a method is returning True, user will be able to add numbered pins on a node in the graph. See Sequence node for reference.
 * Generate Pin Name dropdown on Trigger Output node. (#10) - todo!
 * Added `InitializeInstance` function to Flow Node. It's called just after creating the node instance while initializing the Flow Asset instance. This happens before executing the graph, only called during gameplay. (proposed by sturcotte06)
