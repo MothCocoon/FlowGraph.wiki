@@ -14,26 +14,30 @@ It includes pull requests from the community: BorMor (Sergey Vikhirev), moadib (
 * A few nodes now use a Gameplay Tag Container instead of a single Gameplay Tag. So now we have an `IdentityTags` container instead of a single `IdentityTag`. And `NotifyTags` container instead of a single `NotifyTag`. Changed nodes are: `UFlowNode_ComponentObserver`, `UFlowNode_NotifyActor`, `UFlowNode_NotifyFromActor`. Your code might need to be updated if you have a class inheriting after any of these node classes. (partially implemented by moadib)
 * `CustomEvent` node has been renamed to the `CustomInput`. It should fix the confusion caused by the previous name. Now we have pair of nodes working with custom pins on the `SubGraph` node: `CustomInput` and `CustomOutput`.
 
+## Blueprint-specific Flow Node changes
+* Exposed `CanUserAddInput` and `CanUserAddOutput` to the blueprint Flow Node. If a method is returning True, user will be able to add numbered pins on a node in the graph. See Sequence node for reference.
+* Flow Asset editor now reads 'Blueprint Display Name` property. If set, this overrides asset name as... you guessed... displayed name of the Flow Node in the Flow Graph/Asset.
+* Flow Asset editor now displays the description for Flow Node blueprints. Simply type text into the `Blueprint Description` property in Class Details.
+* API change. 'Blueprint Category` property of Flow Node blueprints now overrides the `Category` property from the C++ Flow Node class. This is the way of setting categories for blueprint nodes from now on.
+* Generate Pin Name dropdown on Trigger Output node. (#10) - todo!
+* Exposed methods to get active Flows and Flow Nodes. It allows for creating custom debug UI.
+* Fixed. Changing inputs/outputs of the Flow Node blueprint isn't reflected in opened Flow Graphs.
+* Fixed. Optimized obtaining Flow Node blueprints by editor's Palette.
+* Fixed. Details panel of Flow Asset editor doesn't display non-public properties of blueprint Flow Nodes anymore.
+
 ## Flow Node
 * API change. Refactored Flow Node pins, now defined as `FFlowPin` struct. Pins now can have tooltips. In the future having this struct might simplifying the implementation of [variable support](https://github.com/MothCocoon/FlowGraph/issues/20). Blueprint nodes and Flow Assets are automagically updated. C++ nodes need a manual update as defining pins has changed a bit. C++ pins are now defined via methods like `AddInputPins({TEXT("Spawn"), TEXT("Despawn")});` or simply constructing struct with tooltip like `InputPins.Add(FFlowPin(TEXT("Reset"), TEXT("MyTooltip")));`
 * Flow Pin constructor accepts many types as PinName: FString, FName, FText, TChar*, int32, uint8.
 * API change. Renamed methods for adding numbered pins to `SetNumberedInputPins()` and `SetNumberedOutputPins()`.
-* Exposed `CanUserAddInput` and `CanUserAddOutput` to the blueprint Flow Node. If a method is returning True, user will be able to add numbered pins on a node in the graph. See Sequence node for reference.
 * Added a few C++ flavors of `TriggerOutput()` methods, accepting FString, FText, TCHAR*.
-* Flow Graph editor now displays the description for Flow Node blueprints. Simply type text into the `Blueprint Description` property in Class Details.
-* API change. Flow Node blueprints no longer use the custom "Category" property from the Flow Node class. You need to set the category again, from now on we use the `Blueprint Category` property in Class Details.
-* Generate Pin Name dropdown on Trigger Output node. (#10) - todo!
 * Added `InitializeInstance` function to Flow Node. It's called just after creating the node instance while initializing the Flow Asset instance. This happens before executing the graph, only called during gameplay. (proposed by sturcotte06)
 * Implemented `IsDataValid()` method in the UFlowAsset, so it would return the validation result of Flow Nodes. (submitted by sturcotte06)
 * Added `GetNodeTitleColor()` method to the `UFlowNode`, so every node instance can have a different color based on the runtime logic. Node color could even change in runtime!
-* Exposed methods to get active Flows and Flow Nodes. It allows for creating custom debug UI.
-* Fixed. Changing inputs/outputs of the Flow Node blueprint isn't reflected in opened Flow Graphs.
-* Fixed. Optimized obtaining Flow Node blueprints by editor's Palette.
 
 ## Flow Component
 * Flow Components marked as blueprintable, so people could extend it freely.
 * Added methods for adding/removing `IdentityTags` (in Flow Component) during gameplay. These methods update the Flow Component Registry in Flow Subsystem.
-* Exposed Flow Subsystem functions and delegates to blueprints. This exposes obtaining references to actors in the world containing Flow Component with valid Identity Tag.
+* Exposed set of Flow Subsystem functions and delegates to blueprints. This exposes obtaining references to actors in the world containing Flow Component with valid Identity Tag.
 * `GetComponents()` method in Flow Subsystem now returns TSet instead of TArray. Actually, there was no advantage of using TArray here, since we can't rely on the order of elements returned from the component registry.
 * Two delegates in Flow Subystem became dynamic (exposed to blueprint): `OnComponentRegistered()` and `OnComponentUnregistered()`. You might need to add UFUNCTION() above your methods bound to these delegates in C++.
 
@@ -56,11 +60,13 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 * Removed `FlowAsset` input argument from `UFlowSubsystem::FinishRootFlow()` method, it was redundant.
 
 ## Fixes
+* Changed LoadingPhase of runtime Flow module to `PreDefault`. This fixes rare issues with the plugin not being loaded on time while blueprint actors already try to load the Flow Component.
 * Fixed Clang compilation. Fixed compilation with unity disabled. (submitted by sturcotte06)
 * Fixed a few compilation issues. (submitted by moadib)
 * Solved filename conflicts with Dungeon Architect plugin which caused compilation errors. Make sure you updated the Dungeon Architect plugin to the latest version.
 * Added permanent invite link to the Flow discord server in plugin's SupportURL and ReadMe.
 
 ## API changes
+* If you exposed any Flow Node properties (to be edited by users in the Flow Asset) by `EditDefaultsOnly, you need to change to correct `EditAnywhere` specifier. Otherwise, the property won't be visible in the Details panel of the Flow Asset.
 * If you changed anything in the Flow Editor settings, you need to perform a manual fixup. This class has been renamed to the FlowGraphSettings (as part of fixing filename conflict with Dungeon Architect). You need to edit your DefaultEditor.ini and change the old section name `[/Script/FlowEditor.FlowEditorSettings]` to `[/Script/FlowEditor.FlowGraphSettings]`.
 * `TemplateAsset` property in FlowAsset is now private. Use `GetTemplateAsset()` method, if you need to access it.
