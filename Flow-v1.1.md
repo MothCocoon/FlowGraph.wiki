@@ -30,6 +30,7 @@ It includes pull requests from the community: BorMor (Sergey Vikhirev), moadib (
 * Flow Pin constructor accepts many types as PinName: FString, FName, FText, TChar*, int32, uint8.
 * API change. Renamed methods for adding numbered pins to `SetNumberedInputPins()` and `SetNumberedOutputPins()`.
 * Added a few C++ flavors of `TriggerOutput()` methods, accepting FString, FText, TCHAR*.
+* Added `IsOutputConnected` function to Flow Node.
 * Added `InitializeInstance` function to Flow Node. It's called just after creating the node instance while initializing the Flow Asset instance. This happens before executing the graph, only called during gameplay. (proposed by sturcotte06)
 * Implemented `IsDataValid()` method in the UFlowAsset, so it would return the validation result of Flow Nodes. (submitted by sturcotte06)
 * Added `GetNodeTitleColor()` method to the `UFlowNode`, so every node instance can have a different color based on the runtime logic. Node color could even change in runtime!
