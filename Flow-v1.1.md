@@ -62,6 +62,7 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 
 ## Fixes
 * Changed LoadingPhase of runtime Flow module to `PreDefault`. This fixes rare issues with the plugin not being loaded on time while blueprint actors already try to load the Flow Component.
+* Added missing editor logic: autowiring a newly placed node. (submitted by IceRiverr)
 * Fixed Clang compilation. Fixed compilation with unity disabled. (submitted by sturcotte06)
 * Fixed a few compilation issues. (submitted by moadib)
 * Solved filename conflicts with Dungeon Architect plugin which caused compilation errors. Make sure you updated the Dungeon Architect plugin to the latest version.
