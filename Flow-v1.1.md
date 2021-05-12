@@ -5,11 +5,11 @@ This release addresses the first wave of feedback I'm receiving from early adopt
 
 It includes pull requests from the community: BorMor (Sergey Vikhirev), moadib (Marat Yakupov), sturcotte06.
 
-## Serialization out of the box - entirely new!
-* Initial support for loading/saving instanced Flow Graphs. (#15) - todo!
+## SaveGame support - entirely new!
+* Added initial support for loading/saving instanced Flow Graphs.
 
 ## Specific Flow Nodes
-* New node: `MultiGate` node which replicates blueprint node of the same. (submitted by BorMor)
+* New node: `MultiGate` node which replicates the blueprint node of the same. (submitted by BorMor)
 * Nodes based on `UFlowNode_ComponentObserver` class can be set to work indefinitely, i.e. On Trigger Enter node would continue to work after player entered trigger once. The node would trigger the `Success` output pin every time player entered the trigger. Obviously, a node can be stopped anytime by calling the `Stop` input pin. If you have any custom Component Observer nodes, you just need to change a single function call in order to use new options. Replace `TriggerOutput(TEXT("Success"), true)` with `OnEventReceived()`.
 * A few nodes now use a Gameplay Tag Container instead of a single Gameplay Tag. So now we have an `IdentityTags` container instead of a single `IdentityTag`. And `NotifyTags` container instead of a single `NotifyTag`. Changed nodes are: `UFlowNode_ComponentObserver`, `UFlowNode_NotifyActor`, `UFlowNode_NotifyFromActor`. Your code might need to be updated if you have a class inheriting after any of these node classes. (partially implemented by moadib)
 * `CustomEvent` node has been renamed to the `CustomInput`. It should fix the confusion caused by the previous name. Now we have pair of nodes working with custom pins on the `SubGraph` node: `CustomInput` and `CustomOutput`.
@@ -34,6 +34,7 @@ It includes pull requests from the community: BorMor (Sergey Vikhirev), moadib (
 * Added `InitializeInstance` function to Flow Node. It's called just after creating the node instance while initializing the Flow Asset instance. This happens before executing the graph, only called during gameplay. (proposed by sturcotte06)
 * Implemented `IsDataValid()` method in the UFlowAsset, so it would return the validation result of Flow Nodes. (submitted by sturcotte06)
 * Added `GetNodeTitleColor()` method to the `UFlowNode`, so every node instance can have a different color based on the runtime logic. Node color could even change in runtime!
+* Added ability to hide specific nodes from the Flow Palette without changing the source code. Check `NodesHiddenFromPalette` in `UFlowGraphSettings`.
 
 ## Flow Component
 * Flow Components marked as blueprintable, so people could extend it freely.
