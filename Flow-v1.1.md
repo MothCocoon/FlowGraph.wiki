@@ -35,6 +35,7 @@ It includes pull requests from the community: BorMor (Sergey Vikhirev), moadib (
 * Implemented `IsDataValid()` method in the UFlowAsset, so it would return the validation result of Flow Nodes. (submitted by sturcotte06)
 * Added `GetNodeTitleColor()` method to the `UFlowNode`, so every node instance can have a different color based on the runtime logic. Node color could even change in runtime!
 * Added ability to hide specific nodes from the Flow Palette without changing the source code. Check `NodesHiddenFromPalette` in `UFlowGraphSettings`.
+* `LogError` method is now marked as `const`.
 
 ## Flow Component
 * Flow Components marked as blueprintable, so people could extend it freely.
