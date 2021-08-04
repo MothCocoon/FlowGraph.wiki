@@ -1,9 +1,9 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 Check [Roadmap](https://github.com/MothCocoon/FlowGraph/projects/1) board for all planned tasks. 
 
-This release addresses the first wave of feedback I'm receiving from early adopters. This is gonna be the first version of the plugin released on the Marketplace.
+This release addresses the first wave of feedback I'm receiving from early adopters. It includes pull requests from the community: BorMor (Sergey Vikhirev), moadib (Marat Yakupov), sturcotte06.
 
-It includes pull requests from the community: BorMor (Sergey Vikhirev), moadib (Marat Yakupov), sturcotte06.
+This is the first release for UE 4.27 and UE5 Early Access.
 
 ## SaveGame support - entirely new!
 * Added initial support for loading/saving instanced Flow Graphs.
