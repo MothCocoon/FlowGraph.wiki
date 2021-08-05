@@ -62,6 +62,7 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 * `Owner` of the Root Flow instance is now passed to all dependent Flow Asset instances, for easier access. (submitted by sturcotte06)
 * Flow Asset is now a blueprint type, so it's possible to create blueprint variables of this type.
 * Removed `FlowAsset` input argument from `UFlowSubsystem::FinishRootFlow()` method, it was redundant.
+* Added option to hide Asset Toolbar above Level Editor. Some projects might not use it or replace it with a custom toolbar.
 
 ## Fixes
 * Changed LoadingPhase of runtime Flow module to `PreDefault`. This fixes rare issues with the plugin not being loaded on time while blueprint actors already try to load the Flow Component.
