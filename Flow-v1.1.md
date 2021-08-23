@@ -37,6 +37,7 @@ This is the first release for UE 4.27 and UE5 Early Access.
 * Added `GetNodeTitleColor()` method to the `UFlowNode`, so every node instance can have a different color based on the runtime logic. Node color could even change in runtime!
 * Added ability to hide specific nodes from the Flow Palette without changing the source code. Check `NodesHiddenFromPalette` in `UFlowGraphSettings`.
 * `LogError` method is now marked as `const`.
+* (4.26+) Utilized Viewport Stats Subsystem to display error messages (added by `UFlowNode::LogError`) permanently on the screen. If you'd like to use revert to the old behavior, call `LogError` with parameter `OnScreenMessageType` equal to `Temporary`.
 
 ## Flow Component
 * Flow Components marked as blueprintable, so people could extend it freely.
@@ -71,6 +72,7 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 * Fixed a few compilation issues. (submitted by moadib)
 * Solved filename conflicts with Dungeon Architect plugin which caused compilation errors. Make sure you updated the Dungeon Architect plugin to the latest version.
 * Added permanent invite link to the Flow discord server in plugin's SupportURL and ReadMe.
+* (UE5 Early Access) Fixed Engine parsing Plugin version error while cooking (submitted by Solessfir)
 
 ## API changes
 * If you exposed any Flow Node properties (to be edited by users in the Flow Asset) by `EditDefaultsOnly, you need to change to correct `EditAnywhere` specifier. Otherwise, the property won't be visible in the Details panel of the Flow Asset.
