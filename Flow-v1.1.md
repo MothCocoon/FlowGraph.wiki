@@ -1,7 +1,7 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 Check [Roadmap](https://github.com/MothCocoon/FlowGraph/projects/1) board for all planned tasks. 
 
-This release addresses the first wave of feedback I'm receiving from early adopters. It includes pull requests from the community: BorMor (Sergey Vikhirev), moadib (Marat Yakupov), sturcotte06.
+This release addresses the first wave of feedback I'm receiving from early adopters. It includes pull requests from the community: BorMor (Sergey Vikhirev), IceRiverr, Mephiztopheles (Markus Ahrweiler), moadib (Marat Yakupov), Solessfir (Constantine Romakhov), sturcotte06.
 
 This is the first release for UE 4.27 and UE5 Early Access.
 
