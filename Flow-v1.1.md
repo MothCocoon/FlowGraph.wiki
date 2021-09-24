@@ -17,9 +17,10 @@ This is the first release for UE 4.27 and UE5 Early Access.
 * A few nodes now use a Gameplay Tag Container instead of a single Gameplay Tag. So now we have an `IdentityTags` container instead of a single `IdentityTag`. And `NotifyTags` container instead of a single `NotifyTag`. Changed nodes are: `UFlowNode_ComponentObserver`, `UFlowNode_NotifyActor`, `UFlowNode_NotifyFromActor`. Your code might need to be updated if you have a class inheriting after any of these node classes. (partially implemented by moadib)
 * Added `IdentityMatchType` to `UFlowNode_ComponentObserver`. Now you have better control over which actors should be accepted on the specific nodes, i.e. you can specify to accept actor that has all Identity Tags listed on the node.
 * `CustomEvent` node has been renamed to the `CustomInput`. It should fix the confusion caused by the previous name. Now we have pair of nodes working with custom pins on the `SubGraph` node: `CustomInput` and `CustomOutput`.
+* Exposed `FMovieSceneSequencePlaybackSettings` on `UFlowNode_PlayLevelSequence` node.
 
 ## Blueprint-specific Flow Node changes
-* Exposed `CanUserAddInput` and `CanUserAddOutput` to the blueprint Flow Node. If a method is returning True, user will be able to add numbered pins on a node in the graph. See Sequence node for reference.
+* Exposed `CanUserAddInput` and `CanUserAddOutput` to the blueprint Flow Node. If a method is returning True, the user will be able to add numbered pins on a node in the graph. See Sequence node for reference.
 * Flow Asset editor now reads `Blueprint Display Name` property. If set, this overrides asset name as... you guessed... displayed name of the Flow Node in the Flow Graph/Asset.
 * Flow Asset editor now displays the description for Flow Node blueprints. Simply type text into the `Blueprint Description` property in Class Details.
 * API change. `Blueprint Category` property of Flow Node blueprints now overrides the `Category` property from the C++ Flow Node class. This is the way of setting categories for blueprint nodes from now on.
@@ -67,6 +68,7 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 * Flow Asset is now a blueprint type, so it's possible to create blueprint variables of this type.
 * Removed `FlowAsset` input argument from `UFlowSubsystem::FinishRootFlow()` method, it was redundant.
 * Added option to hide Asset Toolbar above Level Editor. Some projects might not use it or replace it with a custom toolbar.
+* Fixed issue with starting Root Flow assigned on different `AFlowWorldSettings` than currently chosen in Project Settings. It might happen if you subclassed `AFlowWorldSettings`. Unfortunately, the engine would instantiate a few World Settings instances, both for your class and parent `AFlowWorldSettings` class.
 
 ## Fixes
 * Changed LoadingPhase of runtime Flow module to `PreDefault`. This fixes rare issues with the plugin not being loaded on time while blueprint actors already try to load the Flow Component.
