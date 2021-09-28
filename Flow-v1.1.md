@@ -1,11 +1,11 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 Check [Roadmap](https://github.com/MothCocoon/FlowGraph/projects/1) board for all planned tasks. 
 
-This release addresses the first wave of feedback I'm receiving from early adopters. It includes pull requests from the community: BorMor (Sergey Vikhirev), IceRiverr, Mephiztopheles (Markus Ahrweiler), moadib (Marat Yakupov), Solessfir (Constantine Romakhov), sturcotte06.
+This release addresses the first wave of feedback I'm receiving from early adopters. It includes pull requests from the community: BorMor (Sergey Vikhirev), IceRiverr, Mephiztopheles (Markus Ahrweiler), moadib (Marat Yakupov), ryanjon2040, Solessfir (Constantine Romakhov), sturcotte06.
 
-This is the first release for UE 4.27 and UE5 Early Access.
+This is the first release for UE 4.27 and UE5 Early Access. Additionally, the GitHub repository includes 5.x branch - it contains fixes to make plugin compile when using Epic's ue5-main branch.
 
-(GitHub repository includes 5.x branch - it contains fixes to make plugin compile when using Epic's ue5-main branch.)
+This is also the last release for UE 4.22, 4.23, 4.24. Already a few improvements in v1.1 couldn't be backported.
 
 ## SaveGame support - entirely new!
 * Added initial support for loading/saving instanced Flow Graphs.
@@ -13,7 +13,7 @@ This is the first release for UE 4.27 and UE5 Early Access.
 ## Specific Flow Nodes
 * New node: `MultiGate` node which replicates the blueprint node of the same. (submitted by BorMor)
 * New nodes: `OnActorRegistered` and `OnActorUnregistered` waiting until actor would appear in the world, or disappear.
-* Nodes based on `UFlowNode_ComponentObserver` class can be set to work indefinitely, i.e. On Trigger Enter node would continue to work after player entered trigger once. The node would trigger the `Success` output pin every time player entered the trigger. Obviously, a node can be stopped anytime by calling the `Stop` input pin. If you have any custom Component Observer nodes, you just need to change a single function call in order to use new options. Replace `TriggerOutput(TEXT("Success"), true)` with `OnEventReceived()`.
+* Nodes based on `UFlowNode_ComponentObserver` class can be set to work indefinitely, i.e. On Trigger Enter node would continue to work after the player entered trigger once. The node would trigger the `Success` output pin every time player entered the trigger. Obviously, a node can be stopped anytime by calling the `Stop` input pin. If you have any custom Component Observer nodes, you just need to change a single function call in order to use new options. Replace `TriggerOutput(TEXT("Success"), true)` with `OnEventReceived()`.
 * A few nodes now use a Gameplay Tag Container instead of a single Gameplay Tag. So now we have an `IdentityTags` container instead of a single `IdentityTag`. And `NotifyTags` container instead of a single `NotifyTag`. Changed nodes are: `UFlowNode_ComponentObserver`, `UFlowNode_NotifyActor`, `UFlowNode_NotifyFromActor`. Your code might need to be updated if you have a class inheriting after any of these node classes. (partially implemented by moadib)
 * Added `IdentityMatchType` to `UFlowNode_ComponentObserver`. Now you have better control over which actors should be accepted on the specific nodes, i.e. you can specify to accept actor that has all Identity Tags listed on the node.
 * `CustomEvent` node has been renamed to the `CustomInput`. It should fix the confusion caused by the previous name. Now we have pair of nodes working with custom pins on the `SubGraph` node: `CustomInput` and `CustomOutput`.
@@ -25,10 +25,10 @@ This is the first release for UE 4.27 and UE5 Early Access.
 * Flow Asset editor now displays the description for Flow Node blueprints. Simply type text into the `Blueprint Description` property in Class Details.
 * API change. `Blueprint Category` property of Flow Node blueprints now overrides the `Category` property from the C++ Flow Node class. This is the way of setting categories for blueprint nodes from now on.
 * Generate Pin Name dropdown on Trigger Output node. (#10) - todo!
-* Exposed methods to get active Flows and Flow Nodes. It allows for creating custom debug UI.
+* Exposed methods to get active Flows and Flow Nodes. It allows for creating a custom debug UI.
 * Fixed. Changing inputs/outputs of the Flow Node blueprint isn't reflected in opened Flow Graphs.
 * Fixed. Optimized obtaining Flow Node blueprints by editor's Palette.
-* Fixed. Details panel of Flow Asset editor doesn't display non-public properties of blueprint Flow Nodes anymore.
+* Fixed. Details panel of Flow Asset editor doesn't display the non-public properties of blueprint Flow Nodes anymore.
 
 ## Flow Node
 * API change. Refactored Flow Node pins, now defined as `FFlowPin` struct. Pins now can have tooltips. In the future having this struct might simplifying the implementation of [variable support](https://github.com/MothCocoon/FlowGraph/issues/20). Blueprint nodes and Flow Assets are automagically updated. C++ nodes need a manual update as defining pins has changed a bit. C++ pins are now defined via methods like `AddInputPins({TEXT("Spawn"), TEXT("Despawn")});` or simply constructing struct with tooltip like `InputPins.Add(FFlowPin(TEXT("Reset"), TEXT("MyTooltip")));`
@@ -70,16 +70,21 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 * Added option to hide Asset Toolbar above Level Editor. Some projects might not use it or replace it with a custom toolbar.
 * Fixed issue with starting Root Flow assigned on different `AFlowWorldSettings` than currently chosen in Project Settings. It might happen if you subclassed `AFlowWorldSettings`. Unfortunately, the engine would instantiate a few World Settings instances, both for your class and parent `AFlowWorldSettings` class.
 
+# Editor
+* Added circuit connection drawing. (contributed by ryanjon2040)
+* (4.25+) Marked many methods in the FlowAssetEditor as virtual, for your convenience.
+
 ## Fixes
 * Changed LoadingPhase of runtime Flow module to `PreDefault`. This fixes rare issues with the plugin not being loaded on time while blueprint actors already try to load the Flow Component.
-* Added missing editor logic: autowiring a newly placed node. (submitted by IceRiverr)
+* Added missing editor logic: auto-wiring a newly placed node. (submitted by IceRiverr)
 * Fixed Clang compilation. Fixed compilation with unity disabled. (submitted by sturcotte06)
 * Fixed a few compilation issues. (submitted by moadib)
 * Solved filename conflicts with Dungeon Architect plugin which caused compilation errors. Make sure you updated the Dungeon Architect plugin to the latest version.
 * Added permanent invite link to the Flow discord server in plugin's SupportURL and ReadMe.
-* (UE5 Early Access) Fixed Engine parsing Plugin version error while cooking (submitted by Solessfir)
+* (UE5) Fixed Engine parsing Plugin version error while cooking (submitted by Solessfir)
 
 ## API changes
 * If you exposed any Flow Node properties (to be edited by users in the Flow Asset) by `EditDefaultsOnly, you need to change to correct `EditAnywhere` specifier. Otherwise, the property won't be visible in the Details panel of the Flow Asset.
 * If you changed anything in the Flow Editor settings, you need to perform a manual fixup. This class has been renamed to the FlowGraphSettings (as part of fixing filename conflict with Dungeon Architect). You need to edit your DefaultEditor.ini and change the old section name `[/Script/FlowEditor.FlowEditorSettings]` to `[/Script/FlowEditor.FlowGraphSettings]`.
 * `TemplateAsset` property in FlowAsset is now private. Use `GetTemplateAsset()` method, if you need to access it.
+* (4.25+) Merged code from the `FlowDebuggerToolbar` class/file into `FlowAssetToolbar`. Simplified code around creating it, should be less confusing to extend it. Although you might need to update your code if you've done any changes around the toolbar.
