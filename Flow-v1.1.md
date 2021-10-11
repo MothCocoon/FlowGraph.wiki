@@ -68,6 +68,7 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 * Flow Asset is now a blueprint type, so it's possible to create blueprint variables of this type.
 * Removed `FlowAsset` input argument from `UFlowSubsystem::FinishRootFlow()` method, it was redundant.
 * Added option to hide Asset Toolbar above Level Editor. Some projects might not use it or replace it with a custom toolbar.
+* It's now possible to set Allowed Class for Flow Asset set in Level Editor Toolbar. It's exposed in Flow Graph Settings (project settings).
 * Fixed issue with starting Root Flow assigned on different `AFlowWorldSettings` than currently chosen in Project Settings. It might happen if you subclassed `AFlowWorldSettings`. Unfortunately, the engine would instantiate a few World Settings instances, both for your class and parent `AFlowWorldSettings` class.
 
 # Editor
