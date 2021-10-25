@@ -18,6 +18,7 @@ This is also the last release for UE 4.22, 4.23, 4.24. Already a few improvement
 * Added `IdentityMatchType` to `UFlowNode_ComponentObserver`. Now you have better control over which actors should be accepted on the specific nodes, i.e. you can specify to accept actor that has all Identity Tags listed on the node.
 * `CustomEvent` node has been renamed to the `CustomInput`. It should fix the confusion caused by the previous name. Now we have pair of nodes working with custom pins on the `SubGraph` node: `CustomInput` and `CustomOutput`.
 * Exposed `FMovieSceneSequencePlaybackSettings` on `UFlowNode_PlayLevelSequence` node.
+* Exposed log verbosity on the `UFlowNode_Log`. (submitted by ryanjon2040)
 
 ## Blueprint-specific Flow Node changes
 * Exposed `CanUserAddInput` and `CanUserAddOutput` to the blueprint Flow Node. If a method is returning True, the user will be able to add numbered pins on a node in the graph. See Sequence node for reference.
@@ -38,7 +39,8 @@ This is also the last release for UE 4.22, 4.23, 4.24. Already a few improvement
 * Added `IsOutputConnected` function to Flow Node.
 * Added `InitializeInstance` function to Flow Node. It's called just after creating the node instance while initializing the Flow Asset instance. This happens before executing the graph, only called during gameplay. (proposed by sturcotte06)
 * Implemented `IsDataValid()` method in the UFlowAsset, so it would return the validation result of Flow Nodes. (submitted by sturcotte06)
-* Added `GetNodeTitleColor()` method to the `UFlowNode`, so every node instance can have a different color based on the runtime logic. Node color could even change in runtime!
+* Added `NodeSpecificColors` to `UFlowGraphSettings` (Flow Graph in Project Settings), so it's to override the color of any node. (original code submitted by Mephiztopheles)
+* Added `GetDynamicTitleColor()` method to the `UFlowNode`, so every node instance can have a different color based on the runtime logic. Node color could even change in runtime!
 * Added ability to hide specific nodes from the Flow Palette without changing the source code. Check `NodesHiddenFromPalette` in `UFlowGraphSettings`.
 * `LogError` method is now marked as `const`.
 * (4.26+) Utilized Viewport Stats Subsystem to display error messages (added by `UFlowNode::LogError`) permanently on the screen. If you'd like to use revert to the old behavior, call `LogError` with parameter `OnScreenMessageType` equal to `Temporary`.
@@ -74,10 +76,12 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 # Editor
 * Added circuit connection drawing. (contributed by ryanjon2040)
 * Added "graph tooltip", a preview of the entire nested graph while hovering over SubGraph node. (contributed by ryanjon2040)
+* Added optional displaying asset path on the Flow Node in the graph (contributed by ryanjon2040)
 * (4.25+) Marked many methods in the FlowAssetEditor as virtual, for your convenience.
 
 ## Fixes
 * Changed LoadingPhase of runtime Flow module to `PreDefault`. This fixes rare issues with the plugin not being loaded on time while blueprint actors already try to load the Flow Component.
+* Fixed a few editor issues with blueprint Flow Nodes. Editor code was loading blueprint data too aggressively, causing performance issues.
 * Added missing editor logic: auto-wiring a newly placed node. (submitted by IceRiverr)
 * Fixed Clang compilation. Fixed compilation with unity disabled. (submitted by sturcotte06)
 * Fixed a few compilation issues. (submitted by moadib)
