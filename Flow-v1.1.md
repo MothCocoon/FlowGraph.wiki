@@ -1,5 +1,5 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
-Check [Roadmap](https://github.com/MothCocoon/FlowGraph/projects/1) board for all planned tasks. 
+Check [board for all planned tasks](https://github.com/MothCocoon/FlowGraph/projects/1). 
 
 This release addresses the first wave of feedback I'm receiving from early adopters. It includes pull requests from the community: BorMor (Sergey Vikhirev), IceRiverr, Mephiztopheles (Markus Ahrweiler), moadib (Marat Yakupov), ryanjon2040, Solessfir (Constantine Romakhov), sturcotte06.
 
@@ -32,7 +32,7 @@ This is also the last release for UE 4.22, 4.23, 4.24. Already a few improvement
 * Fixed. Details panel of Flow Asset editor doesn't display the non-public properties of blueprint Flow Nodes anymore.
 
 ## Flow Node
-* API change. Refactored Flow Node pins, now defined as `FFlowPin` struct. Pins now can have tooltips. In the future having this struct might simplifying the implementation of [variable support](https://github.com/MothCocoon/FlowGraph/issues/20). Blueprint nodes and Flow Assets are automagically updated. C++ nodes need a manual update as defining pins has changed a bit. C++ pins are now defined via methods like `AddInputPins({TEXT("Spawn"), TEXT("Despawn")});` or simply constructing struct with tooltip like `InputPins.Add(FFlowPin(TEXT("Reset"), TEXT("MyTooltip")));`
+* API change. Refactored Flow Node pins, now defined as `FFlowPin` struct. Pins now can have tooltips. Blueprint nodes and Flow Assets are automagically updated. C++ nodes need a manual update as defining pins has changed a bit. C++ pins are now defined via methods like `AddInputPins({TEXT("Spawn"), TEXT("Despawn")});` or simply constructing struct with tooltip like `InputPins.Add(FFlowPin(TEXT("Reset"), TEXT("MyTooltip")));`
 * Flow Pin constructor accepts many types as PinName: FString, FName, FText, TChar*, int32, uint8.
 * API change. Renamed methods for adding numbered pins to `SetNumberedInputPins()` and `SetNumberedOutputPins()`.
 * Added a few C++ flavors of `TriggerOutput()` methods, accepting FString, FText, TCHAR*.
