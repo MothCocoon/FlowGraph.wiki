@@ -17,7 +17,7 @@ This is also the last release for UE 4.22, 4.23, 4.24. Already a few improvement
 * A few nodes now use a Gameplay Tag Container instead of a single Gameplay Tag. So now we have an `IdentityTags` container instead of a single `IdentityTag`. And `NotifyTags` container instead of a single `NotifyTag`. Changed nodes are: `UFlowNode_ComponentObserver`, `UFlowNode_NotifyActor`, `UFlowNode_NotifyFromActor`. Your code might need to be updated if you have a class inheriting after any of these node classes. (partially implemented by moadib)
 * Added `IdentityMatchType` to `UFlowNode_ComponentObserver`. Now you have better control over which actors should be accepted on the specific nodes, i.e. you can specify to accept actor that has all Identity Tags listed on the node.
 * `CustomEvent` node has been renamed to the `CustomInput`. It should fix the confusion caused by the previous name. Now we have pair of nodes working with custom pins on the `SubGraph` node: `CustomInput` and `CustomOutput`.
-* Exposed `FMovieSceneSequencePlaybackSettings` on `UFlowNode_PlayLevelSequence` node.
+* Exposed `FMovieSceneSequencePlaybackSettings` and `FLevelSequenceCameraSettings` on `UFlowNode_PlayLevelSequence` node.
 * Exposed log verbosity on the `UFlowNode_Log`. (submitted by ryanjon2040)
 
 ## Blueprint-specific Flow Node changes
