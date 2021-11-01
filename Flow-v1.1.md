@@ -77,6 +77,8 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 * Added circuit connection drawing. (contributed by ryanjon2040)
 * Added "graph tooltip", a preview of the entire nested graph while hovering over SubGraph node. (contributed by ryanjon2040)
 * Added optional displaying asset path on the Flow Node in the graph (contributed by ryanjon2040)
+* Extracted some plugin-specific Project Settings to a new plugin-specific Editor Preferences (a new class `UFlowGraphEditorSettings`).
+* Created `SFlowGraphNode_SubGraph` widget to allow customizations specific to the SubGraph node.
 * (4.25+) Marked many methods in the FlowAssetEditor as virtual, for your convenience.
 
 ## Fixes
