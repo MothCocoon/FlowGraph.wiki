@@ -3,7 +3,7 @@ Check [board for all planned tasks](https://github.com/MothCocoon/FlowGraph/proj
 
 This release addresses the first wave of feedback I'm receiving from early adopters. It includes pull requests from the community: BorMor (Sergey Vikhirev), IceRiverr, Mephiztopheles (Markus Ahrweiler), moadib (Marat Yakupov), ryanjon2040, Solessfir (Constantine Romakhov), sturcotte06.
 
-This is the first release for UE 4.27 and UE5 Early Access. Additionally, the GitHub repository includes 5.x branch - it contains fixes to make plugin compile when using Epic's ue5-main branch.
+This is the first release for UE 4.27 and UE5 Early Access. Additionally, the GitHub repository includes branches: 5.0, ue5-main.
 
 This is also the last release for UE 4.22, 4.23, 4.24. Already a few improvements in v1.1 couldn't be backported.
 
@@ -45,6 +45,12 @@ This is also the last release for UE 4.22, 4.23, 4.24. Already a few improvement
 * Added ability to hide specific nodes from the Flow Palette without changing the source code. Check `NodesHiddenFromPalette` in `UFlowGraphSettings`.
 * `LogError` method is now marked as `const`.
 * (4.26+) Utilized Viewport Stats Subsystem to display error messages (added by `UFlowNode::LogError`) permanently on the screen. If you'd like to use revert to the old behavior, call `LogError` with parameter `OnScreenMessageType` equal to `Temporary`.
+
+## Flow Asset
+* Added `AllowedNodeClasses` list to the `UFlowAsset`. This lets you limit what nodes can be added to a given Flow Asset type.
+    * By default, all Flow Node classes are accepted.
+    * You can simply change to accept only custom nodes (i.e. dialogue nodes) by adding setting your base Dialogue Node class as the only element of  `AllowedNodeClasses` array.
+    * You can add multiple node classes, assign a few specific nodes to the given asset type.
 
 ## Flow Component
 * Flow Components marked as blueprintable, so people could extend it freely.
