@@ -81,6 +81,7 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 * Fixed issue with starting Root Flow assigned on different `AFlowWorldSettings` than currently chosen in Project Settings. It might happen if you subclassed `AFlowWorldSettings`. Unfortunately, the engine would instantiate a few World Settings instances, both for your class and parent `AFlowWorldSettings` class.
 
 # Editor
+* You can now create Reroute node by double-clicking on the wire. (contributed by ryanjon2040)
 * Added circuit connection drawing. (contributed by ryanjon2040)
 * Added "graph tooltip", a preview of the entire nested graph while hovering over SubGraph node. (contributed by ryanjon2040)
 * Added optional displaying asset path on the Flow Node in the graph (contributed by ryanjon2040)
