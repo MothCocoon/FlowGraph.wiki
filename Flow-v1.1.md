@@ -1,7 +1,7 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 Check [board for all planned tasks](https://github.com/MothCocoon/FlowGraph/projects/1). 
 
-This release addresses the first wave of feedback I'm receiving from early adopters. It includes pull requests from the community: BorMor (Sergey Vikhirev), IceRiverr, Mephiztopheles (Markus Ahrweiler), moadib (Marat Yakupov), ryanjon2040, Solessfir (Constantine Romakhov), sturcotte06.
+This release addresses the first wave of feedback I'm receiving from early adopters. It includes pull requests from the community: BorMor (Sergey Vikhirev), IceRiverr, Mahoukyou, Mephiztopheles (Markus Ahrweiler), moadib (Marat Yakupov), ryanjon2040, Solessfir (Constantine Romakhov), sturcotte06.
 
 This is the first release for UE 4.27 and UE5 Early Access. Additionally, the GitHub repository includes branches: 5.0, ue5-main.
 
@@ -95,6 +95,8 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 * Added missing editor logic: auto-wiring a newly placed node. (submitted by IceRiverr)
 * Fixed Clang compilation. Fixed compilation with unity disabled. (submitted by sturcotte06)
 * Fixed a few compilation issues. (submitted by moadib)
+* Fix node not being registered with the asset after undoing its deletion. (submitted by Mahoukyou)
+* Clear previously selected nodes before new node creation. (submitted by BorMor)
 * Solved filename conflicts with Dungeon Architect plugin which caused compilation errors. Make sure you updated the Dungeon Architect plugin to the latest version.
 * Added permanent invite link to the Flow discord server in plugin's SupportURL and ReadMe.
 * (UE5) Fixed Engine parsing Plugin version error while cooking (submitted by Solessfir)
