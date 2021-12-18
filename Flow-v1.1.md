@@ -93,10 +93,11 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 * Changed LoadingPhase of runtime Flow module to `PreDefault`. This fixes rare issues with the plugin not being loaded on time while blueprint actors already try to load the Flow Component.
 * Fixed a few editor issues with blueprint Flow Nodes. Editor code was loading blueprint data too aggressively, causing performance issues.
 * Added missing editor logic: auto-wiring a newly placed node. (submitted by IceRiverr)
+* Fixed node not being registered with the asset after undoing its deletion. (submitted by Mahoukyou)
+* Clear previously selected nodes before new node creation. (submitted by BorMor)
+* Fixed crash on saving Flow Asset after force-deleting blueprint node used in that asset.
 * Fixed Clang compilation. Fixed compilation with unity disabled. (submitted by sturcotte06)
 * Fixed a few compilation issues. (submitted by moadib)
-* Fix node not being registered with the asset after undoing its deletion. (submitted by Mahoukyou)
-* Clear previously selected nodes before new node creation. (submitted by BorMor)
 * Solved filename conflicts with Dungeon Architect plugin which caused compilation errors. Make sure you updated the Dungeon Architect plugin to the latest version.
 * Added permanent invite link to the Flow discord server in plugin's SupportURL and ReadMe.
 * (UE5) Fixed Engine parsing Plugin version error while cooking (submitted by Solessfir)
