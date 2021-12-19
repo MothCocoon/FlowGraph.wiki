@@ -15,3 +15,9 @@ GitHub repository contains branches even for yet-unreleased engine versions. How
 * UE 4.22 - v1.0-1.1. Not supported in next releases.
 
 Older engine versions got abandoned when supporting given versions become too much hassle. It's usually caused by engine changes related to the writing editor module. And some new features require a recent engine version, can't go around that.
+
+# GitHub UE5 branches
+There are currently 3 branches available for UE5.
+* [ue5-early-access](https://github.com/MothCocoon/FlowGraph/tree/ue5-early-access) - Compiles against UE5 Early Access available from the Epic launcher. Used to create pre-compiled plugin release.
+* [5.0](https://github.com/MothCocoon/FlowGraph/tree/5.0) - Compiles against 5.0 branch, yet unreleased engine version. It's updated every few weeks in random moments, so can't guarantee it works all the time as there are a lot of changes on the engine's 5.0 branch every day.
+* [ue5-main](https://github.com/MothCocoon/FlowGraph/tree/ue5-main) - Currently it contains fixes to make the plugin compile when using Epic's [ue5-release-engine-staging](https://github.com/EpicGames/UnrealEngine/commits/ue5-release-engine-staging). It's updated every few weeks in random moments.
