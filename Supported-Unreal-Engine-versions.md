@@ -9,7 +9,7 @@ GitHub repository contains branches even for yet-unreleased engine versions. How
 # UE4
 * UE 4.27 - upcoming [Flow Graph v1.1](https://github.com/MothCocoon/FlowGraph/wiki/Flow-v1.1)
 * UE 4.26 - v1.0+
-* UE 4.25 - v1.0, v1.1. Probably not supported in next releases, as the new major feature [#15 Implement Asset Search for Flow assets/nodes](https://github.com/MothCocoon/FlowGraph/issues/15) might require 4.26. 
+* UE 4.25 - v1.0, v1.1. Probably not supported in next releases, as the new major feature [#15 (Implement Asset Search for Flow assets/nodes)](https://github.com/MothCocoon/FlowGraph/issues/15) might require 4.26. 
 * UE 4.24 - v1.0-1.1. Not supported in next releases.
 * UE 4.23 - v1.0-1.1. Not supported in next releases.
 * UE 4.22 - v1.0-1.1. Not supported in next releases.
