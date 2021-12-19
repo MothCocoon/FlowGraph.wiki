@@ -98,6 +98,7 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 * Fixed crash on saving Flow Asset after force-deleting blueprint node used in that asset.
 * Fixed Clang compilation. Fixed compilation with unity disabled. (submitted by sturcotte06)
 * Fixed a few compilation issues. (submitted by moadib)
+* Fixed case where Root Flow wouldn't be properly finished and cleaned up. (reported and fixed by BorMor)
 * Solved filename conflicts with Dungeon Architect plugin which caused compilation errors. Make sure you updated the Dungeon Architect plugin to the latest version.
 * Added permanent invite link to the Flow discord server in plugin's SupportURL and ReadMe.
 * (UE5) Fixed Engine parsing Plugin version error while cooking (submitted by Solessfir)
