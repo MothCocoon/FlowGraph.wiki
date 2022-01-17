@@ -88,6 +88,7 @@ Root Flow is a Flow Asset instanced by an object outside of the Flow System, i.e
 * Extracted some plugin-specific Project Settings to a new plugin-specific Editor Preferences (a new class `UFlowGraphEditorSettings`).
 * Created `SFlowGraphNode_SubGraph` widget to allow customizations specific to the SubGraph node.
 * Marked many methods in the FlowAssetEditor as virtual, for your convenience.
+* Added option to override Flow Asset category name, so you group more assets together.
 
 ## Fixes
 * Changed LoadingPhase of runtime Flow module to `PreDefault`. This fixes rare issues with the plugin not being loaded on time while blueprint actors already try to load the Flow Component.
