@@ -12,7 +12,8 @@
 </li>
 <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Release-Notes">Releases</a>
  <ul>
-  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Flow-v1.1">v1.1 (upcoming)</a></li>
+  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Flow-v1.2">v1.2 (upcoming)</a></li>
+  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Flow-v1.1">v1.1</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Flow-v1.0">v1.0</a></li>
  </ul>
 </li>
