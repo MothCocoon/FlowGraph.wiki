@@ -4,6 +4,14 @@ This is the first release for UE 4.27 and UE5 Early Access. Additionally, the Gi
 
 This is also the last release for UE 4.22, 4.23, 4.24. Already a few improvements in v1.1 couldn't be backported.
 
+* [Flow 5.0 EA](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.1-5.0EA)
+* [Flow 4.27](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.1-4.27)
+* [Flow 4.26](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.1-4.26)
+* [Flow 4.25](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.1-4.25)
+* [Flow 4.24](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.1-4.24)
+* [Flow 4.23](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.1-4.23)
+* [Flow 4.22](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.1-4.22)
+
 ## SaveGame support - entirely new!
 * Added initial support for loading/saving instanced Flow Graphs.
 
