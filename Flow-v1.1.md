@@ -28,10 +28,9 @@ This is also the last release for UE 4.22, 4.23, 4.24. Already a few improvement
 
 ## Blueprint-specific Flow Node changes
 * Exposed `CanUserAddInput` and `CanUserAddOutput` to the blueprint Flow Node. If a method is returning True, the user will be able to add numbered pins on a node in the graph. See Sequence node for reference.
-* Flow Asset editor now reads `Blueprint Display Name` property. If set, this overrides asset name as... you guessed... displayed name of the Flow Node in the Flow Graph/Asset.
+* Flow Asset editor now reads `Blueprint Display Name` property. If set, this overrides asset name as... you guessed... displayed name of the Flow Node in the Flow Graph.
 * Flow Asset editor now displays the description for Flow Node blueprints. Simply type text into the `Blueprint Description` property in Class Details.
 * API change. `Blueprint Category` property of Flow Node blueprints now overrides the `Category` property from the C++ Flow Node class. This is the way of setting categories for blueprint nodes from now on.
-* Generate Pin Name dropdown on Trigger Output node. (#10) - todo!
 * Exposed methods to get active Flows and Flow Nodes. It allows for creating a custom debug UI.
 * Fixed. Changing inputs/outputs of the Flow Node blueprint isn't reflected in opened Flow Graphs.
 * Fixed. Optimized obtaining Flow Node blueprints by editor's Palette.
