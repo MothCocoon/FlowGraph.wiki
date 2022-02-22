@@ -8,3 +8,6 @@ This release includes pull requests from the community: Drakynfly (Guy Lundvall)
 * It's now possible to mark a Flow Node class as `bCanDelete` and `bCanDuplicate` without creating the `UFlowGraphNode` class just for that. (submitted by ryanjon2040)
 * It's now possible to deprecate Flow Nodes. Simply set the `bNodeDeprecated` flag to True. You can provide a replacement class by choosing another Flow Node as `ReplacedBy` class. Nodes deprecated this way continue to work normally.
 * Fixed typo in `JumpToNodeDefinition` label (submitted by Drakynfly)
+
+## Fixes
+* Loading SaveGame no longer calls Start node on all loaded Sub Graphs.
