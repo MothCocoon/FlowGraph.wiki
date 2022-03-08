@@ -11,3 +11,4 @@ This release includes pull requests from the community: Drakynfly (Guy Lundvall)
 
 ## Fixes
 * Loading SaveGame no longer calls Start node on all loaded Sub Graphs.
+* Fixed some localization key collisions.
