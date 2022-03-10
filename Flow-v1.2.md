@@ -10,5 +10,6 @@ This release includes pull requests from the community: Drakynfly (Guy Lundvall)
 * Fixed typo in `JumpToNodeDefinition` label (submitted by Drakynfly)
 
 ## Fixes
-* Loading SaveGame no longer calls Start node on all loaded Sub Graphs.
+* Clearing `UFlowSaveGame` in `UFlowSubsystem::OnGameSaved` method, before serializing the current data. This prevents the critical issue if game-specific code passes reused SaveGame object here. That object might still contain `UFlowSaveGame` from the previous SaveGame.
+* Loading SaveGame no longer calls `Start` node on all loaded Sub Graphs.
 * Fixed some localization key collisions (submitted by Drakynfly).
