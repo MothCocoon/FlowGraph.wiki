@@ -1,13 +1,18 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 Check [board for all planned tasks](https://github.com/MothCocoon/FlowGraph/projects/1).
 
-This release includes pull requests from the community: Drakynfly (Guy Lundvall), LunaRyuko (Luna Ryuko Zaremba), ryanjon2040.
+This release includes pull requests from the community: Drakynfly (Guy Lundvall), kathelon (Erdem Acar), LunaRyuko (Luna Ryuko Zaremba), Mephiztopheles (Markus Ahrweiler), ryanjon2040, seimei0083 (Joseph).
 
 ## Flow Node
 * `UFlowNodeBlueprint` isn't marked as final anymore, it's now possible to extend it (submitted by LunaRyuko)
 * It's now possible to mark a Flow Node class as `bCanDelete` and `bCanDuplicate` without creating the `UFlowGraphNode` class just for that. (submitted by ryanjon2040)
 * It's now possible to deprecate Flow Nodes. Simply set the `bNodeDeprecated` flag to True. You can provide a replacement class by choosing another Flow Node as `ReplacedBy` class. Nodes deprecated this way continue to work normally.
+* Added DeniedClasses as option to blacklist FlowNodes. (submitted by Mephiztopheles)
 * Fixed typo in `JumpToNodeDefinition` label (submitted by Drakynfly)
+
+## Specific nodes
+* Added Restart input pin to the `UFlowNode_Timer` node. (submitted by kathelon)
+* `UFlowNode_PlayLevelSequence` now takes into account `CustomTimeDilation` of actor owning Root Flow (actor with a Flow Component creating that Flow Graph instance). (submitted by seimei0083)
 
 ## Fixes
 * Clearing `UFlowSaveGame` in `UFlowSubsystem::OnGameSaved` method, before serializing the current data. This prevents the critical issue if game-specific code passes reused SaveGame object here. We only remove data from the current world and global Flow Graph instances (not bound to any world). We keep data from all other worlds.
