@@ -8,10 +8,10 @@ This is the first release for UE 5.0, and the last one for UE 4.25.
 * [Flow 4.25](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.2-4.25)
 
 ## Flow Node
-* `UFlowNodeBlueprint` isn't marked as final anymore, it's now possible to extend it (submitted by LunaRyuko)
-* It's now possible to mark a Flow Node class as `bCanDelete` and `bCanDuplicate` without creating the `UFlowGraphNode` class just for that. (submitted by ryanjon2040)
 * It's now possible to deprecate Flow Nodes. Simply set the `bNodeDeprecated` flag to True. You can provide a replacement class by choosing another Flow Node as `ReplacedBy` class. Nodes deprecated this way continue to work normally.
+* It's now possible to mark a Flow Node class as `bCanDelete` and `bCanDuplicate` without creating the `UFlowGraphNode` class just for that. (submitted by ryanjon2040)
 * Added DeniedClasses as option to blacklist FlowNodes. (submitted by Mephiztopheles)
+* `UFlowNodeBlueprint` isn't marked as final anymore, it's now possible to extend it (submitted by LunaRyuko)
 * Added `IsInputConnected` method.
 * Fixed typo in `JumpToNodeDefinition` label (submitted by Drakynfly)
 
