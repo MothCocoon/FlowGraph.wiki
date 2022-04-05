@@ -1,7 +1,11 @@
-This is the first release for UE 5.0.
-This is also the last release for UE 4.25.
-
 This release includes pull requests from the community: Drakynfly (Guy Lundvall), kathelon (Erdem Acar), LunaRyuko (Luna Ryuko Zaremba), Mephiztopheles (Markus Ahrweiler), ryanjon2040, seimei0083 (Joseph).
+
+This is the first release for UE 5.0, and the last one for UE 4.25.
+
+* [Flow 5.0](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.2-5.0)
+* [Flow 4.27](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.2-4.27)
+* [Flow 4.26](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.2-4.26)
+* [Flow 4.25](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.2-4.25)
 
 ## Flow Node
 * `UFlowNodeBlueprint` isn't marked as final anymore, it's now possible to extend it (submitted by LunaRyuko)
