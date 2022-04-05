@@ -1,5 +1,5 @@
-This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
-Check [board for all planned tasks](https://github.com/MothCocoon/FlowGraph/projects/1).
+This is the first release for UE 5.0.
+This is also the last release for UE 4.25.
 
 This release includes pull requests from the community: Drakynfly (Guy Lundvall), kathelon (Erdem Acar), LunaRyuko (Luna Ryuko Zaremba), Mephiztopheles (Markus Ahrweiler), ryanjon2040, seimei0083 (Joseph).
 
