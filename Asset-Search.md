@@ -7,7 +7,8 @@ It requires a trivial change in the engine code, so it's not available in launch
 # Unlocking feature
 If you're compiling your own engine version, you can easily unlock this feature.
 - Merge the aforementioned pull request.
-- Open `FFlowAssetIndexer` class in the FlowEditor module and follow the instructions in the comments.
+- Open `FFlowAssetIndexer` class, simply uncomment it.
+- Go to `FFlowEditorModule::RegisterAssetIndexers` body and uncomment line registering that indexer class.
 
 # Using feature
 - Make sure the `Asset Search` plugin is enabled in your project.
