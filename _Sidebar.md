@@ -3,6 +3,7 @@
  <ul>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/FAQ">FAQ</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Getting-Started">Getting Started</a></li>
+  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search">Asset Search</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Supported-Unreal-Engine-versions">Supported UE Versions</a></li>
  </ul>
 </li>
