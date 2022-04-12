@@ -7,6 +7,11 @@ This is the first release for UE 5.0, and the last one for UE 4.25.
 * [Flow 4.26](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.2-4.26)
 * [Flow 4.25](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.2-4.25)
 
+Flow Solo (sample project) releases
+* [Flow Solo 5.0](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.2-5.0)
+* [Flow Solo 4.27](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.2-4.27)
+* [Flow Solo 4.26](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.2-4.26)
+
 ## Flow Node
 * It's now possible to deprecate Flow Nodes. Simply set the `bNodeDeprecated` flag to True. You can provide a replacement class by choosing another Flow Node as `ReplacedBy` class. Nodes deprecated this way continue to work normally.
 * It's now possible to mark a Flow Node class as `bCanDelete` and `bCanDuplicate` without creating the `UFlowGraphNode` class just for that. (submitted by ryanjon2040)
