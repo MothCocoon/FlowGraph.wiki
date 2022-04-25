@@ -2,7 +2,7 @@ Searching inside Flow Assets is available since version 1.3.
 
 It's based on the engine plugin added in UE 4.26. The plugin is marked as beta, probably because of the search performance.
 
-It requires a trivial change in the engine code, so it's not available in launcher engine builds at the moment. Vote on [this Pull Request](https://github.com/EpicGames/UnrealEngine/pull/9070), if you'd like Epic to include this change in the next engine version.
+It requires a trivial change in the engine code, so it's not available in launcher engine builds at the moment. [Pull Request](https://github.com/EpicGames/UnrealEngine/pull/9070) has been accepted by Epic, so Asset Search will be active in launcher builds since UE 5.1.
 
 # Unlocking feature
 If you're compiling your own engine version, you can easily unlock this feature.
