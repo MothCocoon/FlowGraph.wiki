@@ -4,7 +4,10 @@ Check [board for all planned tasks](https://github.com/MothCocoon/FlowGraph/proj
 This release includes pull requests from the community: [no one yet]
 
 ## New: Asset Search
-* Implemented Asset Search for Flow Assets. It's now possible to use properties of Flow Assets and Flow Nodes. Sadly, it requires engine modification. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search).
+* Implemented Asset Search for Flow Assets. It's now possible to use properties of Flow Assets and Flow Nodes. Sadly, it requires engine modification in engine versions prior to UE 5.1. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search).
+
+## Fixes
+* Prevented crash if `SubGraph` node would try to instantiate the same Flow Asset as the asset containing this `SubGraph` node. Such an option is still disabled by default, so we could avoid triggering an accidental infinite loop. Users can remove this limitation by checking the `bCanInstanceIdenticalAsset` flag on the specific `SubGraph` nodes.
 
 
 
