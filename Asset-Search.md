@@ -7,8 +7,8 @@ It requires trivial changes in the engine code, so it's not available in launche
 * [Fixed Asset Search indexing for FSoftObjectPtr representing references to non-assets (i.e. AActor instances)](https://github.com/EpicGames/UnrealEngine/pull/9175)
 
 # Unlocking feature
-If you're compiling your own engine version, you can easily unlock this feature.
-- Merge the aforementioned pull request.
+You can easily unlock this feature prior to UE 5.1, if you're compiling the engine from the source.
+- Merge the aforementioned pull requests.
 - Open `FFlowAssetIndexer` class, simply uncomment it.
 - Go to `FFlowEditorModule::RegisterAssetIndexers` body and uncomment line registering that indexer class.
 
