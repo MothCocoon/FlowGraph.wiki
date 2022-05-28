@@ -1,6 +1,6 @@
 This release addresses the first wave of feedback I'm receiving from early adopters. It includes pull requests from the community: BorMor (Sergey Vikhirev), IceRiverr, Mahoukyou, Mephiztopheles (Markus Ahrweiler), moadib (Marat Yakupov), ryanjon2040, Solessfir (Constantine Romakhov), sturcotte06.
 
-This is the first release for UE 4.27 and UE5 Early Access. Additionally, the GitHub repository includes branches: 5.0, ue5-main.
+This is the first release for UE 4.27 and UE5 Early Access.
 
 This is also the last release for UE 4.22, 4.23, 4.24. Already a few improvements in v1.1 couldn't be backported.
 
