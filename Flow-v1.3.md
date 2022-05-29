@@ -7,8 +7,8 @@ This release includes pull requests from the community: ryanjon2040, seimei0083.
 * Implemented Asset Search for Flow Assets. It's now possible to use properties of Flow Assets and Flow Nodes. Sadly, it requires engine modification in engine versions prior to UE 5.1. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search).
 
 ## New: Force Pin Activation
-* It's a new debugging feature available from Pin's context menu during PIE.
-* Allows pushing the graph execution in case of blockers, i.e. specific node doesn't work for whatever reason and we wanted to continue playtesting.
+* It's a debugging feature available from Pin's context menu during PIE.
+* Allows pushing the graph execution in case of blockers, i.e. specific node doesn't work for whatever reason and we want to continue playtesting.
 * It works both on Input pins and Output pins. You can even trigger unconnected Input pins this way.
 
 ## Graph
