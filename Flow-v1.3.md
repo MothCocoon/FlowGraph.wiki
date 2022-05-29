@@ -11,6 +11,8 @@ This release includes pull requests from the community: ryanjon2040, seimei0083.
 * Allows pushing the graph execution in case of blockers, i.e. specific node doesn't work for whatever reason and we want to continue playtesting.
 * It works both on Input pins and Output pins. You can even trigger unconnected Input pins this way.
 
+https://user-images.githubusercontent.com/5065057/170873247-228c30d6-af53-451e-8bfb-1dd4c39248a7.mp4
+
 ## Graph
 * Added `NodeDoubleClickTarget` setting to Flow Graph editor settings. Now users can choose if double-clicking node opens "Node Definition" (node's blueprint editor or C++ class in IDE) or the "Primary Asset" (i.e. Dialogue asset for PlayDialogue node). (inspired by ryanjon2040's pull request)
 * Added `bStartNodePlacedAsGhostNode` flag to `UFlowAsset` class. If set to True, `Start` node in the newly created asset will be displayed as a ghost node. (based on ryanjon2040's pull request)
