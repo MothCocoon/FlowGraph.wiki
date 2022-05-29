@@ -6,6 +6,11 @@ This release includes pull requests from the community: ryanjon2040, seimei0083.
 ## New: Asset Search
 * Implemented Asset Search for Flow Assets. It's now possible to use properties of Flow Assets and Flow Nodes. Sadly, it requires engine modification in engine versions prior to UE 5.1. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search).
 
+## New: Force Pin Activation
+* It's a new debugging feature available from Pin's context menu during PIE.
+* Allows pushing the graph execution in case of blockers, i.e. specific node doesn't work for whatever reason and we wanted to continue playtesting.
+* It works both on Input pins and Output pins. You can even trigger unconnected Input pins this way.
+
 ## Graph
 * Added `NodeDoubleClickTarget` setting to Flow Graph editor settings. Now users can choose if double-clicking node opens "Node Definition" (node's blueprint editor or C++ class in IDE) or the "Primary Asset" (i.e. Dialogue asset for PlayDialogue node). (inspired by ryanjon2040's pull request)
 * Added `bStartNodePlacedAsGhostNode` flag to `UFlowAsset` class. If set to True, `Start` node in the newly created asset will be displayed as a ghost node. (based on ryanjon2040's pull request)
