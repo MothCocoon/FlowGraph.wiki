@@ -14,5 +14,8 @@ It's important to perform Step 3 after Step 2. Otherwise, reference to the Flow 
 ## Including GitHub repository to your own repository
 You can include this plugin repository as a dependency of your own Git project. It can be done by using Git submodules. 
 ```
-git submodule add -b 4.26 https://github.com/MothCocoon/FlowGraph.git Plugins/Flow
+git submodule add -b 5.0 https://github.com/MothCocoon/FlowGraph.git Plugins/Flow
 ```
+
+## Useful tools
+* [Subsystem Browser plugin](https://github.com/aquanox/SubsystemBrowserPlugin) works really well with Flow Graph, as it displays runtime data of subsystems i.e. Flow Subsystem.
