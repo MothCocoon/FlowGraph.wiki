@@ -8,7 +8,7 @@
 <li>Guides
  <ul>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search">Asset Search</a></li>
-  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Generic-events">Generic events</a></li>
+  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Generic-Gameplay-Tag-events">Generic Gameplay Tag events</a></li>
  </ul>
 </li>
 <li>API
