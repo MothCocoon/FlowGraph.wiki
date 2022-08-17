@@ -24,6 +24,7 @@ This release includes pull requests from the community: dnault1, iknowDavenMC, r
 ## Specific Nodes
 * Added out-of-box support for applying Transform Origin via `PlayLevelSequence` node. It can be enabled by `bUseGraphOwnerAsTransformOrigin` flag on the node. Read official docs on [Transform Origin feature](https://docs.unrealengine.com/5.0/en-US/creating-level-sequences-with-dynamic-transforms-in-unreal-engine/). (code changes based seimei0083's pull request)
 * Removed limitation of executing only the first found `CustomInput` node with given Event Name. It was actually more confusing than useful.
+* Fixed one place in `UFlowNode_ComponentObserver` where `IdentityMatchType` property wasn't respected.
 * Fixed highlighting of activate wire coming out of Custom Input node.
 
 ## SaveGame support
