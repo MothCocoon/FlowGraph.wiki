@@ -2,7 +2,7 @@
 There's a separate repository including [a sample single-player project called FlowSolo](https://github.com/MothCocoon/FlowSolo), so you can easily check how this plug-in works. It includes
 * Flow plugin
 * Additional C++ Flow nodes, as `FlowQuest` plugin.
-* Simple map with a single Flow Graph - which I used to create a video presentation.
+* Simple map with a few Flow Graphs.
 
 ## Adding Flow Graph to your project
 1. Unpack the plugin to the Plugins folder in your project folder. If you don't have such a folder yet, simply create it.
