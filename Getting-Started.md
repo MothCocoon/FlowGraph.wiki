@@ -4,7 +4,7 @@ There's a separate repository including [a sample single-player project called F
 * Additional C++ Flow nodes, as `FlowQuest` plugin.
 * Simple map with a single Flow Graph - which I used to create a video presentation.
 
-## Adding Flow Graph to your own project
+## Adding Flow Graph to your project
 1. Unpack the plugin to the Plugins folder in your project folder. If you don't have such a folder yet, simply create it.
 2. First of all, open Project Settings in the editor. Change `World Settings` to the `Flow World Settings` class and restart the editor. By default, this special class starts the Flow assigned to the map, just when starting the game. So it serves as a replacement for BeginPlay in the level blueprint.
 3. You can assign Flow Asset to the map via the Flow toolbar above the main viewport. Assigning it directly via the World Settings editor window also works.
