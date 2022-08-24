@@ -13,6 +13,7 @@ This release includes pull requests from the community: dnault1, iknowDavenMC, r
 
 ## Flow Subsystem
 * Breaking change for C++ users. `UFlowSubsystem::GetActors` methods now return only actors of a given type. Previous implementation moved to `UFlowSubsystem::GetActorsAndComponents`.
+* Implemented support for launching multiple DIFFERENT flows for a single owner, i.e. World Settings, Player Controller, etc. Now when starting/finishing/obtaining a Root Flow instance, you need to provide a Template Asset as the parameter.
 * Added `bExactMatch` bool parameter to all blueprints and C++ methods returning actors/components registered to the Flow Component Registry. If this new option is set to False, the search will accept Flow Components with Identity Tags only partially matching provided tag. Be careful, this new option might be very costly as all registered tags needs are iterated in the loop. Const of using the original option (`bExactMatch` set to True) is constant. (implementation inspired by iknowDavenMC's pull request)
 
 ## Graph
