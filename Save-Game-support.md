@@ -11,7 +11,9 @@ You control which properties are included in SaveGame by marking C++ properties 
 ## Quick sample
 You can find a quick example of integrating Flow into your SaveGame setup in the `FlowSolo` demo project. Here's [simple C++ classes related to this](https://github.com/MothCocoon/FlowSolo/tree/main/Source/FlowSolo/Public/Core).
 
+Note: You might need to call `UFlowSubsystem::LoadRootFlow` manually on your Root Flow owners if you're loading a game while the world is already active. Flow Component does automatically call `LoadRootFlow` only on BeginPlay! Supporting in-game loading is up to you.
+
 ## Support for graphs not instantiated from the Flow Component
 It's possible to create Root Flow for any UObject owner, i.e. Player Controller or some subsystem. However, in this case, you need to support Save/Load logic a bit on your own.
-* You have to call `UFlowSubsystem::LoadRootFlow` on this custom owner after deserializing SaveGame with `UFlowSubsystem::OnGameLoaded`.
+* You might need to call `UFlowSubsystem::LoadRootFlow` on this custom owner (not including Flow Component) after deserializing SaveGame with `UFlowSubsystem::OnGameLoaded`. Look at the sample code linked above, you need to iterate on owners if they don't include Flow Component's logic.
 * If your Root Flow is created on UObject owner that doesn't belong to the world (Game Instance or its subsystem), you need to override `IsBoundToWorld()` method in your custom `UFlowAsset` class.
