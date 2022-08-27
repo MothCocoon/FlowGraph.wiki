@@ -16,4 +16,4 @@ Note: You might need to call `UFlowSubsystem::LoadRootFlow` manually on your Roo
 ## Support for graphs not instantiated from the Flow Component
 It's possible to create Root Flow for any UObject owner, i.e. Player Controller or some subsystem. However, in this case, you need to support Save/Load logic a bit on your own.
 * You might need to call `UFlowSubsystem::LoadRootFlow` on this custom owner (not including Flow Component) after deserializing SaveGame with `UFlowSubsystem::OnGameLoaded`. Look at the sample code linked above, you need to iterate on owners if they don't include Flow Component's logic.
-* If your Root Flow is created on UObject owner that doesn't belong to the world (Game Instance or its subsystem), you need to override `IsBoundToWorld()` method in your custom `UFlowAsset` class.
+* If your Root Flow is created on UObject owner that doesn't belong to the world (Game Instance or its subsystem), you need to set `bWorldBound` property on your Flow Asset to False.
