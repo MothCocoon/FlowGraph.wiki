@@ -37,7 +37,7 @@ This release includes pull requests from the community: dnault1, iknowDavenMC, r
 ## SaveGame support
 * Fixed case where restoring Root Flow from the save might not work, if we were loading the game without changing or reloading the world.
 * Added throwing a permanent onscreen error if Flow Component starting Root Flow has no Identity Tag assigned. This is important, as it would break loading SaveGame for this component.
-* Exposed bWorldBound bool to eliminate the need to subclass UFlowAsset for simple world-independent Root Flows.
+* Exposed `bWorldBound` bool to eliminate the need to subclass UFlowAsset for simple world-independent Root Flows.
 
 
 
