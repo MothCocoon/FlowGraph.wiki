@@ -16,7 +16,7 @@ This release includes pull requests from the community: dnault1, iknowDavenMC, r
 * Implemented support for launching multiple DIFFERENT flows for a single owner, i.e. World Settings, Player Controller, etc. Now when starting/finishing/obtaining a Root Flow instance, you need to provide a Template Asset as the parameter.
 
 ## Flow Node blueprint
-* Added blueprint TriggerOutputPin method with a convenient dropdown for Pin Name selection.
+* Added blueprint `TriggerOutputPin` method with a convenient dropdown for Pin Name selection.
 
 ## Graph
 * Added `PinFriendlyName` to `Flow Pin` definition. You can use it to override PinName without the need to update graph connections.
