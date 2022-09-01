@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: dnault1, iknowDavenMC, ryanjon2040, seimei0083.
+This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), dnault1, iknowDavenMC, ryanjon2040, seimei0083.
 
 ## New: Asset Search
 * Implemented Asset Search for Flow Assets. It's now possible to use properties of Flow Assets and Flow Nodes. Sadly, it requires engine modification in engine versions prior to UE 5.1. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search).
@@ -29,6 +29,7 @@ This release includes pull requests from the community: dnault1, iknowDavenMC, r
 * Fixed issue where clicking the `Add Pin` button on the node would add Input pin instead of the Output pin. It was happening if adding both Input and Output pins have been enabled on the given node class.
 
 ## Specific Nodes
+* Added option to replicate Level Sequence over network via `PlayLevelSequence` node. (contributed by ArseniyZvezda)
 * Added out-of-box support for applying Transform Origin via `PlayLevelSequence` node. It can be enabled by `bUseGraphOwnerAsTransformOrigin` flag on the node. Read official docs on [Transform Origin feature](https://docs.unrealengine.com/5.0/en-US/creating-level-sequences-with-dynamic-transforms-in-unreal-engine/). (code changes based seimei0083's pull request)
 * Fixed one place in `UFlowNode_ComponentObserver` where `IdentityMatchType` property wasn't respected.
 * Fixed a rare case in `UFlowNode_ComponentObserver` where the loop in `StartObserving` method would keep on iterating after the node finished its work.
