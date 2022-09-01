@@ -24,6 +24,7 @@ This release includes pull requests from the community: dnault1, iknowDavenMC, r
 * Added `NodeDoubleClickTarget` setting to Flow Graph editor settings. Now users can choose if double-clicking node opens "Node Definition" (node's blueprint editor or C++ class in IDE) or the "Primary Asset" (i.e. Dialogue asset for PlayDialogue node). (inspired by ryanjon2040's pull request)
 * Added `AssetGuid` property to `UFlowAsset`. It might be helpful in advanced cases of save systems, where the game might need to save per-asset progress, i.e. used dialogue choices. A programmer might save asset name to SaveGame, but... renaming/moving asset post-launch would break saves.
 * Added `bStartNodePlacedAsGhostNode` flag to `UFlowAsset` class. If set to True, `Start` node in the newly created asset will be displayed as a ghost node. (based on ryanjon2040's pull request)
+* Support keyword search for node search in graph. (contributed by ryanjon2040)
 * Prevented crash if `SubGraph` node would try to instantiate the same Flow Asset as the asset containing this `SubGraph` node. Such an option is still disabled by default, so we could avoid triggering an accidental infinite loop. Users can remove this limitation by checking the `bCanInstanceIdenticalAsset` flag on the specific `SubGraph` nodes.
 * Fixed issue where clicking the `Add Pin` button on the node would add Input pin instead of the Output pin. It was happening if adding both Input and Output pins have been enabled on the given node class.
 
