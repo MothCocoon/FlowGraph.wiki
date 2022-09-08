@@ -2,13 +2,13 @@ This is the upcoming release. This page is updated regularly, after pushing chan
 
 This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), dnault1, iknowDavenMC, ryanjon2040, seimei0083.
 
-## New: Asset Search
-* Implemented Asset Search for Flow Assets. It's now possible to use properties of Flow Assets and Flow Nodes. Sadly, it requires engine modification in engine versions prior to UE 5.1. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search).
-
 ## New: Force Pin Activation
 * It's a debugging feature available from Pin's context menu during PIE.
 * Allows pushing the graph execution in case of blockers, i.e. specific node doesn't work for whatever reason and we want to continue playtesting.
 * It works both on Input pins and Output pins. You can even trigger unconnected Input pins this way.
+
+## New: Asset Search
+* Implemented Asset Search for Flow Assets. It's now possible to use properties of Flow Assets and Flow Nodes. Sadly, it requires engine modification in engine versions prior to UE 5.1. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search).
 
 ## Flow Subsystem
 * Breaking change for C++ users. `UFlowSubsystem::GetActors` methods now return only actors of a given type. Previous implementation moved to `UFlowSubsystem::GetActorsAndComponents`.
@@ -41,6 +41,9 @@ This release includes pull requests from the community: ArseniyZvezda (Arseniy Z
 * Added throwing a permanent onscreen error if Flow Component starting Root Flow has no Identity Tag assigned. This is important, as it would break loading SaveGame for this component.
 * Exposed `bWorldBound` bool to eliminate the need to subclass UFlowAsset for simple world-independent Root Flows.
 
-
+## Asset creation
+* Added logic allowing to add `FlowAsset` and `FlowNode` blueprints to already existing asset categories, i.e. "Gameplay". (contributed by Bargestt)
+* From now if you'd clear the `Default Flow Asset Class` value when creating a new Flow Asset you'd get a "Pick Flow Asset Class" dialog. This might come in handy if have multiple Flow-based systems in the project. (contributed by Bargestt)
+* Added `ConfigRestartRequired` to a few Flow Graph Settings properties. (contributed by Bargestt)
 
 
