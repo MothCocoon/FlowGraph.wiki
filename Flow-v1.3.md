@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), dnault1, iknowDavenMC, ryanjon2040, seimei0083.
+This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), Bargestt, dnault1, iknowDavenMC, ryanjon2040, seimei0083.
 
 ## New: Force Pin Activation
 * It's a debugging feature available from Pin's context menu during PIE.
