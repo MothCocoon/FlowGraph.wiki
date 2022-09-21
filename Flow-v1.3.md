@@ -10,13 +10,24 @@ This release includes pull requests from the community: ArseniyZvezda (Arseniy Z
 ## New: Asset Search
 * Implemented Asset Search for Flow Assets. It's now possible to use properties of Flow Assets and Flow Nodes. Sadly, it requires engine modification in engine versions prior to UE 5.1. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search).
 
+## Flow Node
+* Added `AllowedAssetClasses` & `DeniedAssetClasses` to Flow Node class. Flow Node class now can be defined in which Flow Asset class can be placed. So it's another way of defining it - as the Flow Asset class has a similar list of Flow Node classes for a long time.
+
+## Flow Node blueprint
+* Added blueprint `TriggerOutputPin` method with a convenient dropdown for Pin Name selection.
+
+## Specific Nodes
+* Added option to replicate Level Sequence over a network via `PlayLevelSequence` node. (contributed by ArseniyZvezda)
+* Added out-of-box support for applying Transform Origin via `PlayLevelSequence` node. It can be enabled by `bUseGraphOwnerAsTransformOrigin` flag on the node. Read official docs on [Transform Origin feature](https://docs.unrealengine.com/5.0/en-US/creating-level-sequences-with-dynamic-transforms-in-unreal-engine/). (code changes based seimei0083's pull request)
+* Fixed one place in `UFlowNode_ComponentObserver` where `IdentityMatchType` property wasn't respected.
+* Fixed a rare case in `UFlowNode_ComponentObserver` where the loop in `StartObserving` method would keep on iterating after the node finished its work.
+* Removed limitation of executing only the first found `CustomInput` node with given Event Name. It was actually more confusing than useful.
+* Fixed highlighting of activate wire coming out of Custom Input node.
+
 ## Flow Subsystem
 * Breaking change for C++ users. `UFlowSubsystem::GetActors` methods now return only actors of a given type. Previous implementation moved to `UFlowSubsystem::GetActorsAndComponents`.
 * Added `bExactMatch` bool parameter to all blueprints and C++ methods returning actors/components registered to the Flow Component Registry. If this new option is set to False, the search will accept Flow Components with Identity Tags only partially matching provided tag. Be careful, this new option might be very costly as all registered tags needs are iterated in the loop. Const of using the original option (`bExactMatch` set to True) is constant. (implementation inspired by iknowDavenMC's pull request)
 * Implemented support for launching multiple DIFFERENT flows for a single owner, i.e. World Settings, Player Controller, etc. Now when starting/finishing/obtaining a Root Flow instance, you need to provide a Template Asset as the parameter.
-
-## Flow Node blueprint
-* Added blueprint `TriggerOutputPin` method with a convenient dropdown for Pin Name selection.
 
 ## Graph
 * Added `PinFriendlyName` to `Flow Pin` definition. You can use it to override PinName without the need to update graph connections.
@@ -24,17 +35,9 @@ This release includes pull requests from the community: ArseniyZvezda (Arseniy Z
 * Added `NodeDoubleClickTarget` setting to Flow Graph editor settings. Now users can choose if double-clicking node opens "Node Definition" (node's blueprint editor or C++ class in IDE) or the "Primary Asset" (i.e. Dialogue asset for PlayDialogue node). (inspired by ryanjon2040's pull request)
 * Added `AssetGuid` property to `UFlowAsset`. It might be helpful in advanced cases of save systems, where the game might need to save per-asset progress, i.e. used dialogue choices. A programmer might save asset name to SaveGame, but... renaming/moving asset post-launch would break saves.
 * Added `bStartNodePlacedAsGhostNode` flag to `UFlowAsset` class. If set to True, `Start` node in the newly created asset will be displayed as a ghost node. (based on ryanjon2040's pull request)
-* Support keyword search for node search in graph. (contributed by ryanjon2040)
+* Support keyword search for node search in the graph. (contributed by ryanjon2040)
 * Prevented crash if `SubGraph` node would try to instantiate the same Flow Asset as the asset containing this `SubGraph` node. Such an option is still disabled by default, so we could avoid triggering an accidental infinite loop. Users can remove this limitation by checking the `bCanInstanceIdenticalAsset` flag on the specific `SubGraph` nodes.
-* Fixed issue where clicking the `Add Pin` button on the node would add Input pin instead of the Output pin. It was happening if adding both Input and Output pins have been enabled on the given node class.
-
-## Specific Nodes
-* Added option to replicate Level Sequence over network via `PlayLevelSequence` node. (contributed by ArseniyZvezda)
-* Added out-of-box support for applying Transform Origin via `PlayLevelSequence` node. It can be enabled by `bUseGraphOwnerAsTransformOrigin` flag on the node. Read official docs on [Transform Origin feature](https://docs.unrealengine.com/5.0/en-US/creating-level-sequences-with-dynamic-transforms-in-unreal-engine/). (code changes based seimei0083's pull request)
-* Fixed one place in `UFlowNode_ComponentObserver` where `IdentityMatchType` property wasn't respected.
-* Fixed a rare case in `UFlowNode_ComponentObserver` where the loop in `StartObserving` method would keep on iterating after the node finished its work.
-* Removed limitation of executing only the first found `CustomInput` node with given Event Name. It was actually more confusing than useful.
-* Fixed highlighting of activate wire coming out of Custom Input node.
+* Fixed issue where clicking the `Add Pin` button on the node would add the Input pin instead of the Output pin. It was happening if adding both Input and Output pins have been enabled on the given node class.
 
 ## SaveGame support
 * Fixed case where restoring Root Flow from the save might not work, if we were loading the game without changing or reloading the world.
