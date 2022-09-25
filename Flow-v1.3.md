@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), Bargestt, dnault1, iknowDavenMC, ryanjon2040, seimei0083.
+This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), Bargestt, dnault1, iknowDavenMC, jhartikainen (Jani Hartikainen), ryanjon2040, seimei0083.
 
 ## New: Force Pin Activation
 * It's a debugging feature available from Pin's context menu during PIE.
@@ -36,6 +36,7 @@ This release includes pull requests from the community: ArseniyZvezda (Arseniy Z
 * Added `AssetGuid` property to `UFlowAsset`. It might be helpful in advanced cases of save systems, where the game might need to save per-asset progress, i.e. used dialogue choices. A programmer might save asset name to SaveGame, but... renaming/moving asset post-launch would break saves.
 * Added `bStartNodePlacedAsGhostNode` flag to `UFlowAsset` class. If set to True, `Start` node in the newly created asset will be displayed as a ghost node. (based on ryanjon2040's pull request)
 * Support keyword search for node search in the graph. (contributed by ryanjon2040)
+* Improve drawing for Reroute nodes that go backward. (contributed by jhartikainen)
 * Prevented crash if `SubGraph` node would try to instantiate the same Flow Asset as the asset containing this `SubGraph` node. Such an option is still disabled by default, so we could avoid triggering an accidental infinite loop. Users can remove this limitation by checking the `bCanInstanceIdenticalAsset` flag on the specific `SubGraph` nodes.
 * Fixed issue where clicking the `Add Pin` button on the node would add the Input pin instead of the Output pin. It was happening if adding both Input and Output pins have been enabled on the given node class.
 
