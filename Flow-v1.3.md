@@ -2,6 +2,8 @@ This is the upcoming release. This page is updated regularly, after pushing chan
 
 This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), Bargestt, dnault1, DoubleDeez (Dylan Dumesnil), iknowDavenMC, jhartikainen (Jani Hartikainen), ryanjon2040, seimei0083.
 
+This is the first release for UE 5.1, and the last one for UE 4.26.
+
 ## New: Force Pin Activation
 * It's a debugging feature available from Pin's context menu during PIE.
 * Allows pushing the graph execution in case of blockers, i.e. specific node doesn't work for whatever reason and we want to continue playtesting.
