@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), Bargestt, dnault1, iknowDavenMC, jhartikainen (Jani Hartikainen), ryanjon2040, seimei0083.
+This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), Bargestt, dnault1, DoubleDeez (Dylan Dumesnil), iknowDavenMC, jhartikainen (Jani Hartikainen), ryanjon2040, seimei0083.
 
 ## New: Force Pin Activation
 * It's a debugging feature available from Pin's context menu during PIE.
@@ -11,7 +11,7 @@ This release includes pull requests from the community: ArseniyZvezda (Arseniy Z
 * Implemented Asset Search for Flow Assets. It's now possible to use properties of Flow Assets and Flow Nodes. Sadly, it requires engine modification in engine versions prior to UE 5.1. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search).
 
 ## Flow Node
-* Added `AllowedAssetClasses` & `DeniedAssetClasses` to Flow Node class. Flow Node class now can be defined in which Flow Asset class can be placed. So it's another way of defining it - as the Flow Asset class has a similar list of Flow Node classes for a long time.
+* Added `AllowedAssetClasses` & `DeniedAssetClasses` to Flow Node class. Flow Node class now can be defined in which Flow Asset class can be placed. So it's another way of defining it - as the Flow Asset class has had a similar list of Flow Node classes for a long time.
 
 ## Flow Node blueprint
 * Added blueprint `TriggerOutputPin` method with a convenient dropdown for Pin Name selection.
@@ -21,7 +21,7 @@ This release includes pull requests from the community: ArseniyZvezda (Arseniy Z
 * Added out-of-box support for applying Transform Origin via `PlayLevelSequence` node. It can be enabled by `bUseGraphOwnerAsTransformOrigin` flag on the node. Read official docs on [Transform Origin feature](https://docs.unrealengine.com/5.0/en-US/creating-level-sequences-with-dynamic-transforms-in-unreal-engine/). (code changes based seimei0083's pull request)
 * Fixed one place in `UFlowNode_ComponentObserver` where `IdentityMatchType` property wasn't respected.
 * Fixed a rare case in `UFlowNode_ComponentObserver` where the loop in `StartObserving` method would keep on iterating after the node finished its work.
-* Removed limitation of executing only the first found `CustomInput` node with given Event Name. It was actually more confusing than useful.
+* Removed limitation of executing only the first found `CustomInput` node with the given Event Name. It was actually more confusing than useful.
 * Fixed highlighting of activate wire coming out of Custom Input node.
 
 ## Flow Subsystem
@@ -32,8 +32,8 @@ This release includes pull requests from the community: ArseniyZvezda (Arseniy Z
 ## Graph
 * Added `PinFriendlyName` to `Flow Pin` definition. You can use it to override PinName without the need to update graph connections.
 * Added GetStatusBackgroundColor method to Flow Node, available in blueprint nodes.
-* Added `NodeDoubleClickTarget` setting to Flow Graph editor settings. Now users can choose if double-clicking node opens "Node Definition" (node's blueprint editor or C++ class in IDE) or the "Primary Asset" (i.e. Dialogue asset for PlayDialogue node). (inspired by ryanjon2040's pull request)
-* Added `AssetGuid` property to `UFlowAsset`. It might be helpful in advanced cases of save systems, where the game might need to save per-asset progress, i.e. used dialogue choices. A programmer might save asset name to SaveGame, but... renaming/moving asset post-launch would break saves.
+* Added `NodeDoubleClickTarget` setting to Flow Graph editor settings. Now users can choose if double-clicking the node opens "Node Definition" (node's blueprint editor or C++ class in IDE) or the "Primary Asset" (i.e. Dialogue asset for PlayDialogue node). (inspired by ryanjon2040's pull request)
+* Added `AssetGuid` property to `UFlowAsset`. It might be helpful in advanced cases of save systems, where the game might need to save per-asset progress, i.e. used dialogue choices. A programmer might save the asset name to SaveGame, but... renaming/moving an asset post-launch would break saves.
 * Added `bStartNodePlacedAsGhostNode` flag to `UFlowAsset` class. If set to True, `Start` node in the newly created asset will be displayed as a ghost node. (based on ryanjon2040's pull request)
 * Support keyword search for node search in the graph. (contributed by ryanjon2040)
 * Improve drawing for Reroute nodes that go backward. (contributed by jhartikainen)
@@ -50,4 +50,5 @@ This release includes pull requests from the community: ArseniyZvezda (Arseniy Z
 * From now if you'd clear the `Default Flow Asset Class` value when creating a new Flow Asset you'd get a "Pick Flow Asset Class" dialog. This might come in handy if have multiple Flow-based systems in the project. (contributed by Bargestt)
 * Added `ConfigRestartRequired` to a few Flow Graph Settings properties. (contributed by Bargestt)
 
-
+# UE 5.1
+* Rename uses of FEditorStyle to FAppStyle as it's been deprecated in 5.1. (contributed by DoubleDeez)
