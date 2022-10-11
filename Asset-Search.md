@@ -25,5 +25,5 @@ You can easily unlock this feature prior to UE 5.1 if you're compiling the engin
 If you merged my last PR from the list above, you can exclude specific asset types from Asset Search indexing. Either on the project level (via Project Settings) or user level (Editor Preferences).
 Simply configure Search Roles.
 
-Here's the list of asset types supported out-of-box, hardcoded in the engine's code.
+Here's the list of asset types supported out-of-box, hardcoded in the engine's code. (as of UE 5.0)
 ![image](https://user-images.githubusercontent.com/5065057/175774889-bf4b3ed4-ba6b-47e2-af17-10320e3da8c1.png)
