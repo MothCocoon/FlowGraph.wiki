@@ -11,9 +11,8 @@ Not yet approved pull requests
 
 # Unlocking feature
 You can easily unlock this feature prior to UE 5.1 if you're compiling the engine from the source.
-- Merge the aforementioned pull requests.
-- Open `FFlowAssetIndexer` class, simply uncomment it.
-- Go to `FFlowEditorModule::RegisterAssetIndexers` body and uncomment line registering that indexer class.
+* Merge the aforementioned pull requests.
+* Change the value of `ENABLE_FLOW_SEARCH` preprocessor macro to 1.
 
 # Using feature
 - Make sure the `Asset Search` plugin is enabled in your project.
