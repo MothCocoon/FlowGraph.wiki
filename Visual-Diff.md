@@ -6,9 +6,7 @@ It requires trivial changes in the engine code, so it's not available in launche
 # Unlocking feature
 You can unlock this feature if you're compiling the UE 5.1 from the source.
 * Merge the aforementioned pull request.
-* Uncomment content of the `SFlowDiff` class.
-* Uncomment content of the `FlowDiffControl` class.
-* Uncomment `AssetTypeActions_FlowAsset::PerformAssetDiff` method.
-* Uncomment diff part of `FFlowAssetToolbar::BuildAssetToolbar`.
+* Change the value of `ENABLE_FLOW_DIFF` preprocessor macro to 1.
 
 ![image](https://user-images.githubusercontent.com/5065057/195710806-97f131e8-383c-4497-a0ab-c8a86e13967b.png)
+ 
