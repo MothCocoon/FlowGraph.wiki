@@ -10,10 +10,10 @@ This is the first release for UE 5.1, and the last one for UE 4.26.
 * It works both on Input pins and Output pins. You can even trigger unconnected Input pins this way.
 
 ## New: Asset Search
-* Implemented Asset Search for Flow Assets. It's now possible to use properties of Flow Assets and Flow Nodes. Sadly, it requires engine modification in engine versions prior to UE 5.1. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search).
+* Implemented Asset Search for Flow Assets. It's now possible to use properties of Flow Assets and Flow Nodes.  Enabling it requires engine modification in engine versions prior to UE 5.1. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search).
 
 ## New: Visual Diff
-* Implemented Visual Diff for Flow Assets. Sadly, it requires engine modification. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Visual-Diff).
+* Implemented Visual Diff for Flow Assets. Enabling it requires engine modification in engine versions prior to UE 5.1. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Visual-Diff).
 
 ## Flow Node
 * Added `AllowedAssetClasses` & `DeniedAssetClasses` to Flow Node class. Flow Node class now can be defined in which Flow Asset class can be placed. So it's another way of defining it - as the Flow Asset class has had a similar list of Flow Node classes for a long time.
