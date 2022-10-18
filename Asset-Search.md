@@ -2,17 +2,15 @@ Searching inside Flow Assets is available since version 1.3. It's been enabled i
 
 It's based on the engine plugin added in UE 4.26. The plugin is marked as beta, probably because of the search performance.
 
-It requires trivial changes in the engine code, so it's not available in launcher engine builds prior to 5.1. Epic engineers accepted these pull requests in that engine version.
-* [Added ASSETSEARCH_API to Asset Indexer classes](https://github.com/EpicGames/UnrealEngine/pull/9070)
-* [Fixed Asset Search indexing for FSoftObjectPtr representing references to non-assets (i.e. AActor instances)](https://github.com/EpicGames/UnrealEngine/pull/9175)
-
-Not yet approved pull requests
-* [Added IgnoredClasses to Asset Search settings ](https://github.com/EpicGames/UnrealEngine/pull/9332)
-
 # Unlocking feature
 You can easily unlock this feature prior to UE 5.1 if you're compiling the engine from the source.
-* Merge the aforementioned pull requests.
+* Merge these pull requests, accepted by Epic engineers during UE 5.1 development.
+  * [Added ASSETSEARCH_API to Asset Indexer classes](https://github.com/EpicGames/UnrealEngine/pull/9070)
+  * [Fixed Asset Search indexing for FSoftObjectPtr representing references to non-assets (i.e. AActor instances)](https://github.com/EpicGames/UnrealEngine/pull/9175)
 * Change the value of `ENABLE_FLOW_SEARCH` preprocessor macro to 1.
+
+Not yet approved pull requests
+* [Added Search Roles to Asset Search settings](https://github.com/EpicGames/UnrealEngine/pull/9332)
 
 # Using feature
 - Make sure the `Asset Search` plugin is enabled in your project.
