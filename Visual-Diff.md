@@ -1,13 +1,11 @@
 Visual Diff on Flow Asset is available since version 1.3. It's gonna be enabled in launcher builds since UE 5.1 Preview 3.
 
-It requires trivial changes in the engine code, so it's not available in launcher engine builds prior to 5.1 Preview 3. Epic engineer accepted this pull request in that engine version.
-* [Adding KISMET_API allows creating visual Diff for custom node graph editors!](https://github.com/EpicGames/UnrealEngine/pull/9659)
-
 ![image](https://user-images.githubusercontent.com/5065057/195710806-97f131e8-383c-4497-a0ab-c8a86e13967b.png)
 
 # Unlocking feature
-You can unlock this feature if you're compiling the UE 5.1 from the source.
-* Merge the aforementioned pull request.
+You can already unlock this feature if you're compiling the UE 5.1 from the source.
+* Merge this pull request, Epic engineer accepted this pull request in that engine version.
+  * [Adding KISMET_API allows creating visual Diff for custom node graph editors!](https://github.com/EpicGames/UnrealEngine/pull/9659)
 * Change the value of `ENABLE_FLOW_DIFF` preprocessor macro to 1.
 
 If you'd like to have this feature in UE 5.0, there's much more work... You have to backport engine changes from 5.1.
