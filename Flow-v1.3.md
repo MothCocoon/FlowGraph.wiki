@@ -31,7 +31,7 @@ This is the first release for UE 5.1, and the last one for UE 4.26.
 * Fixed one place in `UFlowNode_ComponentObserver` where `IdentityMatchType` property wasn't respected.
 * Fixed a rare case in `UFlowNode_ComponentObserver` where the loop in `StartObserving` method would keep on iterating after the node finished its work.
 * Removed limitation of executing only the first found `CustomInput` node with the given Event Name. It was actually more confusing than useful.
-* Fixed highlighting of activate wire coming out of Custom Input node.
+* Fixed highlighting of activate wire coming out of `CustomInput` node.
 
 ## Flow Subsystem
 * Breaking change for C++ users. `UFlowSubsystem::GetActors` methods now return only actors of a given type. Previous implementation moved to `UFlowSubsystem::GetActorsAndComponents`.
