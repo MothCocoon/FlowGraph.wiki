@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), Bargestt, Cchnn, dnault1, DoubleDeez (Dylan Dumesnil), iknowDavenMC, jhartikainen (Jani Hartikainen), ryanjon2040, seimei0083.
+This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), Bargestt, Cchnn, dnault1, DoubleDeez (Dylan Dumesnil), iknowDavenMC, jhartikainen (Jani Hartikainen), Mephiztopheles (Markus Ahrweiler), ryanjon2040, seimei0083.
 
 This is the first release for UE 5.1, and the last one for UE 4.26.
 
@@ -18,12 +18,14 @@ This is the first release for UE 5.1, and the last one for UE 4.26.
 ## Flow Node
 * Added `AllowedAssetClasses` & `DeniedAssetClasses` to Flow Node class. Flow Node class now can be defined in which Flow Asset class can be placed. So it's another way of defining it - as the Flow Asset class has had a similar list of Flow Node classes for a long time.
 * Added `OnActivate` event, called while activating the node (executing any input for the first time). (contributed by Cchnn).
+* Refactored numbered pins support, so it would fully safe to add regular pins.
 * Added `CanFinishGraph` method, so the logic of finishing the graph from the node isn't hardcoded to the `Finish` node anymore.
 
 ## Flow Node blueprint
 * Added blueprint `TriggerOutputPin` method with a convenient dropdown for Pin Name selection.
 
 ## Specific Nodes
+* Now it's possible to disable infinite execution of the OR node. Now OR node executes output only once, by default. Added logic to enable/disable the `Logical OR` node. This can be a breaking change if you somewhere relied on an infinitely working OR node. You can fix this by changing the `Execution Limit` value to 0. (based on Mephiztopheles\s pull request)
 * Added option to replicate Level Sequence over a network via `PlayLevelSequence` node. (contributed by ArseniyZvezda)
 * Added out-of-box support for applying Transform Origin via `PlayLevelSequence` node. It can be enabled by `bUseGraphOwnerAsTransformOrigin` flag on the node. Read official docs on [Transform Origin feature](https://docs.unrealengine.com/5.0/en-US/creating-level-sequences-with-dynamic-transforms-in-unreal-engine/). (code changes based seimei0083's pull request)
 * Fixed one place in `UFlowNode_ComponentObserver` where `IdentityMatchType` property wasn't respected.
