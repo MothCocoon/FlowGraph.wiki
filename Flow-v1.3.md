@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), Bargestt, dnault1, DoubleDeez (Dylan Dumesnil), iknowDavenMC, jhartikainen (Jani Hartikainen), ryanjon2040, seimei0083.
+This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), Bargestt, Cchnn, dnault1, DoubleDeez (Dylan Dumesnil), iknowDavenMC, jhartikainen (Jani Hartikainen), ryanjon2040, seimei0083.
 
 This is the first release for UE 5.1, and the last one for UE 4.26.
 
@@ -17,6 +17,7 @@ This is the first release for UE 5.1, and the last one for UE 4.26.
 
 ## Flow Node
 * Added `AllowedAssetClasses` & `DeniedAssetClasses` to Flow Node class. Flow Node class now can be defined in which Flow Asset class can be placed. So it's another way of defining it - as the Flow Asset class has had a similar list of Flow Node classes for a long time.
+* Added `OnActivate` event, called while activating the node (executing the any input for the first time). (contributed by Cchnn).
 
 ## Flow Node blueprint
 * Added blueprint `TriggerOutputPin` method with a convenient dropdown for Pin Name selection.
@@ -55,5 +56,6 @@ This is the first release for UE 5.1, and the last one for UE 4.26.
 * From now if you'd clear the `Default Flow Asset Class` value when creating a new Flow Asset you'd get a "Pick Flow Asset Class" dialog. This might come in handy if have multiple Flow-based systems in the project. (contributed by Bargestt)
 * Added `ConfigRestartRequired` to a few Flow Graph Settings properties. (contributed by Bargestt)
 
-# UE 5.1
-* Rename uses of FEditorStyle to FAppStyle as it's been deprecated in 5.1. (contributed by DoubleDeez)
+# Editor
+* `Go To Master` button renamed to `Go To Parent`. The button is now only visible when it can be used, previously it was only disabled.
+* Renamed uses of `FEditorStyle` to `FAppStyle` as it's been deprecated in 5.1. (contributed by DoubleDeez)
