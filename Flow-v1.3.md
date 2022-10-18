@@ -17,7 +17,8 @@ This is the first release for UE 5.1, and the last one for UE 4.26.
 
 ## Flow Node
 * Added `AllowedAssetClasses` & `DeniedAssetClasses` to Flow Node class. Flow Node class now can be defined in which Flow Asset class can be placed. So it's another way of defining it - as the Flow Asset class has had a similar list of Flow Node classes for a long time.
-* Added `OnActivate` event, called while activating the node (executing the any input for the first time). (contributed by Cchnn).
+* Added `OnActivate` event, called while activating the node (executing any input for the first time). (contributed by Cchnn).
+* Added `CanFinishGraph` method, so the logic of finishing the graph from the node isn't hardcoded to the `Finish` node anymore.
 
 ## Flow Node blueprint
 * Added blueprint `TriggerOutputPin` method with a convenient dropdown for Pin Name selection.
