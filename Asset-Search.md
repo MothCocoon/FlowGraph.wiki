@@ -9,12 +9,12 @@ You can easily unlock this feature prior to UE 5.1 if you're compiling the engin
   * [Fixed Asset Search indexing for FSoftObjectPtr representing references to non-assets (i.e. AActor instances)](https://github.com/EpicGames/UnrealEngine/pull/9175)
 * Change the value of `ENABLE_FLOW_SEARCH` preprocessor macro to 1.
 
-Not yet approved pull requests
+Not yet approved pull requests.
 * [Added Search Roles to Asset Search settings](https://github.com/EpicGames/UnrealEngine/pull/9332)
 
 # Using feature
 - Make sure the `Asset Search` plugin is enabled in your project.
-- Open `Search` tab. You can do this via the `Tools` menu in UE5, or the `Window` menu in UE4.
+- Open the `Search` tab. You can do this via the `Tools` menu in UE5, or the `Window` menu in UE4.
 - If you never used this Search yet, check the status of "missing indexes assets" in the bottom right corner. Click it, and it gonna index all assets supported by the Asset Search. It can take many minutes, depending on your project size.
 - Wait until indexing finishes and the status in the bottom left corner is `Ready` again.
 
