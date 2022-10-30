@@ -1,4 +1,4 @@
-Flow Graph simply plugs into Unreal's `SaveGame` system. If you haven't used it yet, read ["Saving and Loading Your Game" docs](https://docs.unrealengine.com/4.27/en-US/InteractiveExperiences/SaveGame/).
+Flow Graph simply plugs into Unreal's `SaveGame` system. If you haven't used it yet, read ["Saving and Loading Your Game" docs](https://docs.unrealengine.com/4.27/en-US/InteractiveExperiences/SaveGame/). Feature available since version 1.1.
 
 You control which properties are included in SaveGame by marking C++ properties with the `SaveGame` specifier. Or by ticking the `SaveGame` checkbox in the blueprint editor.
 
