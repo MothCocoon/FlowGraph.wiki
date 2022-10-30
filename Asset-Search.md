@@ -1,4 +1,4 @@
-Searching inside Flow Assets is available since version 1.3. It's been enabled in launcher builds since UE 5.1
+Searching inside Flow Assets is available since version 1.3. It's have been enabled in launcher builds in UE 5.1.
 
 It's based on the engine plugin added in UE 4.26. The plugin is marked as beta, probably because of the search performance.
 
