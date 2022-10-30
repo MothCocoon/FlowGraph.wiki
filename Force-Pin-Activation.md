@@ -1,4 +1,4 @@
-Feature available since Flow 1.3.
+Feature available since version 1.3.
 
 * It's a debugging feature available from Pin's context menu during PIE.
 * Allows pushing the graph execution in case of blockers, i.e. specific node doesn't work for whatever reason and we want to continue playtesting.
