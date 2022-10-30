@@ -2,7 +2,7 @@ This is the upcoming release. This page is updated regularly, after pushing chan
 
 This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), Bargestt, Cchnn, dnault1, DoubleDeez (Dylan Dumesnil), iknowDavenMC, jhartikainen (Jani Hartikainen), Mephiztopheles (Markus Ahrweiler), ryanjon2040, seimei0083.
 
-This is the first release for UE 5.1, and the last one for UE 4.26.
+This is the first release for UE 5.1, and the last one for UE 4.26, 4.27.
 
 ## New: Force Pin Activation
 * It's a debugging feature available from Pin's context menu during PIE.
