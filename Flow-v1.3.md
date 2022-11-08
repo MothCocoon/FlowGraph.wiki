@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), Bargestt, Cchnn, dnault1, DoubleDeez (Dylan Dumesnil), iknowDavenMC, jhartikainen (Jani Hartikainen), Mephiztopheles (Markus Ahrweiler), ryanjon2040, seimei0083.
+This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), Bargestt, Cchnn, dnault1, DoubleDeez (Dylan Dumesnil), iknowDavenMC, jhartikainen (Jani Hartikainen), Mephiztopheles (Markus Ahrweiler), ryanjon2040, seimei0083, sturcotte06.
 
 This is the first release for UE 5.1, and the last one for UE 4.26, 4.27.
 
@@ -37,6 +37,7 @@ This is the first release for UE 5.1, and the last one for UE 4.26, 4.27.
 * Breaking change for C++ users. `UFlowSubsystem::GetActors` methods now return only actors of a given type. Previous implementation moved to `UFlowSubsystem::GetActorsAndComponents`.
 * Added `bExactMatch` bool parameter to all blueprints and C++ methods returning actors/components registered to the Flow Component Registry. If this new option is set to False, the search will accept Flow Components with Identity Tags only partially matching provided tag. Be careful, this new option might be very costly as all registered tags needs are iterated in the loop. Const of using the original option (`bExactMatch` set to True) is constant. (implementation inspired by iknowDavenMC's pull request)
 * Implemented support for launching multiple DIFFERENT flows for a single owner, i.e. World Settings, Player Controller, etc. Now when starting/finishing/obtaining a Root Flow instance, you need to provide a Template Asset as the parameter.
+* Fixed Flow Asset instance names to be truly unique. (contributed by sturcotte06)
 
 ## Graph
 * Added `PinFriendlyName` to `Flow Pin` definition. You can use it to override PinName without the need to update graph connections.
