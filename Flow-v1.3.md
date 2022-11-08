@@ -41,7 +41,7 @@ This is the first release for UE 5.1, and the last one for UE 4.26, 4.27.
 
 ## Graph
 * Added `PinFriendlyName` to `Flow Pin` definition. You can use it to override PinName without the need to update graph connections.
-* Added GetStatusBackgroundColor method to Flow Node, available in blueprint nodes.
+* Added `GetStatusBackgroundColor` method to Flow Node, available in blueprint nodes.
 * Added `NodeDoubleClickTarget` setting to Flow Graph editor settings. Now users can choose if double-clicking the node opens "Node Definition" (node's blueprint editor or C++ class in IDE) or the "Primary Asset" (i.e. Dialogue asset for PlayDialogue node). (inspired by ryanjon2040's pull request)
 * Added `AssetGuid` property to `UFlowAsset`. It might be helpful in advanced cases of save systems, where the game might need to save per-asset progress, i.e. used dialogue choices. A programmer might save the asset name to SaveGame, but... renaming/moving an asset post-launch would break saves.
 * Added `bStartNodePlacedAsGhostNode` flag to `UFlowAsset` class. If set to True, `Start` node in the newly created asset will be displayed as a ghost node. (based on ryanjon2040's pull request)
