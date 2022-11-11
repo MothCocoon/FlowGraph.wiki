@@ -5,13 +5,13 @@ The Signal Modes concept was born from the need to support patching already rele
 ### Basics
 
 Yet we need sometimes to change the logic of our game in patches. Signal Modes provide a solution for that. It allows designers to mark nodes as:
-* **Enabled** - default state, node is fully executed
+* **Enabled** - Default state, node is fully executed.
 * **Disabled** - No logic executed, any Input Pin activation is ignored. Node instantly enters a deactivated state.
 * **PassThrough** - Internal node logic not executed. All connected outputs are triggered, node finishes its work.
 
 This way we can deactivate nodes without removing them from the graph, so we can properly continue graph execution from a legacy SaveGame. Pin connections aren't serialized to a SaveGame, so we can safely change connections on pass-through nodes any way we need.
 
-![image](https://user-images.githubusercontent.com/5065057/201334434-28436372-22bc-4d61-9135-2e534085b5d2.png)
+![image](https://user-images.githubusercontent.com/5065057/201344208-2020cdad-ae0d-4df6-bd06-25dddc1c88aa.png)
 
 ### Allowed Signal Modes
 Node author can limit a list of available signal nodes for a given Flow Node class.
