@@ -1,1 +1,13 @@
-todo
+The Signal Modes concept was born from the need to support patching already released games. Flow Graphs serialize the state of its active nodes to a SaveGame. This works well, but there's one inherent limitation. If a player has SaveGame with a given Flow Node active and serialized to a SaveGame, we cannot remove this node from the graph post-launch. Hence we shouldn't remove any node post-launch to be perfectly (nomen omen) save.
+
+Yet we need sometimes to change the logic of our game in patches. Signal Modes provide a solution for that. It allows designers to mark nodes as:
+* **Enabled** - default state, node is fully executed
+* **Disabled** - No logic executed, any Input Pin activation is ignored. Node instantly enters a deactivated state.
+* **PassThrough** - Internal node logic not executed. All connected outputs are triggered, node finishes its work.
+
+![image](https://user-images.githubusercontent.com/5065057/201334434-28436372-22bc-4d61-9135-2e534085b5d2.png)
+
+Node author can limit a list of available signal nodes for a given Flow Node class.
+Some nodes are already acting like pass-through nodes by design, i.e. Reroute or Sequence. It would be redundant or confusing to mark them as PassThrough, so we removed that from the list of available signal modes.
+
+`AllowedSignalModes = {EFlowSignalMode::Enabled, EFlowSignalMode::Disabled};`
