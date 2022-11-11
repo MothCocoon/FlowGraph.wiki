@@ -4,16 +4,19 @@ This release includes pull requests from the community: ArseniyZvezda (Arseniy Z
 
 This is the first release for UE 5.1, and the last one for UE 4.26, 4.27.
 
+## SaveGame support
+* [Signal Modes](https://github.com/MothCocoon/FlowGraph/wiki/Signal-Modes) features provides a solution for modifying Flow Graphs post-launch, once players already have SaveGames with serialized graph state.
+
 ## New: Force Pin Activation
 * It's a debugging feature available from Pin's context menu during PIE.
 * Allows pushing the graph execution in case of blockers, i.e. specific node doesn't work for whatever reason and we want to continue playtesting.
 * It works both on Input pins and Output pins. You can even trigger unconnected Input pins this way.
 
 ## New: Asset Search
-* Implemented Asset Search for Flow Assets. It's now possible to use properties of Flow Assets and Flow Nodes.  Enabling it requires engine modification in engine versions prior to UE 5.1. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search).
+* (UE 5.1+) Implemented Asset Search for Flow Assets. It's now possible to use properties of Flow Assets and Flow Nodes.  Enabling it requires engine modification in engine versions prior to UE 5.1. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search).
 
 ## New: Visual Diff
-* Implemented Visual Diff for Flow Assets. Enabling it requires engine modification in engine versions prior to UE 5.1. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Visual-Diff).
+* (UE 5.1+) Implemented Visual Diff for Flow Assets. Enabling it requires engine modification in engine versions prior to UE 5.1. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Visual-Diff).
 
 ## Flow Node
 * Added `AllowedAssetClasses` & `DeniedAssetClasses` to Flow Node class. Flow Node class now can be defined in which Flow Asset class can be placed. So it's another way of defining it - as the Flow Asset class has had a similar list of Flow Node classes for a long time.
@@ -25,7 +28,7 @@ This is the first release for UE 5.1, and the last one for UE 4.26, 4.27.
 * Added blueprint `TriggerOutputPin` method with a convenient dropdown for Pin Name selection.
 
 ## Specific Nodes
-* Now it's possible to disable infinite execution of the OR node. Now OR node executes output only once, by default. Added logic to enable/disable the `Logical OR` node. This can be a breaking change if you somewhere relied on an infinitely working OR node. You can fix this by changing the `Execution Limit` value to 0. (based on Mephiztopheles\s pull request)
+* Now it's possible to disable infinite execution of the OR node. Now OR node executes output only once, by default. Added logic to enable/disable the `Logical OR` node. This can be a breaking change if you somewhere relied on an infinitely working OR node. You can fix this by changing the `Execution Limit` value to 0. (based on Mephiztopheles's pull request)
 * Added option to replicate Level Sequence over a network via `PlayLevelSequence` node. (contributed by ArseniyZvezda)
 * Added out-of-box support for applying Transform Origin via `PlayLevelSequence` node. It can be enabled by `bUseGraphOwnerAsTransformOrigin` flag on the node. Read official docs on [Transform Origin feature](https://docs.unrealengine.com/5.0/en-US/creating-level-sequences-with-dynamic-transforms-in-unreal-engine/). (code changes based seimei0083's pull request)
 * Fixed one place in `UFlowNode_ComponentObserver` where `IdentityMatchType` property wasn't respected.
