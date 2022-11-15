@@ -17,7 +17,7 @@ Here's the list of asset types supported out-of-box, hardcoded in the engine's c
 
 ## Unlocking feature prior to UE 5.1
 You can easily unlock this feature if you're compiling the engine from the source.
-* Merge these pull requests, accepted by Epic engineers during UE 5.1 development.
+* Merge these pull requests (accepted in UE 5.1)
   * [Added ASSETSEARCH_API to Asset Indexer classes](https://github.com/EpicGames/UnrealEngine/pull/9070)
   * [Fixed Asset Search indexing for FSoftObjectPtr representing references to non-assets (i.e. AActor instances)](https://github.com/EpicGames/UnrealEngine/pull/9175)
 * Change the value of `ENABLE_FLOW_SEARCH` preprocessor macro to 1.
