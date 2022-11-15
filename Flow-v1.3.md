@@ -12,8 +12,6 @@ This is the first release for UE 5.1, and the last one for UE 4.26, 4.27.
 Flow Solo (sample project) releases
 * [Flow Solo 5.1](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.3-5.1)
 * [Flow Solo 5.0](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.3-5.0)
-* [Flow Solo 4.27](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.3-4.27)
-* [Flow Solo 4.26](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.2-4.26)
 
 ## SaveGame support
 * [Signal Modes](https://github.com/MothCocoon/FlowGraph/wiki/Signal-Modes) features provides a solution for modifying Flow Graphs post-launch, once players already have SaveGames with serialized graph state.
