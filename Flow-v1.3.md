@@ -1,8 +1,19 @@
-This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
+November 15, 2022.
 
 This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), Bargestt, Cchnn, dnault1, DoubleDeez (Dylan Dumesnil), iknowDavenMC, jhartikainen (Jani Hartikainen), Mephiztopheles (Markus Ahrweiler), ryanjon2040, seimei0083, sturcotte06.
 
 This is the first release for UE 5.1, and the last one for UE 4.26, 4.27.
+
+* [Flow 5.1](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.3-5.1)
+* [Flow 5.0](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.3-5.0)
+* [Flow 4.27](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.3-4.27)
+* [Flow 4.26](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.3-4.26)
+
+Flow Solo (sample project) releases
+* [Flow Solo 5.1](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.3-5.1)
+* [Flow Solo 5.0](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.3-5.0)
+* [Flow Solo 4.27](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.3-4.27)
+* [Flow Solo 4.26](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.2-4.26)
 
 ## SaveGame support
 * [Signal Modes](https://github.com/MothCocoon/FlowGraph/wiki/Signal-Modes) features provides a solution for modifying Flow Graphs post-launch, once players already have SaveGames with serialized graph state.
@@ -13,13 +24,13 @@ This is the first release for UE 5.1, and the last one for UE 4.26, 4.27.
 * It works both on Input pins and Output pins. You can even trigger unconnected Input pins this way.
 
 ## New: Asset Search
-* (UE 5.1+) Implemented Asset Search for Flow Assets. It's now possible to use properties of Flow Assets and Flow Nodes.  Enabling it requires engine modification in engine versions prior to UE 5.1. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search).
+* (UE 5.1+) Implemented Asset Search for Flow Assets. It's now possible to use properties of Flow Assets and Flow Nodes. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search).
 
 ## New: Visual Diff
-* (UE 5.1+) Implemented Visual Diff for Flow Assets. Enabling it requires engine modification in engine versions prior to UE 5.1. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Visual-Diff).
+* (UE 5.1+) Implemented Visual Diff for Flow Assets. See this [short documentation](https://github.com/MothCocoon/FlowGraph/wiki/Visual-Diff).
 
 ## Flow Node
-* Added `AllowedAssetClasses` & `DeniedAssetClasses` to Flow Node class. Flow Node class now can be defined in which Flow Asset class can be placed. So it's another way of defining it - as the Flow Asset class has had a similar list of Flow Node classes for a long time.
+* Added `AllowedAssetClasses` & `DeniedAssetClasses` to the Flow Node class. Flow Node class now can be defined in which Flow Asset class can be placed. So it's another way of defining it - as the Flow Asset class has had a similar list of Flow Node classes for a long time.
 * Added `OnActivate` event, called while activating the node (executing any input for the first time). (contributed by Cchnn).
 * Refactored numbered pins support, so it would fully safe to add regular pins.
 * Added `CanFinishGraph` method, so the logic of finishing the graph from the node isn't hardcoded to the `Finish` node anymore.
@@ -37,17 +48,17 @@ This is the first release for UE 5.1, and the last one for UE 4.26, 4.27.
 * Fixed highlighting of activate wire coming out of `CustomInput` node.
 
 ## Flow Subsystem
-* Breaking change for C++ users. `UFlowSubsystem::GetActors` methods now return only actors of a given type. Previous implementation moved to `UFlowSubsystem::GetActorsAndComponents`.
+* Breaking change for C++ users. `UFlowSubsystem::GetActors` methods now return only actors of a given type. The previous implementation moved to `UFlowSubsystem::GetActorsAndComponents`.
 * Added `bExactMatch` bool parameter to all blueprints and C++ methods returning actors/components registered to the Flow Component Registry. If this new option is set to False, the search will accept Flow Components with Identity Tags only partially matching provided tag. Be careful, this new option might be very costly as all registered tags needs are iterated in the loop. Const of using the original option (`bExactMatch` set to True) is constant. (implementation inspired by iknowDavenMC's pull request)
 * Implemented support for launching multiple DIFFERENT flows for a single owner, i.e. World Settings, Player Controller, etc. Now when starting/finishing/obtaining a Root Flow instance, you need to provide a Template Asset as the parameter.
 * Fixed Flow Asset instance names to be truly unique. (contributed by sturcotte06)
 
 ## Graph
-* Added `PinFriendlyName` to `Flow Pin` definition. You can use it to override PinName without the need to update graph connections.
+* Added `PinFriendlyName` to the `Flow Pin` definition. You can use it to override PinName without the need to update graph connections.
 * Added `GetStatusBackgroundColor` method to Flow Node, available in blueprint nodes.
 * Added `NodeDoubleClickTarget` setting to Flow Graph editor settings. Now users can choose if double-clicking the node opens "Node Definition" (node's blueprint editor or C++ class in IDE) or the "Primary Asset" (i.e. Dialogue asset for PlayDialogue node). (inspired by ryanjon2040's pull request)
 * Added `AssetGuid` property to `UFlowAsset`. It might be helpful in advanced cases of save systems, where the game might need to save per-asset progress, i.e. used dialogue choices. A programmer might save the asset name to SaveGame, but... renaming/moving an asset post-launch would break saves.
-* Added `bStartNodePlacedAsGhostNode` flag to `UFlowAsset` class. If set to True, `Start` node in the newly created asset will be displayed as a ghost node. (based on ryanjon2040's pull request)
+* Added `bStartNodePlacedAsGhostNode` flag to `UFlowAsset` class. If set to True, the `Start` node in the newly created asset will be displayed as a ghost node. (based on ryanjon2040's pull request)
 * Support keyword search for node search in the graph. (contributed by ryanjon2040)
 * Improve drawing for Reroute nodes that go backward. (contributed by jhartikainen)
 * `Refresh Asset` command now also recreates graph representation (`UFlowGraphNode`) if its class assigned to a Flow Node has changed. (contributed by ArseniyZvezda)
