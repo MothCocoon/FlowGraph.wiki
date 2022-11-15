@@ -50,8 +50,9 @@ This is the first release for UE 5.1, and the last one for UE 4.26, 4.27.
 * Added `bStartNodePlacedAsGhostNode` flag to `UFlowAsset` class. If set to True, `Start` node in the newly created asset will be displayed as a ghost node. (based on ryanjon2040's pull request)
 * Support keyword search for node search in the graph. (contributed by ryanjon2040)
 * Improve drawing for Reroute nodes that go backward. (contributed by jhartikainen)
-* Prevented crash if `SubGraph` node would try to instantiate the same Flow Asset as the asset containing this `SubGraph` node. Such an option is still disabled by default, so we could avoid triggering an accidental infinite loop. Users can remove this limitation by checking the `bCanInstanceIdenticalAsset` flag on the specific `SubGraph` nodes.
+* `Refresh Asset` command now also recreates graph representation (`UFlowGraphNode`) if its class assigned to a Flow Node has changed. (contributed by ArseniyZvezda)
 * Fixed issue where clicking the `Add Pin` button on the node would add the Input pin instead of the Output pin. It was happening if adding both Input and Output pins have been enabled on the given node class.
+* Prevented crash if `SubGraph` node would try to instantiate the same Flow Asset as the asset containing this `SubGraph` node. Such an option is still disabled by default, so we could avoid triggering an accidental infinite loop. Users can remove this limitation by checking the `bCanInstanceIdenticalAsset` flag on the specific `SubGraph` nodes.
 
 ## SaveGame support
 * Fixed case where restoring Root Flow from the save might not work, if we were loading the game without changing or reloading the world.
