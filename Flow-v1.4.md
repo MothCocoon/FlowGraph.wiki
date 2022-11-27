@@ -6,4 +6,4 @@ This release includes pull requests from the community: ArseniyZvezda (Arseniy Z
 Do not update directly from version 1.0 to this version. Important fixups of deprecated properties have been removed in this version.
 
 ## Graph
-* Added recreating `UFlowGraphNode` instance on graph load, if assigned `UFlowGraphNode` changed for a given `UFlowNode` class. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode. (reworked pull request by ArseniyZvezda)
+* `Refresh Asset` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode. (reworked pull request by ArseniyZvezda)
