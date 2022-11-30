@@ -7,6 +7,7 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 
 ## Runtime
 * (UE 5.1+) Fixed applying `FMovieSceneSequencePlaybackSettings` while creating `UFlowLevelSequencePlayer`. (submitted by michalmocarskiintermarum)
+* Fixed: `UFlowNode::LogError` doesn't execute its logic in Shipping builds anymore.
 
 ## Editor
 * `Refresh Asset` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode. (reworked pull request by ArseniyZvezda)
