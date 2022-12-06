@@ -6,7 +6,10 @@ This release includes pull requests from the community: ArseniyZvezda (Arseniy Z
 Do not update directly from version 1.0 to this version. Important fixups of deprecated properties have been removed in this version.
 
 ## Editor
-* `Refresh Asset` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode. (reworked pull request by ArseniyZvezda)
+* `Refresh Asset` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode`. (reworked pull request by ArseniyZvezda)
+* (requires engine modification) Jump from the Asset Search result to the Flow Node in any graph editor. To unlock this feature
+  * Integrate this pull request to your engine [Jump from Asset Search result to the node in any graph editor!](https://github.com/EpicGames/UnrealEngine/pull/9882) 
+  * Set the `ENABLE_JUMP_TO_INNER_OBJECT` value to 1 after integrating this change. ENABLE_JUMP_TO_INNER_OBJECT define.
 
 ## Runtime
 * (UE 5.1+) Fixed applying `FMovieSceneSequencePlaybackSettings` while creating `UFlowLevelSequencePlayer`. (submitted by michalmocarskiintermarum)
