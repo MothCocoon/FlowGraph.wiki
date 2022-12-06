@@ -5,15 +5,15 @@ This release includes pull requests from the community: ArseniyZvezda (Arseniy Z
 ## Upgrade notes
 Do not update directly from version 1.0 to this version. Important fixups of deprecated properties have been removed in this version.
 
-## Editor
-* `Refresh Asset` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode`. (reworked pull request by ArseniyZvezda)
-* (requires engine modification) Jump from the Asset Search result to the Flow Node in any graph editor. To unlock this feature
-  * Integrate this pull request to your engine [Jump from Asset Search result to the node in any graph editor!](https://github.com/EpicGames/UnrealEngine/pull/9882) 
-  * Set the `ENABLE_JUMP_TO_INNER_OBJECT` value to 1 after integrating this change. ENABLE_JUMP_TO_INNER_OBJECT define.
-
 ## Runtime
 * (UE 5.1+) Fixed applying `FMovieSceneSequencePlaybackSettings` while creating `UFlowLevelSequencePlayer`. (submitted by michalmocarskiintermarum)
 * Fixed: Component Observer may continue triggering outputs if the last component triggered a finish during `UFlowNode_ComponentObserver::StartObserving`. (fix proposed by lfowles)
 * Added `LogMessage` method to `UFlowNode` which construct the message in the same way as `LogError`, including a full path to a given node.
 * Added log message while node executes in `Disabled` or `PassThrough` mode.
 * Fixed: `UFlowNode::LogError` doesn't execute its logic in Shipping builds anymore.
+
+## Editor
+* `Refresh Asset` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode`. (reworked pull request by ArseniyZvezda)
+* (requires engine modification) Jump from the Asset Search result to the Flow Node in any graph editor. To unlock this feature
+  * Integrate this pull request to your engine [Jump from Asset Search result to the node in any graph editor!](https://github.com/EpicGames/UnrealEngine/pull/9882) 
+  * Set the `ENABLE_JUMP_TO_INNER_OBJECT` value to 1 after integrating this change. ENABLE_JUMP_TO_INNER_OBJECT define.
