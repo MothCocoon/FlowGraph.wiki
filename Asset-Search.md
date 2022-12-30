@@ -16,8 +16,9 @@ Here's the list of asset types supported out-of-box, hardcoded in the engine's c
 ![image](https://user-images.githubusercontent.com/5065057/175774889-bf4b3ed4-ba6b-47e2-af17-10320e3da8c1.png)
 
 ## Not yet approved pull requests.
+* [Added Search Roles to Asset Search settings as a huge time-saver](https://github.com/EpicGames/UnrealEngine/pull/9332)
 * [Jump from Asset Search result to the node in any graph editor!](https://github.com/EpicGames/UnrealEngine/pull/9882) - set the `ENABLE_JUMP_TO_INNER_OBJECT` value to 1 after integrating this change.
-* [Added Search Roles to Asset Search settings](https://github.com/EpicGames/UnrealEngine/pull/9332)
+* [Asset Search: added option to run search on single asset, with Search Browser opened as asset editor tab](https://github.com/EpicGames/UnrealEngine/pull/9943)
 
 ## Unlocking feature prior to UE 5.1
 You can unlock this feature in older engine versions if you're compiling the engine from the source.
