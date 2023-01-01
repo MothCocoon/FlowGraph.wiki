@@ -5,6 +5,11 @@ This release includes pull requests from the community: ArseniyZvezda (Arseniy Z
 ## Upgrade notes
 Do not update directly from version 1.0 to this version. Important fixups of deprecated properties have been removed in this version.
 
+## New: Message Log support
+* `Refresh Asset` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode`. (reworked pull request by ArseniyZvezda)
+* `Refresh` toolbar action now calls data validation on the entire asset, checking all Flow Nodes. If any issues are found, these are reported in the new `Messages` window. Troubled nodes got an Error/Warning/Info mark :)
+- Node validation uses the new `UFlowNode::ValidateNode` method which is available in C++ only.
+
 ## Asset Search
 * Jump from the Asset Search result to the Flow Node in any graph editor. To unlock this feature
   * Integrate this pull request to your engine: [Jump from Asset Search result to the node in any graph editor!](https://github.com/EpicGames/UnrealEngine/pull/9882). 
@@ -12,9 +17,6 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Added option to run a search on a single asset, with Search Browser opened as an asset editor tab. To unlock this feature
   * Integrate this pull request to your engine: [Asset Search: added option to run search on single asset, with Search Browser opened as asset editor tab](https://github.com/EpicGames/UnrealEngine/pull/9943) 
   * Set the `ENABLE_SEARCH_IN_ASSET_EDITOR` value to 1.
-
-## Refresh Asset action
-* `Refresh Asset` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode`. (reworked pull request by ArseniyZvezda)
 
 ## Runtime
 * (UE 5.1+) Fixed applying `FMovieSceneSequencePlaybackSettings` while creating `UFlowLevelSequencePlayer`. (submitted by michalmocarskiintermarum)
