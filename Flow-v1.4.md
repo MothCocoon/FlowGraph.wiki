@@ -18,9 +18,14 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
   * Integrate this pull request to your engine: [Asset Search: added option to run search on single asset, with Search Browser opened as asset editor tab](https://github.com/EpicGames/UnrealEngine/pull/9943) 
   * Set the `ENABLE_SEARCH_IN_ASSET_EDITOR` value to 1.
 
+## Editor
+* Exposed all remaining closed out of the module, allowing to extend any class.
+* Moved `MovieScene` headers to the Public folder. Moved the `SLevelEditorFlow` class to the Utils folder.
+* Moved all Details Customizations classes to a single `DetailsCustomizations` folder.
+
 ## Runtime
 * (UE 5.1+) Fixed applying `FMovieSceneSequencePlaybackSettings` while creating `UFlowLevelSequencePlayer`. (submitted by michalmocarskiintermarum)
 * Fixed: Component Observer may continue triggering outputs if the last component triggered a finish during `UFlowNode_ComponentObserver::StartObserving`. (fix proposed by lfowles)
-* Added `LogMessage` method to `UFlowNode` which construct the message in the same way as `LogError`, including a full path to a given node.
+* Added `LogWarning` and `LogNote` methods to `UFlowNode` which construct the message in the same way as `LogError`, including a full path to a given node.
 * Added log message while node executes in `Disabled` or `PassThrough` mode.
 * Fixed: `UFlowNode::LogError` doesn't execute its logic in Shipping builds anymore.
