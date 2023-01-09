@@ -10,15 +10,22 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * `Refresh` toolbar action now calls data validation on the entire asset, checking all Flow Nodes. If any issues are found, these are reported in the new `Messages` window. Troubled nodes got an Error/Warning/Info mark :)
 - Node validation uses the new `UFlowNode::ValidateNode` method which is available in C++ only.
 
+## New: Import from blueprint graph
+* Added `UFlowImportUtils` blueprint library to create Flow Graph asset in the same folder as the selected blueprint.
+* Includes simple utility method that recreates Flow Graph with nodes matching blueprint function nodes (`UK2Node_CallFunctions`) and async nodes (`UK2Node_BaseAsyncTask`). Utility transfers blueprint input pin values to Flow Node properties if the pin name matches the Flow Node property name.
+* Also imports standard comment nodes.
+* Added `UFlowNode::PostImport()` allowing to update a newly created Flow Node just after it got created.
+
 ## Asset Search
 * Jump from the Asset Search result to the Flow Node in any graph editor. To unlock this feature
   * Integrate this pull request to your engine: [Jump from Asset Search result to the node in any graph editor!](https://github.com/EpicGames/UnrealEngine/pull/9882). 
   * Set the `ENABLE_JUMP_TO_INNER_OBJECT` value to 1.
 * Added option to run a search on a single asset, with Search Browser opened as an asset editor tab. To unlock this feature
-  * Integrate this pull request to your engine: [Asset Search: added option to run search on single asset, with Search Browser opened as asset editor tab](https://github.com/EpicGames/UnrealEngine/pull/9943) 
+  * Integrate this pull request to your engine: [Asset Search: added option to run search on a single asset, with Search Browser opened as asset editor tab](https://github.com/EpicGames/UnrealEngine/pull/9943) 
   * Set the `ENABLE_SEARCH_IN_ASSET_EDITOR` value to 1.
 
 ## Editor
+* Breaking change: Context Pins now are constructed directly as `FFlowPin` instead of `FName`. It allows to set display name and tooltip on such pins.
 * Exposed all remaining closed out of the module, allowing to extend any class.
 * Moved `MovieScene` headers to the Public folder. Moved the `SLevelEditorFlow` class to the Utils folder.
 * Moved all Details Customizations classes to a single `DetailsCustomizations` folder.
