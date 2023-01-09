@@ -12,7 +12,7 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 
 ## New: Import from blueprint graph
 * Added `UFlowImportUtils` blueprint library to create Flow Graph asset in the same folder as the selected blueprint.
-* Includes simple utility method that recreates Flow Graph with nodes matching blueprint function nodes (`UK2Node_CallFunctions`) and async nodes (`UK2Node_BaseAsyncTask`). Utility transfers blueprint input pin values to Flow Node properties if the pin name matches the Flow Node property name.
+* Includes simple utility method that recreates Flow Graph with nodes matching blueprint function nodes (`UK2Node_CallFunctions`). Utility transfers blueprint input pin values to Flow Node properties if the pin name matches the Flow Node property name.
 * Also imports standard comment nodes.
 * Added `UFlowNode::PostImport()` allowing to update a newly created Flow Node just after it got created.
 
