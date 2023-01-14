@@ -12,25 +12,30 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 
 ## New: Import from blueprint graph
 * Added `UFlowImportUtils` blueprint library to create Flow Graph asset in the same folder as the selected blueprint.
-* Includes simple utility method that recreates Flow Graph with nodes matching blueprint function nodes (`UK2Node_CallFunctions`). Utility transfers blueprint input pin values to Flow Node properties if the pin name matches the Flow Node property name.
-* Also imports standard comment nodes.
+* Includes simple utility method that recreates Flow Graph with nodes matching blueprint function nodes (`UK2Node_CallFunctions`). 
+* Utility automatically transfers blueprint input pin values to Flow Node properties if the pin name matches the Flow Node property name. It's also possible to map mismatched names (blueprint pin to Flow Node property) as the utility input parameter.
 * Added `UFlowNode::PostImport()` allowing to update a newly created Flow Node just after it got created.
+
+NOTE. It's NOT meant to be the universal, out-of-box solution as the complexity of blueprint graphs conflicts with the simplicity of the Flow Graph.
+However, it might useful to provide this basic utility to anyone who would like to batch-convert their custom blueprint-based event system to Flow Graph.
 
 ## Asset Search
 * Jump from the Asset Search result to the Flow Node in any graph editor. To unlock this feature
   * Integrate this pull request to your engine: [Jump from Asset Search result to the node in any graph editor!](https://github.com/EpicGames/UnrealEngine/pull/9882). 
   * Set the `ENABLE_JUMP_TO_INNER_OBJECT` value to 1.
 * Added option to run a search on a single asset, with Search Browser opened as an asset editor tab. To unlock this feature
-  * Integrate this pull request to your engine: [Asset Search: added option to run search on a single asset, with Search Browser opened as asset editor tab](https://github.com/EpicGames/UnrealEngine/pull/9943) 
+  * Integrate this pull request to your engine: [Asset Search: added option to run a search on a single asset, with Search Browser opened as asset editor tab](https://github.com/EpicGames/UnrealEngine/pull/9943) 
   * Set the `ENABLE_SEARCH_IN_ASSET_EDITOR` value to 1.
 
 ## Editor
-* Breaking change: Context Pins now are constructed directly as `FFlowPin` instead of `FName`. It allows to set display name and tooltip on such pins.
+* Breaking change: Context Pins now are constructed directly as `FFlowPin` instead of `FName`. It allows setting display names and tooltips on such pins.
 * Exposed all remaining closed out of the module, allowing to extend any class.
 * Moved `MovieScene` headers to the Public folder. Moved the `SLevelEditorFlow` class to the Utils folder.
 * Moved all Details Customizations classes to a single `DetailsCustomizations` folder.
 
 ## Runtime
+* Exposed direct access to `Flow Node` connections in C++.
+* Added `GetStartNode` method to `Flow Asset`, available in C++ only.
 * (UE 5.1+) Fixed applying `FMovieSceneSequencePlaybackSettings` while creating `UFlowLevelSequencePlayer`. (submitted by michalmocarskiintermarum)
 * Fixed: Component Observer may continue triggering outputs if the last component triggered a finish during `UFlowNode_ComponentObserver::StartObserving`. (fix proposed by lfowles)
 * Added `LogWarning` and `LogNote` methods to `UFlowNode` which construct the message in the same way as `LogError`, including a full path to a given node.
