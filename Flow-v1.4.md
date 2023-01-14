@@ -28,7 +28,7 @@ However, it might useful to provide this basic utility to anyone who would like 
   * Set the `ENABLE_SEARCH_IN_ASSET_EDITOR` value to 1.
 
 ## Editor
-* Compilation-breaking change: Context Pins now are constructed directly as `FFlowPin` instead of `FName`. It allows setting display names and tooltips on such pins.
+* Compilation-breaking change for C++: Context Pins now are constructed directly as `FFlowPin` instead of `FName`. It allows setting display names and tooltips on such pins.
 * Exposed all remaining closed out of the module, allowing to extend any class.
 * Moved `MovieScene` headers to the Public folder. Moved the `SLevelEditorFlow` class to the Utils folder.
 * Moved all Details Customizations classes to a single `DetailsCustomizations` folder.
