@@ -77,4 +77,4 @@ Flow Solo (sample project) releases
 * Renamed uses of `FEditorStyle` to `FAppStyle` as it's been deprecated in 5.1. (contributed by DoubleDeez)
 
 ## Known Issues
-* In UE 5.1 version some playback settings from the `PlayLevelSequence` node aren't passed to the Level Sequence because of the engine change. This [pull request fixes the issue](https://github.com/MothCocoon/FlowGraph/commit/3c46b7ddaf2aafb9c3e9a0f7c293a701cae05189).
+* In UE 5.1 version some playback settings from the `PlayLevelSequence` node aren't passed to the Level Sequence because of the engine change. This [community commit fixes the issue](https://github.com/MothCocoon/FlowGraph/commit/3c46b7ddaf2aafb9c3e9a0f7c293a701cae05189). The next release will include this fix.
