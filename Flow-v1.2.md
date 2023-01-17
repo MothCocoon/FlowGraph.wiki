@@ -22,7 +22,7 @@ Flow Solo (sample project) releases
 * Added `IsInputConnected` method.
 * Fixed typo in `JumpToNodeDefinition` label (submitted by Drakynfly)
 
-## Specific nodes
+## Specific Flow Nodes
 * Added Restart input pin to the `UFlowNode_Timer` node. (submitted by kathelon)
 * `UFlowNode_PlayLevelSequence` now takes into account `CustomTimeDilation` of actor owning Root Flow (actor with a Flow Component creating that Flow Graph instance). (submitted by seimei0083)
 
