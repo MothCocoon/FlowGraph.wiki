@@ -8,16 +8,17 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 ## New: Message Log support
 * `Refresh` toolbar action now calls data validation on the entire asset, checking all Flow Nodes. If any issues are found, these are reported in the new `Messages` window. Troubled nodes got an Error/Warning/Info mark :)
 * Node validation uses the new `UFlowNode::ValidateNode` method which is available in C++ only.
+* Message Log displays runtime message set by Flow Nodes using methods `LogError`, `LogWarning`, and `LogNote`.
 
 ## Graph
 * `Refresh` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode`. (reworked pull request by ArseniyZvezda)
 * Added `GetStartNode` method to `Flow Asset`, available in C++ only.
 
 ## Flow Node
-* Exposed direct access to `Flow Node` connections in C++.
 * Added `LogWarning` and `LogNote` methods to `UFlowNode` which construct the message in the same way as `LogError`, including a full path to a given node.
 * Added log message while node executes in `Disabled` or `PassThrough` mode.
 * Fixed: `UFlowNode::LogError` doesn't execute its logic in Shipping builds anymore.
+* Exposed direct access to `Flow Node` connections in C++.
 * Compilation-breaking change: Removed template method `LoadAsset` as it was simply redundant.
 
 ## Specific Flow Nodes
