@@ -45,6 +45,9 @@ Flow Solo (sample project) releases
 * Removed limitation of executing only the first found `CustomInput` node with the given Event Name. It was actually more confusing than useful.
 * Fixed highlighting of activate wire coming out of `CustomInput` node.
 
+## Known Issues
+* In UE 5.1 version some playback settings from the `PlayLevelSequence` node aren't passed to the Level Sequence because of the engine change. This [community commit fixes the issue](https://github.com/MothCocoon/FlowGraph/commit/3c46b7ddaf2aafb9c3e9a0f7c293a701cae05189). The next release will include this fix.
+
 ## Flow Subsystem
 * Compilation-breaking change for C++ users. `UFlowSubsystem::GetActors` methods now return only actors of a given type. The previous implementation moved to `UFlowSubsystem::GetActorsAndComponents`.
 * Added `bExactMatch` bool parameter to all blueprints and C++ methods returning actors/components registered to the Flow Component Registry. If this new option is set to False, the search will accept Flow Components with Identity Tags only partially matching provided tag. Be careful, this new option might be very costly as all registered tags needs are iterated in the loop. Const of using the original option (`bExactMatch` set to True) is constant. (implementation inspired by iknowDavenMC's pull request)
@@ -75,6 +78,3 @@ Flow Solo (sample project) releases
 # Editor
 * `Go To Master` button renamed to `Go To Parent`. The button is now only visible when it can be used, previously it was only disabled.
 * Renamed uses of `FEditorStyle` to `FAppStyle` as it's been deprecated in 5.1. (contributed by DoubleDeez)
-
-## Known Issues
-* In UE 5.1 version some playback settings from the `PlayLevelSequence` node aren't passed to the Level Sequence because of the engine change. This [community commit fixes the issue](https://github.com/MothCocoon/FlowGraph/commit/3c46b7ddaf2aafb9c3e9a0f7c293a701cae05189). The next release will include this fix.
