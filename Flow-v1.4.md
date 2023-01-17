@@ -6,18 +6,22 @@ This release includes pull requests from the community: ArseniyZvezda (Arseniy Z
 Do not update directly from version 1.0 to this version. Important fixups of deprecated properties have been removed in this version.
 
 ## New: Message Log support
-* `Refresh Asset` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode`. (reworked pull request by ArseniyZvezda)
 * `Refresh` toolbar action now calls data validation on the entire asset, checking all Flow Nodes. If any issues are found, these are reported in the new `Messages` window. Troubled nodes got an Error/Warning/Info mark :)
-- Node validation uses the new `UFlowNode::ValidateNode` method which is available in C++ only.
+* Node validation uses the new `UFlowNode::ValidateNode` method which is available in C++ only.
 
-## New: Import from blueprint graph
-* Added `UFlowImportUtils` blueprint library to create Flow Graph asset in the same folder as the selected blueprint.
-* Includes simple utility method that recreates Flow Graph with nodes matching blueprint function nodes (`UK2Node_CallFunctions`). 
-* Utility automatically transfers blueprint input pin values to Flow Node properties if the pin name matches the Flow Node property name. It's also possible to map mismatched names (blueprint pin to Flow Node property) as the utility input parameter.
-* Added `UFlowNode::PostImport()` allowing to update a newly created Flow Node just after it got created.
+## Graph
+* `Refresh` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode`. (reworked pull request by ArseniyZvezda)
+* Added `GetStartNode` method to `Flow Asset`, available in C++ only.
 
-NOTE. It's NOT meant to be the universal, out-of-box solution as the complexity of blueprint graphs conflicts with the simplicity of the Flow Graph.
-However, it might useful to provide this basic utility to anyone who would like to batch-convert their custom blueprint-based event system to Flow Graph.
+## Flow Node
+* Exposed direct access to `Flow Node` connections in C++.
+* Added `LogWarning` and `LogNote` methods to `UFlowNode` which construct the message in the same way as `LogError`, including a full path to a given node.
+* Added log message while node executes in `Disabled` or `PassThrough` mode.
+* Fixed: `UFlowNode::LogError` doesn't execute its logic in Shipping builds anymore.
+
+## Specific Flow Nodes
+* (UE 5.1+) Fixed applying `FMovieSceneSequencePlaybackSettings` while creating `UFlowLevelSequencePlayer`. (submitted by michalmocarskiintermarum)
+* Fixed: Component Observer may continue triggering outputs if the last component triggered a finish during `UFlowNode_ComponentObserver::StartObserving`. (fix proposed by lfowles)
 
 ## Asset Search
 * Jump from the Asset Search result to the Flow Node in any graph editor. To unlock this feature
@@ -27,17 +31,17 @@ However, it might useful to provide this basic utility to anyone who would like 
   * Integrate this pull request to your engine: [Asset Search: added option to run a search on a single asset, with Search Browser opened as asset editor tab](https://github.com/EpicGames/UnrealEngine/pull/9943) 
   * Set the `ENABLE_SEARCH_IN_ASSET_EDITOR` value to 1.
 
-## Editor
+## Editor misc
 * Compilation-breaking change for C++: Context Pins now are constructed directly as `FFlowPin` instead of `FName`. It allows setting display names and tooltips on such pins.
-* Exposed all remaining closed out of the module, allowing to extend any class.
+* Exposed all remaining classes out of the module, allowing to extend whatever you need.
 * Moved `MovieScene` headers to the Public folder. Moved the `SLevelEditorFlow` class to the Utils folder.
 * Moved all Details Customizations classes to a single `DetailsCustomizations` folder.
 
-## Runtime
-* Exposed direct access to `Flow Node` connections in C++.
-* Added `GetStartNode` method to `Flow Asset`, available in C++ only.
-* (UE 5.1+) Fixed applying `FMovieSceneSequencePlaybackSettings` while creating `UFlowLevelSequencePlayer`. (submitted by michalmocarskiintermarum)
-* Fixed: Component Observer may continue triggering outputs if the last component triggered a finish during `UFlowNode_ComponentObserver::StartObserving`. (fix proposed by lfowles)
-* Added `LogWarning` and `LogNote` methods to `UFlowNode` which construct the message in the same way as `LogError`, including a full path to a given node.
-* Added log message while node executes in `Disabled` or `PassThrough` mode.
-* Fixed: `UFlowNode::LogError` doesn't execute its logic in Shipping builds anymore.
+## New: Import from blueprint graph
+* Added `UFlowImportUtils` blueprint library to create Flow Graph asset in the same folder as the selected blueprint.
+* Includes simple utility method that recreates Flow Graph with nodes matching blueprint function nodes (`UK2Node_CallFunctions`). 
+* Utility automatically transfers blueprint input pin values to Flow Node properties if the pin name matches the Flow Node property name. It's also possible to map mismatched names (blueprint pin to Flow Node property) as the utility input parameter.
+* Added `UFlowNode::PostImport()` allowing to update a newly created Flow Node just after it got created.
+
+NOTE. It's NOT meant to be the universal, out-of-box solution as the complexity of blueprint graphs conflicts with the simplicity of the Flow Graph.
+However, it might useful to provide this basic utility to anyone who would like to batch-convert their custom blueprint-based event system to Flow Graph.
