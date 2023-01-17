@@ -36,7 +36,7 @@ Flow Solo (sample project) releases
 ## Flow Node blueprint
 * Added blueprint `TriggerOutputPin` method with a convenient dropdown for Pin Name selection.
 
-## Specific Nodes
+## Specific Flow Nodes
 * Now it's possible to disable infinite execution of the OR node. Now OR node executes output only once, by default. Added logic to enable/disable the `Logical OR` node. This can be a breaking change if you somewhere relied on an infinitely working OR node. You can fix this by changing the `Execution Limit` value to 0. (based on Mephiztopheles's pull request)
 * Added option to replicate Level Sequence over a network via `PlayLevelSequence` node. (contributed by ArseniyZvezda)
 * Added out-of-box support for applying Transform Origin via `PlayLevelSequence` node. It can be enabled by `bUseGraphOwnerAsTransformOrigin` flag on the node. Read official docs on [Transform Origin feature](https://docs.unrealengine.com/5.0/en-US/creating-level-sequences-with-dynamic-transforms-in-unreal-engine/). (code changes based seimei0083's pull request)
