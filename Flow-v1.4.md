@@ -18,6 +18,7 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Added `LogWarning` and `LogNote` methods to `UFlowNode` which construct the message in the same way as `LogError`, including a full path to a given node.
 * Added log message while node executes in `Disabled` or `PassThrough` mode.
 * Fixed: `UFlowNode::LogError` doesn't execute its logic in Shipping builds anymore.
+* Compilation-breaking change: Removed template method `LoadAsset` as it was simply redundant.
 
 ## Specific Flow Nodes
 * (UE 5.1+) Fixed applying `FMovieSceneSequencePlaybackSettings` while creating `UFlowLevelSequencePlayer`. (submitted by michalmocarskiintermarum)
