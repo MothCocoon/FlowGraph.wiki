@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), bohdon (Bohdon Sayre), lfowles (Landon Fowles), michalmocarskiintermarum (Michał Mocarski).  
+This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), bohdon (Bohdon Sayre), lfowles (Landon Fowles), michalmocarskiintermarum (Michał Mocarski), ryanjon2040 (Satheesh).
 
 ## Upgrade notes
 Do not update directly from version 1.0 to this version. Important fixups of deprecated properties have been removed in this version.
@@ -13,6 +13,7 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 ## Graph
 * `Refresh` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode`. (reworked pull request by ArseniyZvezda)
 * Added `GetStartNode` method to `Flow Asset`, available in C++ only.
+* Corrected templated version of `UFlowAsset::GetOwner()`. (contributed by ryanjon2040)
 
 ## Flow Node
 * Added `LogWarning` and `LogNote` methods to `UFlowNode` which construct the message in the same way as `LogError`, including a full path to a given node.
@@ -23,7 +24,8 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Compilation-breaking change: Removed template method `LoadAsset` as it was simply redundant.
 
 ## Specific Flow Nodes
-* Added `bExactMatch` option to `Notify Actor` node. (contributed by bohdon)
+* Added the `bExactMatch` option to `Notify Actor` node. (contributed by bohdon)
+* Added a few keywords to the `Timer` node to make search easier. (contributed by ryanjon2040)
 * (UE 5.1+) Fixed applying `FMovieSceneSequencePlaybackSettings` while creating `UFlowLevelSequencePlayer`. (submitted by michalmocarskiintermarum)
 * Fixed: Component Observer may continue triggering outputs if the last component triggered a finish during `UFlowNode_ComponentObserver::StartObserving`. (fix proposed by lfowles)
 
