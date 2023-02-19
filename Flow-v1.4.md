@@ -9,7 +9,7 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Added `Validate` toolbar action calling data validation on the entire asset, checking all Flow Nodes. If any issues are found, these are reported in the new `Validation Log` window.
 * Node validation uses the new `UFlowNode::ValidateNode` method which is available in C++ only.
 * Added `Runtime Log` windows displaying runtime message set by Flow Nodes, using methods `LogRuntimeError`, `LogRuntimeWarning`, and `LogRuntimeNote`.
-* `LogError` method was renamed to `LogRuntimeError` to prevent confusion. Fixed crash if someone would still call this runtime method on node's template.
+* `LogError` method was renamed to `LogRuntimeError` to prevent confusion. Fixed crash if someone would still call this runtime method on the node's template.
 
 ## Graph
 * `Refresh` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode`. (reworked pull request by ArseniyZvezda)
