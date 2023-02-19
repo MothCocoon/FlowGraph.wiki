@@ -10,6 +10,7 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Node validation uses the new `UFlowNode::ValidateNode` method which is available in C++ only.
 * Added `Runtime Log` windows displaying runtime message set by Flow Nodes, using methods `LogRuntimeError`, `LogRuntimeWarning`, and `LogRuntimeNote`.
 * `LogError` method was renamed to `LogRuntimeError` to prevent confusion. Fixed crash if someone would still call this runtime method on the node's template.
+* Fixed: `UFlowNode::LogError` doesn't execute its logic in Shipping builds anymore.
 
 ## Graph
 * `Refresh` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode`. (reworked pull request by ArseniyZvezda)
@@ -17,10 +18,8 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Corrected templated version of `UFlowAsset::GetOwner()`. (contributed by ryanjon2040)
 
 ## Flow Node
-* Added `LogWarning` and `LogNote` methods to `UFlowNode` which construct the message in the same way as `LogError`, including a full path to a given node.
 * Added log message while node executes in `Disabled` or `PassThrough` mode.
 * Exposed direct access to `Flow Node` connections in C++.
-* Fixed: `UFlowNode::LogError` doesn't execute its logic in Shipping builds anymore.
 * Fixed: rare crash if node would trigger output on exiting game.
 * Compilation-breaking change: Removed template method `LoadAsset` as it was simply redundant.
 
