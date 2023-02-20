@@ -21,6 +21,7 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Exposed direct access to `Flow Node` connections in C++.
 * Fixed: rare crash if node would trigger output on exiting game.
 * Compilation-breaking change: Removed template method `LoadAsset` as it was simply redundant.
+* Optimized building debug-only status strings, when using methods like `GetProgressAsString`.
 
 ## Specific Flow Nodes
 * Added the `bExactMatch` option to `Notify Actor` node. (contributed by bohdon)
