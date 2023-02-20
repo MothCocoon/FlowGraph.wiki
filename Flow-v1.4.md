@@ -13,6 +13,7 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 
 ## Graph
 * `Refresh` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode`. (reworked pull request by ArseniyZvezda)
+* Improved filtering of given Flow Node subclasses in `Flow Graph Schema`.
 * Added `GetStartNode` method to `Flow Asset`, available in C++ only.
 * Corrected templated version of `UFlowAsset::GetOwner()`. (contributed by ryanjon2040)
 
