@@ -13,6 +13,9 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Refactored plain debugger struct into Flow Debugged Subsystem which gathers Runtime Logs.
 * Fixed: `UFlowNode::LogError` doesn't execute its logic in Shipping builds anymore. Also, prevented calling runtime log methods on templates of the Flow Asset.
 
+![2UFTrHOoGP](https://user-images.githubusercontent.com/5065057/226177111-a987759b-43b9-45bc-befc-88069367aae5.png)
+
+
 ## Graph
 * `Refresh` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode`. (reworked pull request by ArseniyZvezda)
 * Improved filtering of given Flow Node subclasses in `Flow Graph Schema`.
