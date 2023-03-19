@@ -9,6 +9,8 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Added `Validate` toolbar action calling data validation on the entire asset, checking all Flow Nodes. If any issues are found, these are reported in the new `Validation Log` window.
 * Node validation uses the new `UFlowNode::ValidateNode` method which is available in C++ only.
 * Added `Runtime Log` windows displaying runtime message set by Flow Nodes, using methods `LogError`, `LogWarning`, and `LogNote`.
+* Editor throws a notification on PIE end if there are any warnings or errors reported.
+* Refactored plain debugger struct into Flow Debugged Subsystem which gathers Runtime Logs.
 * Fixed: `UFlowNode::LogError` doesn't execute its logic in Shipping builds anymore. Also, prevented calling runtime log methods on templates of the Flow Asset.
 
 ## Graph
