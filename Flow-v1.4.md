@@ -2,6 +2,8 @@ This is the upcoming release. This page is updated regularly, after pushing chan
 
 This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), bohdon (Bohdon Sayre), lfowles (Landon Fowles), Mephiztopheles (Markus Ahrweiler), michalmocarskiintermarum (Michał Mocarski), ryanjon2040 (Satheesh).
 
+This is the first release for UE 5.2, and the last one for UE 5.0.
+
 ## Upgrade notes
 Do not update directly from version 1.0 to this version. Important fixups of deprecated properties have been removed in this version.
 
