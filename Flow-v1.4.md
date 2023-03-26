@@ -17,7 +17,6 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 
 ![2UFTrHOoGP](https://user-images.githubusercontent.com/5065057/226177111-a987759b-43b9-45bc-befc-88069367aae5.png)
 
-
 ## Graph
 * `Refresh` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode`. (reworked pull request by ArseniyZvezda)
 * Improved filtering of given Flow Node subclasses in `Flow Graph Schema`.
@@ -39,8 +38,9 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * (UE 5.1+) Fixed applying `FMovieSceneSequencePlaybackSettings` while creating `UFlowLevelSequencePlayer`. (submitted by michalmocarskiintermarum)
 * Fixed: Component Observer may continue triggering outputs if the last component triggered a finish during `UFlowNode_ComponentObserver::StartObserving`. (fix proposed by lfowles)
 
-## Flow Subsystem
+## SaveGame support
 * Exposed methods to blueprints: `LoadRootFlow`, `LoadSubFlow`. (contributed by Mephiztopheles)
+* Fixed rare issue with loading saves: prevent triggering input on a not-yet-loaded node. Now when restoring the graph state, we iterate the graph "from the end", backward to execution order. This prevents issue when the preceding node would instantly fire output to a not-yet-loaded node.
 
 ## Asset Search
 * Jump from the Asset Search result to the Flow Node in any graph editor. To unlock this feature
