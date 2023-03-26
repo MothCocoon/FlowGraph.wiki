@@ -28,6 +28,7 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Added option to hide static node description when PIE is active. (contributed by ryanjon2040)
 * Added options to disable printing Signal Mode messages to the Output Log. (contributed by ryanjon2040)
 * Exposed direct access to `Flow Node` connections in C++.
+* Fixed: correctly updating user-add pins on nodes like `Sequence` after removing one of pins.
 * Fixed: rare crash if node would trigger output on exiting game.
 * Compilation-breaking change: Removed template method `LoadAsset` as it was simply redundant.
 * Optimized building debug-only status strings, when using methods like `GetProgressAsString`.
