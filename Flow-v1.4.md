@@ -52,7 +52,9 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 
 ## Editor misc
 * Compilation-breaking change for C++: Context Pins now are constructed directly as `FFlowPin` instead of `FName`. It allows setting display names and tooltips on such pins.
-* Exposed all remaining classes out of the module, allowing to extend whatever you need.
+* Extracted graph-related code from the `FFlowAssetEditor` to the new `SFlowGraphEditor` class.
+* Added `SFlowGraphEditor::IsTabFocused` method to prevent delete/paste/copy nodes if the graph tab isn't focused.
+* Exposed all remaining classes out of the module, allowing you to extend whatever you need.
 * Moved `MovieScene` headers to the Public folder. Moved the `SLevelEditorFlow` class to the Utils folder.
 * Moved all Details Customizations classes to a single `DetailsCustomizations` folder.
 
