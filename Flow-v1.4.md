@@ -26,8 +26,8 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 ## Flow Node
 * Added `Node Color` property directly to the Flow Node class. (contributed by ryanjon2040)
 * Added log message while node executes in `Disabled` or `PassThrough` mode.
-* Added editor user setting `bShowNodeDescriptionWhilePlaying` allowing to hide of static node descriptions while PIE/SIE is active. (contributed by ryanjon2040)
 * Added options to disable printing Signal Mode messages to the Output Log. (contributed by ryanjon2040)
+* Added editor user setting `bShowNodeDescriptionWhilePlaying` allowing to hide of static node descriptions while PIE/SIE is active. (contributed by ryanjon2040)
 * Exposed direct access to `Flow Node` connections in C++.
 * Fixed: correctly updating user-add pins on nodes like `Sequence` after removing one of pins.
 * Fixed: rare crash if node would trigger output on exiting game.
