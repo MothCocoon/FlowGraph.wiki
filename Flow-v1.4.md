@@ -24,8 +24,9 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Corrected templated version of `UFlowAsset::GetOwner()`. (contributed by ryanjon2040)
 
 ## Flow Node
+* Added `Node Color` property directly to the Flow Node class. (contributed by ryanjon2040)
 * Added log message while node executes in `Disabled` or `PassThrough` mode.
-* Added editor user setting `bShowNodeDescriptionWhilePlaying` allowing to hide static node descriptions while PIE/SIE is active. (contributed by ryanjon2040)
+* Added editor user setting `bShowNodeDescriptionWhilePlaying` allowing to hide of static node descriptions while PIE/SIE is active. (contributed by ryanjon2040)
 * Added options to disable printing Signal Mode messages to the Output Log. (contributed by ryanjon2040)
 * Exposed direct access to `Flow Node` connections in C++.
 * Fixed: correctly updating user-add pins on nodes like `Sequence` after removing one of pins.
@@ -53,6 +54,7 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 
 ## Editor misc
 * Compilation-breaking change for C++: Context Pins now are constructed directly as `FFlowPin` instead of `FName`. It allows setting display names and tooltips on such pins.
+* Added null `UFlowAsset` check when calling `UFlowSubsystem::StartRootFlow`. (contributed by bohdon)
 * Extracted graph-related code from the `FFlowAssetEditor` to the new `SFlowGraphEditor` class.
 * Added `SFlowGraphEditor::IsTabFocused` method to prevent delete/paste/copy nodes if the graph tab isn't focused.
 * Exposed all remaining classes out of the module, allowing you to extend whatever you need.
