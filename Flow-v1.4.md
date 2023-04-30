@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), bohdon (Bohdon Sayre), lfowles (Landon Fowles), Mephiztopheles (Markus Ahrweiler), michalmocarskiintermarum (Michał Mocarski), ryanjon2040 (Satheesh).
+This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), bohdon (Bohdon Sayre), LindyHopperGT, lfowles (Landon Fowles), Mephiztopheles (Markus Ahrweiler), michalmocarskiintermarum (Michał Mocarski), ryanjon2040 (Satheesh).
 
 This is the first release for UE 5.2, and the last one for UE 5.0.
 
@@ -40,6 +40,9 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * (UE 5.1+) Fixed applying `FMovieSceneSequencePlaybackSettings` while creating `UFlowLevelSequencePlayer`. (submitted by michalmocarskiintermarum)
 * Fixed: Component Observer may continue triggering outputs if the last component triggered a finish during `UFlowNode_ComponentObserver::StartObserving`. (fix proposed by lfowles)
 
+## Flow Component
+* Fixed bug in `UFlowComponent::GetRootInstances()` where the Owner parameter wasn't being used. (submitted by LindyHopperGT)
+
 ## SaveGame support
 * Exposed methods to blueprints: `LoadRootFlow`, `LoadSubFlow`. (contributed by Mephiztopheles)
 * Fixed rare issue with loading saves: prevent triggering input on a not-yet-loaded node. Now when restoring the graph state, we iterate the graph "from the end", backward to execution order. This prevents issue when the preceding node would instantly fire output to a not-yet-loaded node.
@@ -60,6 +63,7 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Exposed all remaining classes out of the module, allowing you to extend whatever you need.
 * Moved `MovieScene` headers to the Public folder. Moved the `SLevelEditorFlow` class to the Utils folder.
 * Moved all Details Customizations classes to a single `DetailsCustomizations` folder.
+* Added includes to fix compiler errors. (submitted by LindyHopperGT)
 
 ## New: Import from blueprint graph
 * Added `UFlowImportUtils` blueprint library to create Flow Graph asset in the same folder as the selected blueprint.
@@ -68,4 +72,4 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Added `UFlowNode::PostImport()` allowing to update a newly created Flow Node just after it got created.
 
 NOTE. It's NOT meant to be the universal, out-of-box solution as the complexity of blueprint graphs conflicts with the simplicity of the Flow Graph.
-However, it might useful to provide this basic utility to anyone who would like to batch-convert their custom blueprint-based event system to Flow Graph.
+However, it might be useful to provide this basic utility to anyone who would like to batch-convert their custom blueprint-based event system to Flow Graph.
