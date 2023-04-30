@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), bohdon (Bohdon Sayre), LindyHopperGT, lfowles (Landon Fowles), Mephiztopheles (Markus Ahrweiler), michalmocarskiintermarum (Michał Mocarski), ryanjon2040 (Satheesh).
+This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), bohdon (Bohdon Sayre), LindyHopperGT (Greg Taylor), lfowles (Landon Fowles), Mephiztopheles (Markus Ahrweiler), michalmocarskiintermarum (Michał Mocarski), ryanjon2040 (Satheesh), Vi-So (Alex van Mansom).
 
 This is the first release for UE 5.2, and the last one for UE 5.0.
 
@@ -11,7 +11,7 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Added `Validate` toolbar action calling data validation on the entire asset, checking all Flow Nodes. If any issues are found, these are reported in the new `Validation Log` window.
 * Node validation uses the new `UFlowNode::ValidateNode` method which is available in C++ only.
 * Added `Runtime Log` windows displaying runtime message set by Flow Nodes, using methods `LogError`, `LogWarning`, and `LogNote`.
-* Editor throws a notification on PIE end if there are any warnings or errors reported.
+* Editor throws a notification on the PIE end if there are any warnings or errors reported.
 * Refactored plain debugger struct into Flow Debugged Subsystem which gathers Runtime Logs.
 * Fixed: `UFlowNode::LogError` doesn't execute its logic in Shipping builds anymore. Also, prevented calling runtime log methods on templates of the Flow Asset.
 
@@ -37,11 +37,11 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 ## Specific Flow Nodes
 * Added the `bExactMatch` option to `Notify Actor` node. (contributed by bohdon)
 * Added search keywords to nodes: `AND`, `Checkpoint`, `Log`, `Multi Gate`, `NotifyActor`, `OnActorRegistered`, `OnActorUnregistered`, `OR`, `Timer`. (contributed by ryanjon2040)
-* (UE 5.1+) Fixed applying `FMovieSceneSequencePlaybackSettings` while creating `UFlowLevelSequencePlayer`. (submitted by michalmocarskiintermarum)
+* (UE 5.1+) Fixed applying `FMovieSceneSequencePlaybackSettings` while creating `UFlowLevelSequencePlayer`. (contributed by michalmocarskiintermarum)
 * Fixed: Component Observer may continue triggering outputs if the last component triggered a finish during `UFlowNode_ComponentObserver::StartObserving`. (fix proposed by lfowles)
 
 ## Flow Component
-* Fixed bug in `UFlowComponent::GetRootInstances()` where the Owner parameter wasn't being used. (submitted by LindyHopperGT)
+* Fixed bug in `UFlowComponent::GetRootInstances()` where the Owner parameter wasn't being used. (contributed by LindyHopperGT)
 
 ## SaveGame support
 * Exposed methods to blueprints: `LoadRootFlow`, `LoadSubFlow`. (contributed by Mephiztopheles)
@@ -55,15 +55,18 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
   * Integrate this pull request to your engine: [Asset Search: added option to run a search on a single asset, with Search Browser opened as asset editor tab](https://github.com/EpicGames/UnrealEngine/pull/9943) 
   * Set the `ENABLE_SEARCH_IN_ASSET_EDITOR` value to 1.
 
+## Runtime misc
+* Added null `UFlowAsset` check when calling `UFlowSubsystem::StartRootFlow`. (contributed by bohdon)
+* Added includes to fix compiler errors. (contributed by LindyHopperGT)
+
 ## Editor misc
 * Compilation-breaking change for C++: Context Pins now are constructed directly as `FFlowPin` instead of `FName`. It allows setting display names and tooltips on such pins.
-* Added null `UFlowAsset` check when calling `UFlowSubsystem::StartRootFlow`. (contributed by bohdon)
+* Extending the `GetAssignedGraphNodeClass()` function to support returning the correct `EdGraphNode` for grandchild classes of `UFlowNode`. (contributed by Vi-So)
 * Extracted graph-related code from the `FFlowAssetEditor` to the new `SFlowGraphEditor` class.
 * Added `SFlowGraphEditor::IsTabFocused` method to prevent delete/paste/copy nodes if the graph tab isn't focused.
 * Exposed all remaining classes out of the module, allowing you to extend whatever you need.
 * Moved `MovieScene` headers to the Public folder. Moved the `SLevelEditorFlow` class to the Utils folder.
 * Moved all Details Customizations classes to a single `DetailsCustomizations` folder.
-* Added includes to fix compiler errors. (submitted by LindyHopperGT)
 
 ## New: Import from blueprint graph
 * Added `UFlowImportUtils` blueprint library to create Flow Graph asset in the same folder as the selected blueprint.
