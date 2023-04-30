@@ -62,6 +62,7 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 ## Editor misc
 * Compilation-breaking change for C++: Context Pins now are constructed directly as `FFlowPin` instead of `FName`. It allows setting display names and tooltips on such pins.
 * Extending the `GetAssignedGraphNodeClass()` function to support returning the correct `EdGraphNode` for grandchild classes of `UFlowNode`. (contributed by Vi-So)
+* Show a pretty readable pin name even if a friendly name is not provided. This is optional behavior that might be enabled by the `bEnforceFriendlyPinNames` flag in editor settings. (based on ryanjon2040 contribution)
 * Extracted graph-related code from the `FFlowAssetEditor` to the new `SFlowGraphEditor` class.
 * Added `SFlowGraphEditor::IsTabFocused` method to prevent delete/paste/copy nodes if the graph tab isn't focused.
 * Exposed all remaining classes out of the module, allowing you to extend whatever you need.
