@@ -21,6 +21,7 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * `Refresh` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode`. (reworked pull request by ArseniyZvezda)
 * Improved filtering of given Flow Node subclasses in `Flow Graph Schema`.
 * Added `GetStartNode` method to `Flow Asset`, available in C++ only.
+* The FlowGraphSchema will now create default nodes for any CustomInputs that exist when the asset is first created. (contributed by LindyHopperGT)
 * Corrected templated version of `UFlowAsset::GetOwner()`. (contributed by ryanjon2040)
 
 ## Flow Node
@@ -28,6 +29,7 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Added log message while node executes in `Disabled` or `PassThrough` mode.
 * Added options to disable printing Signal Mode messages to the Output Log. (contributed by ryanjon2040)
 * Added editor user setting `bShowNodeDescriptionWhilePlaying` allowing to hide of static node descriptions while PIE/SIE is active. (contributed by ryanjon2040)
+* Moved the `TryGetRootFlowActorOwner` method from the `PlayLevelSequence` node to the base class. Also provided a component version of this same code. (contributed by LindyHopperGT)
 * Exposed direct access to `Flow Node` connections in C++.
 * Fixed: correctly updating user-add pins on nodes like `Sequence` after removing one of pins.
 * Fixed: rare crash if node would trigger output on exiting game.
@@ -35,7 +37,11 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Optimized building debug-only status strings, when using methods like `GetProgressAsString`.
 
 ## Specific Flow Nodes
+* Introduced a superclass to `UFlowNode_CustomInput` and `UFlowNode_CustomOutput` so they can share more code. (contributed by LindyHopperGT)
+* Exposed CustomInput Add/Remove functions on UFlowNode to allow subclasses to modify the `CustomInputs` array. (contributed by LindyHopperGT)
+* Added a UseAdaptiveNodeTitles option to optionally make CustomInputs integrate their EventName into the title for the node. This defaults to false (to preserve previous behavior by default). (contributed by LindyHopperGT)
 * Added the `bExactMatch` option to `Notify Actor` node. (contributed by bohdon)
+* Timer node complete in next tick if value is closer to 0. (contributed by ryanjon2040)
 * Added search keywords to nodes: `AND`, `Checkpoint`, `Log`, `Multi Gate`, `NotifyActor`, `OnActorRegistered`, `OnActorUnregistered`, `OR`, `Timer`. (contributed by ryanjon2040)
 * (UE 5.1+) Fixed applying `FMovieSceneSequencePlaybackSettings` while creating `UFlowLevelSequencePlayer`. (contributed by michalmocarskiintermarum)
 * Fixed: Component Observer may continue triggering outputs if the last component triggered a finish during `UFlowNode_ComponentObserver::StartObserving`. (fix proposed by lfowles)
@@ -57,7 +63,8 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 
 ## Runtime misc
 * Added null `UFlowAsset` check when calling `UFlowSubsystem::StartRootFlow`. (contributed by bohdon)
-* Added includes to fix compiler errors. (contributed by LindyHopperGT)
+* Changed some functions to return const &'s rather than doing a full deep copy of a member container. (contributed by LindyHopperGT)
+* Added includes and forward declaration fixing some compiler errors. (contributed by LindyHopperGT)
 
 ## Editor misc
 * Compilation-breaking change for C++: Context Pins now are constructed directly as `FFlowPin` instead of `FName`. It allows setting display names and tooltips on such pins.
