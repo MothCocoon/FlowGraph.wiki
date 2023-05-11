@@ -65,9 +65,10 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 
 ## SaveGame support
 * Exposed methods to blueprints: `LoadRootFlow`, `LoadSubFlow`. (contributed by Mephiztopheles)
-* Fixed rare issue with loading saves: prevent triggering input on a not-yet-loaded node. Now when restoring the graph state, we iterate the graph "from the end", backward to execution order. This prevents issue when the preceding node would instantly fire output to a not-yet-loaded node.
+* Fixed rare issue with loading saves: prevent triggering input on a not-yet-loaded node. Now when restoring the graph state, we iterate the graph "from the end", backward to execution order. This prevents an issue when the preceding node would instantly fire output to a not-yet-loaded node.
 
 ## Runtime misc
+* Flow Asset no longers requires `Start Node` to be always a default entry node. It's still a default behavior, but you can change it by overriding `UFlowAsset::GetDefaultEntryNode()`. 
 * Corrected templated version of `UFlowAsset::GetOwner()`. (contributed by ryanjon2040)
 * Added null `UFlowAsset` check when calling `UFlowSubsystem::StartRootFlow`. (contributed by bohdon)
 * Changed some functions to return const &'s rather than doing a full deep copy of a member container. (contributed by LindyHopperGT)
