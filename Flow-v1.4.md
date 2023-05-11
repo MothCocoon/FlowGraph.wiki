@@ -17,12 +17,26 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 
 ![2UFTrHOoGP](https://user-images.githubusercontent.com/5065057/226177111-a987759b-43b9-45bc-befc-88069367aae5.png)
 
-## Graph
+## Editor misc
+* Compilation-breaking change for C++: Context Pins now are constructed directly as `FFlowPin` instead of `FName`. It allows setting display names and tooltips on such pins.
 * `Refresh` command now also recreates `UFlowGraphNode` instances if a given `UFlowNode` now has a different `UFlowGraphNode` assigned. Only applicable to C++ classes, as blueprint nodes cannot have custom `UFlowGraphNode`. (reworked pull request by ArseniyZvezda)
 * Improved filtering of given Flow Node subclasses in `Flow Graph Schema`.
-* Added `GetStartNode` method to `Flow Asset`, available in C++ only.
+* Extending the `GetAssignedGraphNodeClass()` function to support returning the correct `EdGraphNode` for grandchild classes of `UFlowNode`. (contributed by Vi-So)
 * The FlowGraphSchema will now create default nodes for any CustomInputs that exist when the asset is first created. (contributed by LindyHopperGT)
-* Corrected templated version of `UFlowAsset::GetOwner()`. (contributed by ryanjon2040)
+* Show a pretty readable pin name even if a friendly name is not provided. This is optional behavior that might be enabled by the `bEnforceFriendlyPinNames` flag in editor settings. (based on ryanjon2040 contribution)
+* Extracted graph-related code from the `FFlowAssetEditor` to the new `SFlowGraphEditor` class.
+* Added `SFlowGraphEditor::IsTabFocused` method to prevent delete/paste/copy nodes if the graph tab isn't focused.
+* Exposed all remaining classes out of the module, allowing you to extend whatever you need.
+* Moved `MovieScene` headers to the Public folder. Moved the `SLevelEditorFlow` class to the Utils folder.
+* Moved all Details Customizations classes to a single `DetailsCustomizations` folder.
+
+## Asset Search
+* Jump from the Asset Search result to the Flow Node in any graph editor. To unlock this feature
+  * Integrate this pull request to your engine: [Jump from Asset Search result to the node in any graph editor!](https://github.com/EpicGames/UnrealEngine/pull/9882). 
+  * Set the `ENABLE_JUMP_TO_INNER_OBJECT` value to 1.
+* Added option to run a search on a single asset, with Search Browser opened as an asset editor tab. To unlock this feature
+  * Integrate this pull request to your engine: [Asset Search: added option to run a search on a single asset, with Search Browser opened as asset editor tab](https://github.com/EpicGames/UnrealEngine/pull/9943) 
+  * Set the `ENABLE_SEARCH_IN_ASSET_EDITOR` value to 1.
 
 ## Flow Node
 * Added `Node Color` property directly to the Flow Node class. (contributed by ryanjon2040)
@@ -53,28 +67,11 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Exposed methods to blueprints: `LoadRootFlow`, `LoadSubFlow`. (contributed by Mephiztopheles)
 * Fixed rare issue with loading saves: prevent triggering input on a not-yet-loaded node. Now when restoring the graph state, we iterate the graph "from the end", backward to execution order. This prevents issue when the preceding node would instantly fire output to a not-yet-loaded node.
 
-## Asset Search
-* Jump from the Asset Search result to the Flow Node in any graph editor. To unlock this feature
-  * Integrate this pull request to your engine: [Jump from Asset Search result to the node in any graph editor!](https://github.com/EpicGames/UnrealEngine/pull/9882). 
-  * Set the `ENABLE_JUMP_TO_INNER_OBJECT` value to 1.
-* Added option to run a search on a single asset, with Search Browser opened as an asset editor tab. To unlock this feature
-  * Integrate this pull request to your engine: [Asset Search: added option to run a search on a single asset, with Search Browser opened as asset editor tab](https://github.com/EpicGames/UnrealEngine/pull/9943) 
-  * Set the `ENABLE_SEARCH_IN_ASSET_EDITOR` value to 1.
-
 ## Runtime misc
+* Corrected templated version of `UFlowAsset::GetOwner()`. (contributed by ryanjon2040)
 * Added null `UFlowAsset` check when calling `UFlowSubsystem::StartRootFlow`. (contributed by bohdon)
 * Changed some functions to return const &'s rather than doing a full deep copy of a member container. (contributed by LindyHopperGT)
 * Added includes and forward declaration fixing some compiler errors. (contributed by LindyHopperGT)
-
-## Editor misc
-* Compilation-breaking change for C++: Context Pins now are constructed directly as `FFlowPin` instead of `FName`. It allows setting display names and tooltips on such pins.
-* Extending the `GetAssignedGraphNodeClass()` function to support returning the correct `EdGraphNode` for grandchild classes of `UFlowNode`. (contributed by Vi-So)
-* Show a pretty readable pin name even if a friendly name is not provided. This is optional behavior that might be enabled by the `bEnforceFriendlyPinNames` flag in editor settings. (based on ryanjon2040 contribution)
-* Extracted graph-related code from the `FFlowAssetEditor` to the new `SFlowGraphEditor` class.
-* Added `SFlowGraphEditor::IsTabFocused` method to prevent delete/paste/copy nodes if the graph tab isn't focused.
-* Exposed all remaining classes out of the module, allowing you to extend whatever you need.
-* Moved `MovieScene` headers to the Public folder. Moved the `SLevelEditorFlow` class to the Utils folder.
-* Moved all Details Customizations classes to a single `DetailsCustomizations` folder.
 
 ## New: Import from blueprint graph
 * Added `UFlowImportUtils` blueprint library to create Flow Graph asset in the same folder as the selected blueprint.
