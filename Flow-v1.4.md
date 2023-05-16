@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), bohdon (Bohdon Sayre), LindyHopperGT (Greg Taylor), lfowles (Landon Fowles), Mephiztopheles (Markus Ahrweiler), michalmocarskiintermarum (Michał Mocarski), ryanjon2040 (Satheesh), Vi-So (Alex van Mansom).
+This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), bohdon (Bohdon Sayre), LindyHopperGT (Greg Taylor), lfowles (Landon Fowles), Mephiztopheles (Markus Ahrweiler), michalmocarskiintermarum (Michał Mocarski), ryanjon2040 (Satheesh), twevs, Vi-So (Alex van Mansom).
 
 This is the first release for UE 5.2, and the last one for UE 5.0.
 
@@ -54,10 +54,11 @@ Do not update directly from version 1.0 to this version. Important fixups of dep
 * Introduced a superclass to `UFlowNode_CustomInput` and `UFlowNode_CustomOutput` so they can share more code. (contributed by LindyHopperGT)
 * Exposed CustomInput Add/Remove functions on UFlowNode to allow subclasses to modify the `CustomInputs` array. (contributed by LindyHopperGT)
 * Added a UseAdaptiveNodeTitles option to optionally make CustomInputs integrate their EventName into the title for the node. This defaults to false (to preserve previous behavior by default). (contributed by LindyHopperGT)
-* Added the `bExactMatch` option to `Notify Actor` node. (contributed by bohdon)
-* Timer node complete in next tick if value is closer to 0. (contributed by ryanjon2040)
+* Added the `exact match` option to the `Notify Actor` node. (contributed by bohdon)
+* Timer node complete in next tick if a value is closer to 0. (contributed by ryanjon2040)
 * Added search keywords to nodes: `AND`, `Checkpoint`, `Log`, `Multi Gate`, `NotifyActor`, `OnActorRegistered`, `OnActorUnregistered`, `OR`, `Timer`. (contributed by ryanjon2040)
 * (UE 5.1+) Fixed applying `FMovieSceneSequencePlaybackSettings` while creating `UFlowLevelSequencePlayer`. (contributed by michalmocarskiintermarum)
+* Fixed: "Pause at End" does nothing in the `Play Level Sequence` node. (contributed by twevs)
 * Fixed: Component Observer may continue triggering outputs if the last component triggered a finish during `UFlowNode_ComponentObserver::StartObserving`. (fix proposed by lfowles)
 
 ## Flow Component
