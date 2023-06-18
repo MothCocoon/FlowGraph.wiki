@@ -4,7 +4,7 @@ This release includes pull requests from the community: Drakynfly (Guy Lundvall)
 
 ## Editor
 * Added the `Asset Defaults` button to the Flow Asset toolbar. (contributed by LindyHopperGT)
-* Added hyperlink allowing to open class of the given Flow Asset. Works the same as with blueprints. It's helpful when subclassing `UFlowAsset`. (contributed by Drakynfly ).
+* Added hyperlink allowing to open class of the given Flow Asset. Works the same as with blueprints. It's helpful when subclassing `UFlowAsset`. (contributed by Drakynfly)
 
 ## Flow Node
 * Added the `DeinitializeInstance` method called on all Flow Nodes in the graph from `UFlowAsset::DeinitializeInstance`. (contributed by LindyHopperGT)
