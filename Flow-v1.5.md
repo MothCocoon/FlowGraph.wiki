@@ -1,13 +1,15 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: Drakynfly (Guy Lundvall), LindyHopperGT (Greg Taylor), soraphis, twevs.
+This release includes pull requests from the community: Drakynfly (Guy Lundvall), eddieataberk (Eddie Ataberk), growlitheharpo (James Keats), LindyHopperGT (Greg Taylor), soraphis, twevs.
 
 ## Editor
 * Added the `Asset Defaults` button to the Flow Asset toolbar. (contributed by LindyHopperGT)
 * Added hyperlink allowing to open class of the given Flow Asset. Works the same as with blueprints. It's helpful when subclassing `UFlowAsset`. (contributed by Drakynfly)
+* Fixed `JumpToInnerObject` not working when SearchTree provides the GraphNode itself. (contributed by growlitheharpo)
 
 ## Flow Node
 * Added the `DeinitializeInstance` method called on all Flow Nodes in the graph from `UFlowAsset::DeinitializeInstance`. (contributed by LindyHopperGT)
+* Exposed the `GetConnectedNodes` method to blueprints. (contributed by eddieataberk)
 
 ## Specific Flow Nodes
 * `Play Level Sequence` - added Pause and Resume input pins. (contributed by twevs)
