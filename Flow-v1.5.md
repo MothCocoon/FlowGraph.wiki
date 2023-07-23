@@ -37,5 +37,6 @@ This is quite a significant feature added by contributed by LindyHopperGT.
 * Specified categories and setting names for the plugin's UDeveloper class, so it's now easier to find them. (contributed by ryanjon2040)
 
 ## Misc
+* Reworked FFlowBreakpoint into FFlowPinTrait - inviting to use for things other than breakpoints.
 * Removed the use of `FStreamableManager` in the `UFlowSubsystem`.
 * Updated code to build in 5.1 and 5.2 using engine version checks instead of separate code on different plugin branches. (contributed by LindyHopperGT)
