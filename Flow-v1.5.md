@@ -21,7 +21,9 @@ This is quite a significant feature added by contributed by LindyHopperGT.
 
 ## Specific Flow Nodes
 * Allow the `UFlowNode_ExecutionSequence` node to execute new connections. (contributed by jhartikainen)
-* `Play Level Sequence` - added Pause and Resume input pins. (contributed by twevs)
+* `Play Level Sequence`
+   * Added Pause and Resume input pins. (contributed by twevs)
+   * Moved declaration of `FStreamableManager` from `UFlowNode` as no other nodes in the plugin use it.
 
 ## SaveGame support
 * `UFlowSubsystem::AbortActiveFlows` is now a blueprintable function. (contributed by soraphis)
