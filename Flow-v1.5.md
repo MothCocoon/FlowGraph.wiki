@@ -2,6 +2,8 @@ This is the upcoming release. This page is updated regularly, after pushing chan
 
 This release includes pull requests from the community: Deams51,  Drakynfly (Guy Lundvall), eddieataberk (Eddie Ataberk), growlitheharpo (James Keats), jhartikainen (Jani Hartikainen), LindyHopperGT (Greg Taylor), ryanjon2040 (Satheesh), soraphis, twevs.
 
+This is the first release for UE 5.3, and the last one for UE 5.0.
+
 ## New: Call Owner Function
 This is quite a significant feature added by contributed by LindyHopperGT.
 
