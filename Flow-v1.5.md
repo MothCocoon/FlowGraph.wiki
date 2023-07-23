@@ -11,11 +11,13 @@ This is quite a significant feature added by contributed by LindyHopperGT.
 * Calling `CustomOutput` on the Root Flow instance now attempts to call an event on the owning Flow Component. Event it's called `OnTriggerRootFlowOutputEvent`, and it's available in the blueprint version. (contributed by LindyHopperGT)
 * Improved `UFlowAsset::GetDefaultEntryNode` so it also returns an unconnected Start Node if a connected one hasn't been found. (contributed by LindyHopperGT)
 * Added `HasStartedFlow` method returning True, if any node recorded a pin activation. (contributed by LindyHopperGT)
-* Exposed the `GetNodesInExecutionOrder` method to blueprints.
+* Exposed the `GetNodesInExecutionOrder` method to blueprints. Added to it the `UFlowNode* FirstIteratedNode` parameter, allowing to start iteration from any node.
+* Remove the default implementation of `UFlowAsset::PreloadNodes`, it was a forever prototype. You can still implement this method on your own.
 
 ## Flow Node
 * Added the `DeinitializeInstance` method called on all Flow Nodes in the graph from `UFlowAsset::DeinitializeInstance`. (contributed by LindyHopperGT)
 * Exposed the `GetConnectedNodes` method to blueprints. (contributed by eddieataberk)
+* Removed `RecursiveFindNodesByClass` method, superseded by `UFlowAsset::GetNodesInExecutionOrder`.
 
 ## Specific Flow Nodes
 * Allow the `UFlowNode_ExecutionSequence` node to execute new connections. (contributed by jhartikainen)
@@ -33,4 +35,5 @@ This is quite a significant feature added by contributed by LindyHopperGT.
 * Specified categories and setting names for the plugin's UDeveloper class, so it's now easier to find them. (contributed by ryanjon2040)
 
 ## Misc
+* Removed the use of `FStreamableManager` in the `UFlowSubsystem`.
 * Updated code to build in 5.1 and 5.2 using engine version checks instead of separate code on different plugin branches. (contributed by LindyHopperGT)
