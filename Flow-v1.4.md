@@ -2,7 +2,7 @@ May 21, 2023.
 
 This release includes pull requests from the community: ArseniyZvezda (Arseniy Zvezda), bohdon (Bohdon Sayre), LindyHopperGT (Greg Taylor), lfowles (Landon Fowles), Mephiztopheles (Markus Ahrweiler), michalmocarskiintermarum (Michał Mocarski), ryanjon2040 (Satheesh), twevs, Vi-So (Alex van Mansom).
 
-This is the first release for UE 5.2, and the last one for UE 5.0.
+This is the first release for UE 5.2.
 
 * [Flow 5.2](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.4-5.2)
 * [Flow 5.1](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.4-5.1)
