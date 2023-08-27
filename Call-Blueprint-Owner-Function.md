@@ -10,3 +10,16 @@ This allows us to call blueprint functions on owning objects from the Flow Graph
 * The eligible functions return an output pin name to trigger (or None, if no pin should be triggered).
 * The `Params Object` class can override blueprint functions for Pre and Post Execute, to fill in dynamically sourced parameters.
 * The `Params Object` class may also override a blueprint function to determine if an output pin should "Finish" the node (the default is true).
+
+Example
+* See the example Flow Component that has three functions: `DanceParty`, `StayOutAllNight`, and `BoringFunction`.
+* There are 2 example params objects: `ExampleFlowOwnerParams` and `TimerFlowOwnerParams`.
+* `DanceParty` and `StayOutAllNight` both accept the `TimerFlowOwnerParams`.
+* `BoringFunction` accepts the `ExampleFlowOwnerParams`.
+* `DanceParty` and `BoringFunction` blueprints showcase how to access the input names, the executed input name, the output names, and other user-defined properties from the params object.
+
+![FlowOwnerFunctionDemo](https://github.com/MothCocoon/FlowGraph/assets/5065057/7a451002-62ea-49d6-b8c0-967a33df89e1)
+![ExampleFlowOwnerParams](https://github.com/MothCocoon/FlowGraph/assets/5065057/afb56cb1-4829-4b3b-b429-a2aac5845a4c)
+![TimerFlowOwnerParams](https://github.com/MothCocoon/FlowGraph/assets/5065057/dde8fccd-b81e-48cd-8fcf-d3ab55c9bbb8)
+![DancePartyFunction](https://github.com/MothCocoon/FlowGraph/assets/5065057/8e84a15d-b413-4532-bf87-3136eac41579)
+![BoringFunction](https://github.com/MothCocoon/FlowGraph/assets/5065057/a287b5af-9577-4243-b061-44e37364c6f1)
