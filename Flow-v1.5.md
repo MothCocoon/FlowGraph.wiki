@@ -5,11 +5,13 @@ This release includes pull requests from the community: Deams51,  Drakynfly (Guy
 This is the first release for UE 5.3, and the last one for UE 5.0.
 
 ## New: Call Owner Function
-This is quite a significant feature added by contributed by LindyHopperGT.
+This allows us to call blueprint functions on owning objects from the Flow Graph. This is quite a significant feature added by contributed by LindyHopperGT.
+
+Read more on dedicated wiki page: [Call Blueprint Owner Function](https://github.com/MothCocoon/FlowGraph/wiki/Call-Blueprint-Owner-Function)
 
 ## Flow Asset
 * Calling `CustomOutput` on the Root Flow instance now attempts to call an event on the owning Flow Component. Event it's called `OnTriggerRootFlowOutputEvent`, and it's available in the blueprint version. (contributed by LindyHopperGT)
-* Improved `UFlowAsset::GetDefaultEntryNode` so it also returns an unconnected Start Node if a connected one hasn't been found. (contributed by LindyHopperGT)
+* Improved `UFlowAsset::GetDefaultEntryNode` returns an unconnected Start Node if a connected one hasn't been found. (contributed by LindyHopperGT)
 * Added `HasStartedFlow` method returning True, if any node recorded a pin activation. (contributed by LindyHopperGT)
 * Exposed the `GetNodesInExecutionOrder` method to blueprints. Added to it the `UFlowNode* FirstIteratedNode` parameter, allowing to start iteration from any node.
 * Remove the default implementation of `UFlowAsset::PreloadNodes`, it was a forever prototype. You can still implement this method on your own.
