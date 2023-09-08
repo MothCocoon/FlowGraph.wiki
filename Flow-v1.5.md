@@ -2,15 +2,15 @@ September 8, 2023.
 
 This release includes pull requests from the community: Deams51,  Drakynfly (Guy Lundvall), eddieataberk (Eddie Ataberk), growlitheharpo (James Keats), jhartikainen (Jani Hartikainen), LindyHopperGT (Greg Taylor), ryanjon2040 (Satheesh), soraphis, twevs.
 
-This is the first release for UE 5.3, and the last one for UE 5.0.
+This is the first release for UE 5.3, and the last for UE 5.0.
 
-* [Flow 5.2](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.5-5.3)
+* [Flow 5.3](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.5-5.3)
 * [Flow 5.2](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.5-5.2)
 * [Flow 5.1](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.5-5.1)
 * [Flow 5.0](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.5-5.0)
 
 Flow Solo (sample project) releases
-* [Flow Solo 5.2](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.5-5.3)
+* [Flow Solo 5.3](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.5-5.3)
 * [Flow Solo 5.2](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.5-5.2)
 * [Flow Solo 5.1](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.5-5.1)
 * [Flow Solo 5.0](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.5-5.0)
