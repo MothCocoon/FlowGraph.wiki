@@ -6,7 +6,7 @@ This is the first release for UE 5.3, and the last for UE 5.0.
 
 * [Flow 5.3](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.5-5.3)
 * [Flow 5.2](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.5-5.2)
-* [Flow 5.1](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.5-5.1)
+* [Flow 5.1](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.5-5.x)
 * [Flow 5.0](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.5-5.0)
 
 Flow Solo (sample project) releases
