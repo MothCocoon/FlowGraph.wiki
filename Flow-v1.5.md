@@ -25,7 +25,7 @@ Read more on dedicated wiki page: [Call Blueprint Owner Function](https://github
 * Improved `UFlowAsset::GetDefaultEntryNode` returns an unconnected Start Node if a connected one hasn't been found. (contributed by LindyHopperGT)
 * Added `HasStartedFlow` method returning True, if any node recorded a pin activation. (contributed by LindyHopperGT)
 * Exposed the `GetNodesInExecutionOrder` method to blueprints. Added to it the `UFlowNode* FirstIteratedNode` parameter, allowing to start iteration from any node.
-* Remove the default implementation of `UFlowAsset::PreloadNodes`, it was a forever prototype. You can still implement this method on your own.
+* Removed the default implementation of `UFlowAsset::PreloadNodes`, it was a forever prototype. You can still implement this method on your own.
 
 ## Flow Node
 * Added the `DeinitializeInstance` method called on all Flow Nodes in the graph from `UFlowAsset::DeinitializeInstance`. (contributed by LindyHopperGT)
