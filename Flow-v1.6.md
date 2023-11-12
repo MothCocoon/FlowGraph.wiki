@@ -5,7 +5,7 @@ This release includes pull requests from the community: DoubleDeez, IllusiveS (P
 ## Flow Asset
 * Change the C++ protection level of remaining runtime methods from private to protected.
 * Fixed crash when doing a diff of a Flow Graph vs Perforce. (submitted by InfiniteAutomaton), DoubleDeez
-* Fix incorrect MustImplement paths. (submitted by DoubleDeez)
+* Fix incorrect `MustImplement` paths. (submitted by DoubleDeez)
 
 ## Flow Node
 * Exposed the `CanFinishGraph` and `Finish` methods as public C++ methods.
