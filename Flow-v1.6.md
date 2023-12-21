@@ -13,13 +13,13 @@ This release includes pull requests from the community: DoubleDeez, IllusiveS (P
 * Exposed `SetGuid` and `GetGuid` methods to blueprints.
 * Add `EFlowNodeDoubleClickTarget::PrimaryAssetOrNodeDefinition` to support opening the Asset and falling back to opening the Node Class if the node doesn't have an asset. (submitted by DoubleDeez)
 * Exposing gameplay tag `Match Type` on the `NotifyActor` node. (submitted by IllusiveS)
-* Fixed a bug in CallOwnerFunction where it would not bind correctly. (submitted by LindyHopperGT)
+* Fixed a bug in `CallOwnerFunction` where it would not bind correctly. (submitted by LindyHopperGT)
 * Fixed a bug where flow nodes were in the palette, even in inaccessible plugins (now the Flow Node palette respects plugin access rules). (submitted by LindyHopperGT)
-* Added expanded CustomOutput access. (submitted by LindyHopperGT)
+* Added expanded `CustomOutput` access. (submitted by LindyHopperGT)
 * Clarified editor-accessible vs. runtime-accessible information for custom in/outputs. (submitted by LindyHopperGT)
 
 ## Flow Component
-* Split out some functionality for subsystem registration to be called separately (to support our object pooling model). (submitted by LindyHopperGT)
+* Split out some functionality for `Flow Subsystem` registration to be called separately (to support our object pooling model). (submitted by LindyHopperGT)
 
 ## Misc
 * Non-unity mode build fixes. (submitted by InfiniteAutomaton)
