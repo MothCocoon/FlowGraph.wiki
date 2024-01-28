@@ -25,5 +25,13 @@ This release includes pull requests from the community: DoubleDeez, IllusiveS (P
 ## Flow Component
 * Split out some functionality for `Flow Subsystem` registration to be called separately (to support our object pooling model). (submitted by LindyHopperGT)
 
-## Misc
+## Reducing compilation times
+* Moved definitions of the log channels to separate headers: `FlowLogChannels` and `FlowEditorLogChannels`.
+* Added `#include UE_INLINE_GENERATED_CPP_BY_NAME` to every possible .cpp. It's a new thing in UE 5.1 and it's meant to "improve compile times because less header parsing is required."
+* Wrapped editor-only includes with the `WITH_EDITOR`.
+* Removed some of the redundant includes indicated by Resharper.
+* Moved a few includes to .cpp files. Added forward declaration where needed.
 * Non-unity mode build fixes. (submitted by InfiniteAutomaton)
+
+Misc
+* Removed `AFlowWorldSettings::IsValidInstance()` needed in pre-UE5 era.
