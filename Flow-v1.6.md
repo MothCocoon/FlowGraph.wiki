@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: DoubleDeez, IllusiveS (Patryk Wysocki), InfiniteAutomaton (Mark Price), LindyHopperGT, sergeypdev, Soraphis, VintageDeveloper.
+This release includes pull requests from the community: DoubleDeez, IllusiveS (Patryk Wysocki), InfiniteAutomaton (Mark Price), jnucc, LindyHopperGT, sergeypdev, Soraphis, VintageDeveloper.
 
 ## Flow Asset
 * Added Graph Alignment feature known from blueprints. (submitted by VintageDeveloper)
@@ -16,7 +16,8 @@ This release includes pull requests from the community: DoubleDeez, IllusiveS (P
 * Exposed `SetGuid` and `GetGuid` methods to blueprints.
 * Add `EFlowNodeDoubleClickTarget::PrimaryAssetOrNodeDefinition` to support opening the Asset and falling back to opening the Node Class if the node doesn't have an asset. (submitted by DoubleDeez)
 * Exposing gameplay tag `Match Type` on the `NotifyActor` node. (submitted by IllusiveS)
-* Allow optional hot reload for native Flow Nodes. (submitted by sergeypdev) 
+* Allow optional hot reload for native Flow Nodes. (submitted by sergeypdev)
+* Fixed UFlowNode_SubGraph in cooked builds where Asset member could dereference to nullptr, when trying to get the PathName after converting to UObject*. Just try to get the Path Name from the SoftObjectPtr itself instead. (submitted by jnucc)
 * Fixed a bug in `CallOwnerFunction` where it would not bind correctly. (submitted by LindyHopperGT)
 * Fixed a bug where flow nodes were in the palette, even in inaccessible plugins (now the Flow Node palette respects plugin access rules). (submitted by LindyHopperGT)
 * Added expanded `CustomOutput` access. (submitted by LindyHopperGT)
