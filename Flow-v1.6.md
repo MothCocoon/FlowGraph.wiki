@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: DoubleDeez, IllusiveS (Patryk Wysocki), InfiniteAutomaton (Mark Price), jnucc, LindyHopperGT, sergeypdev, Soraphis, VintageDeveloper.
+This release includes pull requests from the community: DoubleDeez, IllusiveS (Patryk Wysocki), InfiniteAutomaton (Mark Price), jnucc, LindyHopperGT, Maksym Kapelianovych, sergeypdev, Soraphis, VintageDeveloper.
 
 ## Flow Asset
 * Added Graph Alignment feature known from blueprints. (submitted by VintageDeveloper)
@@ -22,6 +22,8 @@ This release includes pull requests from the community: DoubleDeez, IllusiveS (P
 * Fixed a bug where flow nodes were in the palette, even in inaccessible plugins (now the Flow Node palette respects plugin access rules). (submitted by LindyHopperGT)
 * Added expanded `CustomOutput` access. (submitted by LindyHopperGT)
 * Clarified editor-accessible vs. runtime-accessible information for custom in/outputs. (submitted by LindyHopperGT)
+* `CallOwnerFunction` improvements: Display node description above node (as for triggers, timers etc). (submitted by MaksymKapelianovych)
+* `CallOwnerFunction` improvements: Support for context pins (as for PlayLevelSequence). Now if Params type is changed in referenced function or pins inside Params are renamed/added/removed, CallOwnerFuntion node will not be refreshed. Pins will appear only if user changes referenced function to some other function and then returns back, which is not very convenient. After my changes, Refresh action will update node pins as well. Also, deleted some now excessive function to unify logic for pins refreshing. (submitted by MaksymKapelianovych)
 
 ## Flow Component
 * Split out some functionality for `Flow Subsystem` registration to be called separately (to support our object pooling model). (submitted by LindyHopperGT)
