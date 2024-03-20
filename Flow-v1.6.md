@@ -2,6 +2,8 @@ This is the upcoming release. This page is updated regularly, after pushing chan
 
 This release includes pull requests from the community: DoubleDeez, IllusiveS (Patryk Wysocki), InfiniteAutomaton (Mark Price), jnucc, LindyHopperGT, Maksym Kapelianovych, sergeypdev, Soraphis, VintageDeveloper.
 
+This is the first release for UE 5.4.
+
 ## Flow Asset
 * Added Graph Alignment feature known from blueprints. (submitted by VintageDeveloper)
 * Change the C++ protection level of remaining runtime methods from private to protected.
