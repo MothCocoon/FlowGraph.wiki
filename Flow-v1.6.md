@@ -7,7 +7,8 @@ This is the first release for UE 5.4.
 ## Flow Asset
 * Added Graph Alignment feature known from blueprints. (submitted by VintageDeveloper)
 * Change the C++ protection level of remaining runtime methods from private to protected.
-* Fixed crash when doing a diff of a Flow Graph vs Perforce. (submitted by InfiniteAutomaton), DoubleDeez
+* Fixed crash when doing a diff of a Flow Graph vs Perforce. (submitted by InfiniteAutomaton)
+* Fixed: Nodes with Context Pins, loose ALL pins on CTRL+Z / can lead to a crash. (submitted by MaksymKapelianovych)
 * Fixed incorrect `MustImplement` paths. (submitted by DoubleDeez)
 * Fixed Palette does not indent headers for sub-categories. (submitted by Soraphis)
 * Fixed: Reroute node does not format correctly when going in reverse. (submitted by VintageDeveloper)
@@ -20,11 +21,16 @@ This is the first release for UE 5.4.
 * Exposing gameplay tag `Match Type` on the `NotifyActor` node. (submitted by IllusiveS)
 * Allow optional hot reload for native Flow Nodes. (submitted by sergeypdev)
 * Fixed UFlowNode_SubGraph in cooked builds where Asset member could dereference to nullptr, when trying to get the PathName after converting to UObject*. Just try to get the Path Name from the SoftObjectPtr itself instead. (submitted by jnucc)
+* Improvements for working with Input/Output pins in BP FlowNodes. (submitted by MaksymKapelianovych)
+    * Before this change, FlowGraph reflected changes in BP FlowNode only after pressing Compile. If the user wanted to revert changes, Ctrl+Z was reverting only changes in BP FlowNode, but not in the FlowGraph. To show changes in the Graph, Compile needed to be pressed again. Now every change inside Input/Output pins is immediately reflected in opened FlowGraphs and pressing Ctrl+Z will revert changes both in BP FlowNode and FlowGraph 
+    * UFlowNode now also executes OnReconstructionRequested if pin info has been changed inside the pin array (PinName, PinFriendlyName, PinToolTip).
+    * Removed OnBlueprintPreCompile() and OnBlueprintCompiled() from UFlowGraphNode, because all possible node reconstructions, handled by these functions, now are triggered from UFlowNode::PostEditChangeProperty()
+    * SFlowGraphNode now hides pin name only if there is one valid pin in the array, not just Pins.Num() == 1.
 * Fixed a bug in `CallOwnerFunction` where it would not bind correctly. (submitted by LindyHopperGT)
 * Fixed a bug where flow nodes were in the palette, even in inaccessible plugins (now the Flow Node palette respects plugin access rules). (submitted by LindyHopperGT)
 * Added expanded `CustomOutput` access. (submitted by LindyHopperGT)
 * Clarified editor-accessible vs. runtime-accessible information for custom in/outputs. (submitted by LindyHopperGT)
-* `CallOwnerFunction` improvements: Display node description above node (as for triggers, timers etc). (submitted by MaksymKapelianovych)
+* `CallOwnerFunction` improvements: Display node description above a node (as for triggers, timers etc). (submitted by MaksymKapelianovych)
 * `CallOwnerFunction` improvements: Support for context pins (as for PlayLevelSequence). Now if Params type is changed in referenced function or pins inside Params are renamed/added/removed, CallOwnerFuntion node will not be refreshed. Pins will appear only if user changes referenced function to some other function and then returns back, which is not very convenient. After my changes, Refresh action will update node pins as well. Also, deleted some now excessive function to unify logic for pins refreshing. (submitted by MaksymKapelianovych)
 
 ## Flow Component
