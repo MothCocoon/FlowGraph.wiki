@@ -13,6 +13,7 @@ This is the first release for UE 5.4.
 * Fixed Palette does not indent headers for sub-categories. (submitted by Soraphis)
 * Fixed: Reroute node does not format correctly when going in reverse. (submitted by VintageDeveloper)
 * `bHighlightInputWiresOfSelectedNodes` set to True by default in the Flow Graph Editor Settings. (submitted by VintageDeveloper)
+* Removed unconditional dirtying asset which might occur on constructing graph editor.
 
 ## Flow Node
 * Exposed the `CanFinishGraph` and `Finish` methods as public C++ methods.
