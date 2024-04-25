@@ -2,16 +2,18 @@ This is the upcoming release. This page is updated regularly, after pushing chan
 
 This release includes pull requests from the community: DoubleDeez, IllusiveS (Patryk Wysocki), InfiniteAutomaton (Mark Price), jnucc, LindyHopperGT, Maksym Kapelianovych, sergeypdev, Soraphis, VintageDeveloper.
 
-This is the first release for UE 5.4.
+This is the first release for UE 5.4 and the last for UE 5.1.
 
 ## Flow Asset
 * Added Graph Alignment feature known from blueprints. (submitted by VintageDeveloper)
+* Add graph action to delete node and reconnect pins if possible. (submitted by MaksymKapelianovych)
 * Change the C++ protection level of remaining runtime methods from private to protected.
 * Fixed crash when doing a diff of a Flow Graph vs Perforce. (submitted by InfiniteAutomaton)
 * Fixed: Nodes with Context Pins, loose ALL pins on CTRL+Z / can lead to a crash. (submitted by MaksymKapelianovych)
 * Fixed incorrect `MustImplement` paths. (submitted by DoubleDeez)
 * Fixed Palette does not indent headers for sub-categories. (submitted by Soraphis)
 * Fixed: Reroute node does not format correctly when going in reverse. (submitted by VintageDeveloper)
+* Fixed: Improve drawing for reroute nodes that go backwards when they are selected, connection is executing ot executed during PIE. (submitted by MaksymKapelianovych)
 * `bHighlightInputWiresOfSelectedNodes` set to True by default in the Flow Graph Editor Settings. (submitted by VintageDeveloper)
 * Removed unconditional dirtying asset which might occur on constructing graph editor.
 
@@ -33,6 +35,7 @@ This is the first release for UE 5.4.
 * Clarified editor-accessible vs. runtime-accessible information for custom in/outputs. (submitted by LindyHopperGT)
 * `CallOwnerFunction` improvements: Display node description above a node (as for triggers, timers etc). (submitted by MaksymKapelianovych)
 * `CallOwnerFunction` improvements: Support for context pins (as for PlayLevelSequence). Now if Params type is changed in referenced function or pins inside Params are renamed/added/removed, CallOwnerFuntion node will not be refreshed. Pins will appear only if user changes referenced function to some other function and then returns back, which is not very convenient. After my changes, Refresh action will update node pins as well. Also, deleted some now excessive function to unify logic for pins refreshing. (submitted by MaksymKapelianovych)
+* Fix crash in `UFlowNode_CallOwnerFunction`. (submitted by MaksymKapelianovych)
 
 ## Flow Component
 * Split out some functionality for `Flow Subsystem` registration to be called separately (to support our object pooling model). (submitted by LindyHopperGT)
