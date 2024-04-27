@@ -4,6 +4,18 @@ This release includes pull requests from the community: DoubleDeez, IllusiveS (P
 
 This is the first release for UE 5.4 and the last for UE 5.1.
 
+* [Flow 5.4](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.6-5.4)
+* [Flow 5.3](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.6-5.3)
+* [Flow 5.2](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.6-5.2)
+* [Flow 5.1](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.6-5.1)
+
+Flow Solo (sample project) releases
+* [Flow Solo 5.4](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.6-5.4)
+* [Flow Solo 5.3](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.6-5.3)
+* [Flow Solo 5.2](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.6-5.2)
+* [Flow Solo 5.1](https://github.com/MothCocoon/FlowSolo/releases/tag/v1.6-5.1)
+
+
 ## Flow Asset
 * Added Graph Alignment feature known from blueprints. (submitted by VintageDeveloper)
 * Add graph action to delete node and reconnect pins if possible. (submitted by MaksymKapelianovych)
