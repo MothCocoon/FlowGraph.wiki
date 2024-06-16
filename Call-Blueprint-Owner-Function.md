@@ -1,3 +1,8 @@
+## Deprecation note
+**This feature became deprecated with the introduction of [Flow AddOns wiki](https://github.com/MothCocoon/FlowGraph/wiki/Flow-AddOns)**
+
+## Description
+
 This allows us to call blueprint functions on owning objects from the Flow Graph. This is quite a significant feature added by contributed by LindyHopperGT.
 
 * `UFlowAsset` has an `ExpectedOwnerClass` property.  This is used to scrape the eligible callable functions from.  In practice, the Flow Graph can be owned by this class or any subclass and the functions will still bind correctly.
@@ -11,7 +16,7 @@ This allows us to call blueprint functions on owning objects from the Flow Graph
 * The `Params Object` class can override blueprint functions for Pre and Post Execute, to fill in dynamically sourced parameters.
 * The `Params Object` class may also override a blueprint function to determine if an output pin should "Finish" the node (the default is true).
 
-Example
+## Example
 * See the example Flow Component that has three functions: `DanceParty`, `StayOutAllNight`, and `BoringFunction`.
 * There are 2 example params objects: `ExampleFlowOwnerParams` and `TimerFlowOwnerParams`.
 * `DanceParty` and `StayOutAllNight` both accept the `TimerFlowOwnerParams`.
