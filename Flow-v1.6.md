@@ -2,7 +2,7 @@ April 27, 2024.
 
 This release includes pull requests from the community: DoubleDeez, IllusiveS (Patryk Wysocki), InfiniteAutomaton (Mark Price), jnucc, LindyHopperGT, Maksym Kapelianovych, sergeypdev, Soraphis, VintageDeveloper.
 
-This is the first release for UE 5.4 and the last for UE 5.1.
+This is the first release for UE 5.4. It's the last for UE 5.1 and UE 5.2.
 
 * [Flow 5.4](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.6-5.4)
 * [Flow 5.3](https://github.com/MothCocoon/FlowGraph/releases/tag/v1.6-5.3)
