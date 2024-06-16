@@ -8,7 +8,6 @@
 <li>Guides
  <ul>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search">Asset Search</a></li>
-  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Call-Blueprint-Owner-Function">Call Blueprint Owner Function</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Flow-AddOns">Flow AddOns</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Force-Pin-Activation">Force Pin Activation</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Generic-Gameplay-Tag-events">Generic Gameplay Tag events</a></li>
@@ -16,6 +15,11 @@
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Save-Game-support">Save Game support</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Signal-Modes">Signal Modes</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Visual-Diff">Visual Diff</a></li>
+ </ul>
+</li>
+<li>Legacy
+ <ul>
+  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Call-Blueprint-Owner-Function">Call Blueprint Owner Function</a></li>
  </ul>
 </li>
 <li>API
