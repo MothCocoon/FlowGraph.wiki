@@ -12,7 +12,7 @@ Riot Games introduced this huge change as part of their ongoing contribution to 
 
 ## Flow Asset
 * Improvements to Flow Diff. (contributed by Riot Games)
-    * Fix FlowGraph details diffing by assigning Splitter to the `FDiffControl.Widget` in S`FlowDiff::GenerateDetailsPanel()`
+    * Fix FlowGraph details diffing by assigning Splitter to the `FDiffControl.Widget` in `SFlowDiff::GenerateDetailsPanel()`
     * Add nesting to tree entry display to more easily read the diffs.
     * Add individual property diffing with highlights.
     * Nest Add-On nodes inside their parent flow nodes.
