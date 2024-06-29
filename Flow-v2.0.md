@@ -21,6 +21,7 @@ Riot Games introduced this huge change as part of their ongoing contribution to 
 ## Flow Nodes
 * Added `UFlowNode_ExecuteComponent` which executes a UActorComponent on the owning actor as if it was a SubGraph. (contributed by LindyHopperGT)
 * `UFlowNode_PlayLevelSequence`: prevent multiple output pins with the same name (contributed by Soraphis)
+* Add a bunch of const keywords to allow usage of LogError/LogWarning/LogNote in const functions without const_cast. (contributed by MaksymKapelianovych)
 * Added check to prevent a crash when deleting two or more node assets (if some of them are in undo history). (contributed by MaksymKapelianovych)
 
 ## Flow Component
