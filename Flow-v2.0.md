@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: LindyHopperGT, MaksymKapelianovych, NachoAbril, soraphis.
+This release includes pull requests from the community: LindyHopperGT, MaksymKapelianovych, NachoAbril, Soraphis.
 
 This is the first release for UE 5.5.
 
@@ -20,8 +20,9 @@ Riot Games introduced this huge change as part of their ongoing contribution to 
 
 ## Flow Nodes
 * Added `UFlowNode_ExecuteComponent` which executes a UActorComponent on the owning actor as if it was a SubGraph. (contributed by LindyHopperGT)
+* `UFlowNode_PlayLevelSequence`: prevent multiple output pins with the same name (contributed by Soraphis)
 * Added check to prevent a crash when deleting two or more node assets (if some of them are in undo history). (contributed by MaksymKapelianovych)
 
 ## Flow Component
 * Added support for replicating variables by using the Push Model. (contributed by NachoAbril)
-* Moved the "Start or Load of the RootFlow" to a virtual function. (contributed by soraphis)
+* Moved the "Start or Load of the RootFlow" to a virtual function. (contributed by Soraphis)
