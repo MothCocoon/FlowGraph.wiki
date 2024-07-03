@@ -17,12 +17,22 @@ Riot Games introduced this huge change as part of their ongoing contribution to 
     * Add individual property diffing with highlights.
     * Nest Add-On nodes inside their parent flow nodes.
     * Added FFlowObjectDiff to track all the data needed to display an individual tree entry's diff.
+* Added `OnDetailsRefreshRequested` delegate. It allows developers to refresh the Asset or Node details panel without the need to add a boilerplate to projects.
 
-## Flow Nodes
-* Added `UFlowNode_ExecuteComponent` which executes a UActorComponent on the owning actor as if it was a SubGraph. (contributed by LindyHopperGT)
-* `UFlowNode_PlayLevelSequence`: prevent multiple output pins with the same name (contributed by Soraphis)
+## Flow Node
+* Improvements to generating Node Title. (contributed by MaksymKapelianovych)
+   * Editing `UFlowGraphEditorSettings::bShowNodeClass` now immediately updates node titles in the graph.
+   * Editing `UFlowSettings::bUseAdaptiveNodeTitles` now immediately updates node titles in the graph.
+   * `UFlowGraphNode::GetTooltipText()` now calls `UFlowNode::GetNodeToolTip()`.
+   * Refresh the graph only once, when the node asset is renamed.
+   * User can now specify node prefixes that will be automatically removed, instead of manually writing custom `meta = (DisplayName = ...)`. Now `UFlowGraphSettings` holds the `NodePrefixesToRemove` array, where user can add their custom node prefixes. By default, it contains two elements: "FN" and "FlowNode". Any duplicating elements will be instantly removed with an error notification.
+   * To optimize the process of prefix removal, nodes' names without prefixes are generated and stored as custom `GeneratedDisplayName` metadata every time the array is changed. `UFlowNode::GetNodeTitle()` method has been modified to return `GeneratedDisplayName` in case the node class does not have `BlueprintDisplayName` and `DisplayName` metadata, and `UFlowNode::bDisplayNodeTitleWithoutPrefix` == true. Similar changes have been made in `UFlowNode::GetNodeToolTip()`, so now it also returns `GeneratedDisplayName` if possible.
 * Add a bunch of const keywords to allow usage of LogError/LogWarning/LogNote in const functions without const_cast. (contributed by MaksymKapelianovych)
 * Added check to prevent a crash when deleting two or more node assets (if some of them are in undo history). (contributed by MaksymKapelianovych)
+
+## Specfic Flow Nodes
+* Added `UFlowNode_ExecuteComponent` which executes a UActorComponent on the owning actor as if it was a SubGraph. (contributed by LindyHopperGT)
+* `UFlowNode_PlayLevelSequence`: prevent multiple output pins with the same name (contributed by Soraphis)
 
 ## Flow Component
 * Added support for replicating variables by using the Push Model. (contributed by NachoAbril)
