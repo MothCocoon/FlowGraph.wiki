@@ -1,6 +1,7 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: LindyHopperGT, MaksymKapelianovych, NachoAbril, Soraphis.
+This release includes pull requests from the community: LindyHopperGT, MaksymKapelianovych, NachoAbril, Soraphis, Unbansheee.
+.
 
 This is the first release for UE 5.5.
 
@@ -10,6 +11,9 @@ Riot Games introduced this huge change as part of their ongoing contribution to 
 [To be described in depth.]
 * [Flow AddOns wiki](https://github.com/MothCocoon/FlowGraph/wiki/Flow-AddOns)
 
+Related work
+* Restored SFlowGraphNode pin alignment to pre-FlowAddon settings. (contributed by Unbansheee)
+
 ## Flow Asset
 * Improvements to Flow Diff. (contributed by Riot Games)
     * Fix FlowGraph details diffing by assigning Splitter to the `FDiffControl.Widget` in `SFlowDiff::GenerateDetailsPanel()`
@@ -17,7 +21,7 @@ Riot Games introduced this huge change as part of their ongoing contribution to 
     * Add individual property diffing with highlights.
     * Nest Add-On nodes inside their parent flow nodes.
     * Added FFlowObjectDiff to track all the data needed to display an individual tree entry's diff.
-* Added `OnDetailsRefreshRequested` delegate. It allows developers to refresh the Asset or Node details panel without the need to add a boilerplate to projects.
+* Added `OnDetailsRefreshRequested` delegate. It allows developers to refresh the Asset or Node details panel without adding a boilerplate to projects.
 
 ## Flow Node
 * Improvements to generating Node Title. (contributed by MaksymKapelianovych)
