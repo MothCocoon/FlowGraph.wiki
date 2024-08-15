@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: LindyHopperGT, MaksymKapelianovych, NachoAbril, Soraphis, Unbansheee.
+This release includes pull requests from the community: dzxmxd (Wang Xudong), LindyHopperGT, MaksymKapelianovych, NachoAbril, Soraphis, SPontadit, Unbansheee.
 .
 
 This is the first release for UE 5.5.
@@ -15,6 +15,7 @@ Related work
 * Restored SFlowGraphNode pin alignment to pre-FlowAddon settings. (contributed by Unbansheee)
 
 ## Flow Asset
+* Add a search functionality that does not rely on engine modifications. (contributed by dzxmxd)
 * Improvements to Flow Diff. (contributed by Riot Games)
     * Fix FlowGraph details diffing by assigning Splitter to the `FDiffControl.Widget` in `SFlowDiff::GenerateDetailsPanel()`
     * Add nesting to tree entry display to more easily read the diffs.
@@ -22,6 +23,7 @@ Related work
     * Nest Add-On nodes inside their parent flow nodes.
     * Added FFlowObjectDiff to track all the data needed to display an individual tree entry's diff.
 * Added `OnDetailsRefreshRequested` delegate. It allows developers to refresh the Asset or Node details panel without adding a boilerplate to projects.
+* Change FlowEditor loading phase to "PreDefault" to fix corrupting FlowAssets when DefaultPawnClass for GameMode is set in C++ (as in Epic's templates). (contributed by MaksymKapelianovych)
 
 ## Flow Node
 * Improvements to generating Node Title. (contributed by MaksymKapelianovych)
@@ -41,3 +43,6 @@ Related work
 ## Flow Component
 * Added support for replicating variables by using the Push Model. (contributed by NachoAbril)
 * Moved the "Start or Load of the RootFlow" to a virtual function. (contributed by Soraphis)
+
+## Misc
+* Replaced the monolithic header include (PropertyEditing.h) by the corresponding includes. (contributed by SPontadit)
