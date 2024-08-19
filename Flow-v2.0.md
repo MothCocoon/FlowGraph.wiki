@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: dzxmxd (Wang Xudong), LindyHopperGT, MaksymKapelianovych, NachoAbril, Soraphis, SPontadit, Unbansheee.
+This release includes pull requests from the community: Bigotry0, dzxmxd (Wang Xudong), LindyHopperGT, MaksymKapelianovych, NachoAbril, slobodin (Nikolay Slobodin), Soraphis, SPontadit, Unbansheee.
 .
 
 This is the first release for UE 5.5.
@@ -45,4 +45,6 @@ Related work
 * Moved the "Start or Load of the RootFlow" to a virtual function. (contributed by Soraphis)
 
 ## Misc
-* Replaced the monolithic header include (PropertyEditing.h) by the corresponding includes. (contributed by SPontadit)
+* Replaced the monolithic header include (PropertyEditing.h) with the corresponding includes. (contributed by SPontadit)
+* Fixed compilation for iOS. (contributed by slobodin)
+* Fixed compile failure due to default C++ standard below 20. (contributed by Bigotry0)
