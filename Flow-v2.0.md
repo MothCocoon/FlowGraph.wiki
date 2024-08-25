@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: Bigotry0, dzxmxd (Wang Xudong), LindyHopperGT, MaksymKapelianovych, NachoAbril, slobodin (Nikolay Slobodin), Soraphis, SPontadit, Unbansheee.
+This release includes pull requests from the community: Bigotry0, DoubleDeez (Dylan Dumesnil), dzxmxd (Wang Xudong), LindyHopperGT, MaksymKapelianovych, NachoAbril, slobodin (Nikolay Slobodin), Soraphis, SPontadit, Unbansheee.
 .
 
 This is the first release for UE 5.5.
@@ -22,6 +22,7 @@ Related work
     * Add individual property diffing with highlights.
     * Nest Add-On nodes inside their parent flow nodes.
     * Added FFlowObjectDiff to track all the data needed to display an individual tree entry's diff.
+* Fixed Diff menu not using the FlowAsset of the current editor when several flow asset editors are opened. (contributed by SPontadit)
 * Added `OnDetailsRefreshRequested` delegate. It allows developers to refresh the Asset or Node details panel without adding a boilerplate to projects.
 * Change FlowEditor loading phase to "PreDefault" to fix corrupting FlowAssets when DefaultPawnClass for GameMode is set in C++ (as in Epic's templates). (contributed by MaksymKapelianovych)
 
@@ -48,3 +49,4 @@ Related work
 * Replaced the monolithic header include (PropertyEditing.h) with the corresponding includes. (contributed by SPontadit)
 * Fixed compilation for iOS. (contributed by slobodin)
 * Fixed compile failure due to default C++ standard below 20. (contributed by Bigotry0)
+* Fixed short type name warnings. (contributed by DoubleDeez)
