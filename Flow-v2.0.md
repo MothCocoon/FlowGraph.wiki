@@ -5,14 +5,20 @@ This release includes pull requests from the community: Bigotry0, DoubleDeez (Dy
 
 This is the first release for UE 5.5.
 
+This release number is bumped to 2.0 thanks to 2 huge features introduced by Riot Games. They did awesome work this year and chose to contribute to our humble open-source project.
+
 ## Flow AddOns
-Riot Games introduced this huge change as part of their ongoing contribution to this humble open-source project. It solves the problem of big monolithic Flow Nodes with overly complex code trying to support all use cases of given mechanics in the game.
+AddOns lets us create modular Flow Nodes. This solves the problem of big monolithic Flow Nodes with overly complex code trying to support all use cases of given mechanics in the game.
 
 [To be described in depth.]
-* [Flow AddOns wiki](https://github.com/MothCocoon/FlowGraph/wiki/Flow-AddOns)
+* [AddOns wiki](https://github.com/MothCocoon/FlowGraph/wiki/AddOns)
 
 Related work
 * Restored SFlowGraphNode pin alignment to pre-FlowAddon settings. (contributed by Unbansheee)
+
+## Data Pins
+[To be described in depth.]
+* [Data Pins wiki](https://github.com/MothCocoon/FlowGraph/wiki/Data-Pins)
 
 ## Flow Asset
 * Add a search functionality that does not rely on engine modifications. (contributed by dzxmxd)
