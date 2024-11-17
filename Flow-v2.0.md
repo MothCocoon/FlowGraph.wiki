@@ -13,6 +13,8 @@ AddOns lets us create modular Flow Nodes. This solves the problem of big monolit
 [To be described in depth.]
 * [AddOns wiki](https://github.com/MothCocoon/FlowGraph/wiki/AddOns)
 
+(contributed by LindyHopperGT, Riot Games)
+
 Related work
 * Restored SFlowGraphNode pin alignment to pre-FlowAddon settings. (contributed by Unbansheee)
 
@@ -22,8 +24,11 @@ This is initial support for passing property values between Flow Nodes! This imp
 [To be described in depth.]
 * [Data Pins wiki](https://github.com/MothCocoon/FlowGraph/wiki/Data-Pins)
 
+(contributed by LindyHopperGT, Riot Games)
+
 ## Flow Asset
 * Add a search functionality that does not rely on engine modifications. (contributed by dzxmxd)
+* Added the `AdditionalNodeIndexing` method to Flow Asset Indexer. This allows developers to add custom logic to Asset Search indexing. (contributed by SPontadit)
 * Improvements to Flow Diff. (contributed by Riot Games)
     * Fix FlowGraph details diffing by assigning Splitter to the `FDiffControl.Widget` in `SFlowDiff::GenerateDetailsPanel()`
     * Add nesting to tree entry display to more easily read the diffs.
@@ -43,7 +48,7 @@ This is initial support for passing property values between Flow Nodes! This imp
    * Refresh the graph only once, when the node asset is renamed.
    * User can now specify node prefixes that will be automatically removed, instead of manually writing custom `meta = (DisplayName = ...)`. Now `UFlowGraphSettings` holds the `NodePrefixesToRemove` array, where user can add their custom node prefixes. By default, it contains two elements: "FN" and "FlowNode". Any duplicating elements will be instantly removed with an error notification.
    * To optimize the process of prefix removal, nodes' names without prefixes are generated and stored as custom `GeneratedDisplayName` metadata every time the array is changed. `UFlowNode::GetNodeTitle()` method has been modified to return `GeneratedDisplayName` in case the node class does not have `BlueprintDisplayName` and `DisplayName` metadata, and `UFlowNode::bDisplayNodeTitleWithoutPrefix` == true. Similar changes have been made in `UFlowNode::GetNodeToolTip()`, so now it also returns `GeneratedDisplayName` if possible.
-* Add a bunch of const keywords to allow usage of LogError/LogWarning/LogNote in const functions without const_cast. (contributed by MaksymKapelianovych)
+* Added a bunch of const keywords to allow usage of LogError/LogWarning/LogNote in const functions without const_cast. (contributed by MaksymKapelianovych)
 * Added check to prevent a crash when deleting two or more node assets (if some of them are in undo history). (contributed by MaksymKapelianovych)
 
 ## Specfic Flow Nodes
@@ -51,11 +56,12 @@ This is initial support for passing property values between Flow Nodes! This imp
 * `UFlowNode_PlayLevelSequence`: prevent multiple output pins with the same name (contributed by Soraphis)
 
 ## Flow Component
-* Added support for replicating variables by using the Push Model. (contributed by NachoAbril)
+* Added support for replicating variables using the Push Model. (contributed by NachoAbril)
 * Moved the "Start or Load of the RootFlow" to a virtual function. (contributed by Soraphis)
+* Added `virtual` keyword to `StartRootFlow` and `FinishRootFlow`. (contributed by dyanikoglu)
 
 ## Misc
-* Change the FlowEditor loading phase to "PreDefault" to fix corrupting FlowAssets when DefaultPawnClass for GameMode is set in C++ (as in Epic's templates). (contributed by MaksymKapelianovych)
+* Change the FlowEditor loading phase to `PreDefault` to fix corrupting FlowAssets when DefaultPawnClass for GameMode is set in C++ (as in Epic's templates). (contributed by MaksymKapelianovych)
 * Replaced the monolithic header include (PropertyEditing.h) with the corresponding includes. (contributed by SPontadit)
 * Fixed compilation for iOS. (contributed by slobodin)
 * Fixed compile failure due to default C++ standard below 20. (contributed by Bigotry0)
