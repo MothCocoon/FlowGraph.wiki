@@ -3,7 +3,6 @@ This is the upcoming release. This page is updated regularly, after pushing chan
 This release number is bumped to 2.0 thanks to 2 huge features introduced by Riot Games. They did awesome work this year and chose to contribute to our humble open-source project.
 
 This release includes pull requests from the community: Bigotry0, DoubleDeez (Dylan Dumesnil), dyanikoglu (Doğa Can Yanıkoğlu), dzxmxd (Wang Xudong), Joschuka, LindyHopperGT, MaksymKapelianovych, NachoAbril, slobodin (Nikolay Slobodin), Soraphis, SPontadit, Unbansheee.
-.
 
 This is the first release for UE 5.5.
 
@@ -17,6 +16,7 @@ AddOns lets us create modular Flow Nodes. This solves the problem of big monolit
 
 Related work
 * Restored SFlowGraphNode pin alignment to pre-FlowAddon settings. (contributed by Unbansheee)
+* This feature replaces the need to use ["Call Blueprint Owner Function"](https://github.com/MothCocoon/FlowGraph/wiki/Call-Blueprint-Owner-Function). Please remove any usage of that old feature, it will be removed in the next plugin release.
 
 ## Data Pins
 This is initial support for passing property values between Flow Nodes! This implementation is based on Struct Utils introduced with UE5. It doesn't utilize blueprint-specific code.
@@ -27,6 +27,7 @@ This is initial support for passing property values between Flow Nodes! This imp
 (contributed by LindyHopperGT, Riot Games)
 
 ## Flow Asset
+* POTENTIALLY BREAKING CHANGE: Added `UAssetDefinition_FlowAsset` implementing a new way of defining editor-only asset properties like asset category. This is a direct replacement for `FAssetTypeActions_FlowAsset`. If you had any custom asset class extending `UFlowAsset`, you probably need to convert your custom `FAssetTypeActions` to `UAssetDefinition`. This is quite a straightforward process.
 * Add a search functionality that does not rely on engine modifications. (contributed by dzxmxd)
 * Added the `AdditionalNodeIndexing` method to Flow Asset Indexer. This allows developers to add custom logic to Asset Search indexing. (contributed by SPontadit)
 * Improvements to Flow Diff. (contributed by Riot Games)
@@ -41,6 +42,9 @@ This is initial support for passing property values between Flow Nodes! This imp
 * Finish root flow instances without calling finish root flows externally. (contributed by Joschuka)
 
 ## Flow Node
+* The display style of nodes (the body color) is now controlled by the gameplay tag from the `Flow.NodeStyle` category instead of the `ENodeStyle` enum. (refractor contributed by LindyHopperGT)
+   * All existing enum options have been recreated as native tags declared in the `FlowNodeStyle` namespace. Pre-existing settings of nodes and color schemes are automatically converted to the new format.
+   * It also means, you only need a minor code change to use new tags directly. Simply change your C++ code from `EFlowNodeStyle::InOut` to `FlowNodeStyle::InOut.
 * Improvements to generating Node Title. (contributed by MaksymKapelianovych)
    * Editing `UFlowGraphEditorSettings::bShowNodeClass` now immediately updates node titles in the graph.
    * Editing `UFlowSettings::bUseAdaptiveNodeTitles` now immediately updates node titles in the graph.
@@ -58,7 +62,7 @@ This is initial support for passing property values between Flow Nodes! This imp
 ## Flow Component
 * Added support for replicating variables using the Push Model. (contributed by NachoAbril)
 * Moved the "Start or Load of the RootFlow" to a virtual function. (contributed by Soraphis)
-* Added `virtual` keyword to `StartRootFlow` and `FinishRootFlow`. (contributed by dyanikoglu)
+* Added `virtual` keyword to `StartRootFlow` and `FinishRootFlow` methods. (contributed by dyanikoglu)
 
 ## Misc
 * Change the FlowEditor loading phase to `PreDefault` to fix corrupting FlowAssets when DefaultPawnClass for GameMode is set in C++ (as in Epic's templates). (contributed by MaksymKapelianovych)
