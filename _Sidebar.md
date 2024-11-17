@@ -7,8 +7,9 @@
  </ul>
 <li>Guides
  <ul>
+  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Add-ons">Add-ons</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search">Asset Search</a></li>
-  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Flow-AddOns">Flow AddOns</a></li>
+  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Data-Pins">Data Pins</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Force-Pin-Activation">Force Pin Activation</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Generic-Gameplay-Tag-events">Generic Gameplay Tag events</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Import-Utils">Import Utils</a></li>
