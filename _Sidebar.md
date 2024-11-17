@@ -7,7 +7,7 @@
  </ul>
 <li>Guides
  <ul>
-  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Add-ons">Add-ons</a></li>
+  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/AddOns">AddOns</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search">Asset Search</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Data-Pins">Data Pins</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Force-Pin-Activation">Force Pin Activation</a></li>
