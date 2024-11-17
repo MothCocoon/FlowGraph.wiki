@@ -1,5 +1,5 @@
 ## Deprecation note
-**This feature became deprecated with the introduction of [Flow AddOns wiki](https://github.com/MothCocoon/FlowGraph/wiki/Flow-AddOns)**
+**This feature became deprecated with the introduction of [Flow AddOns wiki](https://github.com/MothCocoon/FlowGraph/wiki/Flow-AddOns). It's gonna be removed in the Flow 2.1 release.**
 
 ## Description
 
