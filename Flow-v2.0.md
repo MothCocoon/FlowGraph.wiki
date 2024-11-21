@@ -30,7 +30,9 @@ Related work
 * Initialize Data Pin Struct Values in order to remove errors. (contributed by Benxidosz)
 
 ## Flow Asset
-* POTENTIALLY BREAKING CHANGE: Added `UAssetDefinition_FlowAsset` implementing a new way of defining editor-only asset properties like asset category. This is a direct replacement for `FAssetTypeActions_FlowAsset`. If you had any custom asset class extending `UFlowAsset`, you probably need to convert your custom `FAssetTypeActions` to `UAssetDefinition`. This is quite a straightforward process.
+* POTENTIALLY BREAKING CHANGE: Added `UAssetDefinition_FlowAsset` implementing a new way of defining editor-only asset properties like asset category. This is a direct replacement for `FAssetTypeActions_FlowAsset`. If you had a custom asset class extending `FAssetTypeActions_FlowAsset`, you must convert it to a class inheriting after `UAssetDefinition_FlowAsset`. 
+    * This is quite a straightforward process. You don't need to register new class in the editor module class.
+    * Here's a [commit](https://github.com/MothCocoon/FlowGraph/commit/5ef45f328809213024c99e9aba883ace7a104c58) introducing that change.
 * Add a search functionality that does not rely on engine modifications. (contributed by dzxmxd)
 * Added the `AdditionalNodeIndexing` method to Flow Asset Indexer. This allows developers to add custom logic to Asset Search indexing. (contributed by SPontadit)
 * Improvements to Flow Diff. (contributed by Riot Games)
