@@ -2,7 +2,7 @@ This is the upcoming release. This page is updated regularly, after pushing chan
 
 This release number is bumped to 2.0 thanks to 2 huge features introduced by Riot Games. They did awesome work this year and chose to contribute to our humble open-source project.
 
-This release includes pull requests from the community: Bigotry0, DoubleDeez (Dylan Dumesnil), dyanikoglu (Doğa Can Yanıkoğlu), dzxmxd (Wang Xudong), Joschuka, LindyHopperGT, MaksymKapelianovych, NachoAbril, slobodin (Nikolay Slobodin), Soraphis, SPontadit, Unbansheee.
+This release includes pull requests from the community: Benxidosz, Bigotry0, DoubleDeez (Dylan Dumesnil), dyanikoglu (Doğa Can Yanıkoğlu), dzxmxd (Wang Xudong), Joschuka, LindyHopperGT, MaksymKapelianovych, NachoAbril, slobodin (Nikolay Slobodin), Soraphis, SPontadit, Unbansheee.
 
 This is the first release for UE 5.5.
 
@@ -25,6 +25,9 @@ This is initial support for passing property values between Flow Nodes! This imp
 * [Data Pins wiki](https://github.com/MothCocoon/FlowGraph/wiki/Data-Pins)
 
 (contributed by LindyHopperGT, Riot Games)
+
+Related work
+* Initialize Data Pin Struct Values in order to remove errors. (contributed by Benxidosz)
 
 ## Flow Asset
 * POTENTIALLY BREAKING CHANGE: Added `UAssetDefinition_FlowAsset` implementing a new way of defining editor-only asset properties like asset category. This is a direct replacement for `FAssetTypeActions_FlowAsset`. If you had any custom asset class extending `UFlowAsset`, you probably need to convert your custom `FAssetTypeActions` to `UAssetDefinition`. This is quite a straightforward process.
