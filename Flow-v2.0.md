@@ -70,6 +70,7 @@ Related work
 * Added `virtual` keyword to `StartRootFlow` and `FinishRootFlow` methods. (contributed by dyanikoglu)
 
 ## Misc
+* Refactored plugin's code to utilize TObjectPtr for raw UPROPERTY pointers. Some projects might have TObjectPtr enforcement enabled starting from UE 5.5, and this prevented the plugin from compiling. (contributed by dyanikoglu)
 * Change the FlowEditor loading phase to `PreDefault` to fix corrupting FlowAssets when DefaultPawnClass for GameMode is set in C++ (as in Epic's templates). (contributed by MaksymKapelianovych)
 * Replaced the monolithic header include (PropertyEditing.h) with the corresponding includes. (contributed by SPontadit)
 * Fixed compilation for iOS. (contributed by slobodin)
