@@ -6,6 +6,15 @@ This release includes pull requests from the community: Benxidosz, Bigotry0, Dou
 
 This is the first release for UE 5.5, and the last for UE 5.3.
 
+* [Flow 5.5](https://github.com/MothCocoon/FlowGraph/releases/tag/v2.0-5.5)
+* [Flow 5.4](https://github.com/MothCocoon/FlowGraph/releases/tag/v2.0-5.4)
+* [Flow 5.3](https://github.com/MothCocoon/FlowGraph/releases/tag/v2.0-5.3)
+
+Flow Solo (sample project) releases
+* [Flow Solo 5.5](https://github.com/MothCocoon/FlowSolo/releases/tag/v2.0-5.5)
+* [Flow Solo 5.4](https://github.com/MothCocoon/FlowSolo/releases/tag/v2.0-5.4)
+* [Flow Solo 5.3](https://github.com/MothCocoon/FlowSolo/releases/tag/v2.0-5.3)
+
 ## Flow AddOns
 AddOns lets us create modular Flow Nodes. This solves the problem of big monolithic Flow Nodes with overly complex code trying to support all use cases of given mechanics in the game.
 
