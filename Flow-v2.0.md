@@ -1,10 +1,10 @@
-This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
+December 15, 2024.
 
 This release number is bumped to 2.0 thanks to 2 huge features introduced by Riot Games. They did awesome work this year and chose to contribute to our humble open-source project.
 
 This release includes pull requests from the community: Benxidosz, Bigotry0, DoubleDeez (Dylan Dumesnil), dyanikoglu (Doğa Can Yanıkoğlu), dzxmxd (Wang Xudong), Joschuka, LindyHopperGT, MaksymKapelianovych, NachoAbril, slobodin (Nikolay Slobodin), Soraphis, SPontadit, Unbansheee.
 
-This is the first release for UE 5.5.
+This is the first release for UE 5.5, and the last for UE 5.3.
 
 ## Flow AddOns
 AddOns lets us create modular Flow Nodes. This solves the problem of big monolithic Flow Nodes with overly complex code trying to support all use cases of given mechanics in the game.
@@ -45,6 +45,7 @@ Related work
 * Added `OnDetailsRefreshRequested` delegate. It allows developers to refresh the Asset or Node details panel without adding a boilerplate to projects.
 * Made it possible to pass InstanceName to CreateRootFlow. (contributed by dyanikoglu)
 * Finish root flow instances without calling finish root flows externally. (contributed by Joschuka)
+* Call NotifyGraphChanged when validating an asset to refresh nodes without making the asset dirty. (contributed by SPontadit)
 
 ## Flow Node
 * The display style of nodes (the body color) is now controlled by the gameplay tag from the `Flow.NodeStyle` category instead of the `ENodeStyle` enum. (refractor contributed by LindyHopperGT)
