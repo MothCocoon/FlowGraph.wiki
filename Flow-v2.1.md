@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: 39M (Nil), HomerJohnston (Kyle Wilcox), Ryan DowlingSoka, Soraphis
+This release includes pull requests from the community: 39M (Nil), HomerJohnston (Kyle Wilcox), LindyHopperGT, Ryan DowlingSoka, Soraphis
 
 This is the first release for UE 5.6.
 
@@ -21,9 +21,8 @@ This is the first release for UE 5.6.
     * `UFlowGraphSchema`added virtual bool ShouldAlwaysPurgeOnModification() const override { return false; } to reduce unnecessary graph refreshes.
     * `UFlowNodeAddOn` - GetContextInput/OutputPins functions changed to ignore invalid pins and write a log warning for invalid pins.
 
-
-
 ## Flow Node
+* Exposed ability to override node's Category via `OverridenNodeCategories` list Flow Graph project settings. This way you can fully reorganize Flow Palette to your liking. (inspired by LindyHopperGT's proposal)
 * `UFlowNode::TriggerOutput` won't execute its logic if a given node is deactivated. (contributed by 39M)
 * Fixed `UFlowNode::Branch` never deactivating after checking its condition. (fix suggested by Geckostya)
 
