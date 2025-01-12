@@ -23,6 +23,10 @@ This is the first release for UE 5.6.
 
 ## Flow Node
 * Exposed ability to override node's Category via `OverridenNodeCategories` list Flow Graph project settings. This way you can fully reorganize Flow Palette to your liking. (inspired by LindyHopperGT's proposal)
+* The first-ever update to built-in node categories. (inspired by LindyHopperGT's proposal)
+    * I did partially accept a proposed update to the category layout. I updated the defaults, which are more flat than proposed, as this would be enough for projects starting with a limited number of project-specific nodes.
+    * It feels good to refresh categories after a few years of using that palette. The `World` category has been effectively renamed `Actor` since a growing number of projects embrace ECS. It's useful to separate nodes tied to the OOP paradigm from multi-threaded ECS.
+    * BREAKING CHANGE. Flow Node source files have been moved to matching folder names. You might need to update your includes if you have C++ classes referencing built-it Flow Node classes in your code.
 * `UFlowNode::TriggerOutput` won't execute its logic if a given node is deactivated. (contributed by 39M)
 * Fixed `UFlowNode::Branch` never deactivating after checking its condition. (fix suggested by Geckostya)
 
