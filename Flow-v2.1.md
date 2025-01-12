@@ -7,7 +7,7 @@ This is the first release for UE 5.6.
 ## Flow Asset
 * Graph refresh refactored. (contributed by HomerJohnston)
    * The goal of this PR is to make the graph editor stop refreshing the entire graph during as many events as possible. It also fixes a few minor bugs related to orphaned pins, running undo/redo commands on edge cases, and unnecessary graph dirtying on edge cases such as when nodes contain orphaned or invalid pins.
-   * BREAKING CHANGE. Public void `UFlowGraphNode::RefreshContextPins(bool)` changed to protected void `UFlowGraphNode::RefreshContextPins()`.      The existing system has some logic that could result in attempts to recursively call ReconstructNode -> RefreshContextPins -> ReconstructNode -> RefreshContextPins. Currently, there are bools to guard against this, but both methods are exposed and this felt unclean to me.
+   * **BREAKING CHANGE**. Public void `UFlowGraphNode::RefreshContextPins(bool)` changed to protected void `UFlowGraphNode::RefreshContextPins()`.      The existing system has some logic that could result in attempts to recursively call ReconstructNode -> RefreshContextPins -> ReconstructNode -> RefreshContextPins. Currently, there are bools to guard against this, but both methods are exposed and this felt unclean to me.
     * `UFlowGraphNode::PostLoad` now rebuilds the unserialized InputPins and OutputPins arrays using the serialized Pins array.
     * `UFlowAsset::HarvestNodeConnections` - made this function able to harvest a single node, or harvest the whole graph (pass in nullptr to harvest the whole graph, or pass in a single node to harvest just that node). Then `UFlowGraphNode::NodeConnectionListChanged` updates node connections for only a single node when its connections are changed.
     * Changed the right-click context menu command, "Refresh Context Pins", to "Reconstruct Node".
@@ -26,7 +26,7 @@ This is the first release for UE 5.6.
 * The first-ever update to built-in node categories. (inspired by LindyHopperGT's proposal)
     * I did partially accept a proposed update to the category layout. I updated the defaults, which are more flat than proposed, as this would be enough for projects starting with a limited number of project-specific nodes.
     * It feels good to refresh categories after a few years of using that palette. The `World` category has been effectively renamed `Actor` since a growing number of projects embrace ECS. It's useful to separate nodes tied to the OOP paradigm from multi-threaded ECS.
-    * BREAKING CHANGE. Flow Node source files have been moved to matching folder names. You might need to update your includes if you have C++ classes referencing built-it Flow Node classes in your code.
+    * **BREAKING CHANGE**. Flow Node source files have been moved to matching folder names. You might need to update your includes if you have C++ classes referencing built-it Flow Node classes in your code.
 * `UFlowNode::TriggerOutput` won't execute its logic if a given node is deactivated. (contributed by 39M)
 * Fixed `UFlowNode::Branch` never deactivating after checking its condition. (fix suggested by Geckostya)
 
