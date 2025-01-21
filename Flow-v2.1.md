@@ -32,8 +32,9 @@ This is the first release for UE 5.6.
 * The first-ever update to built-in node categories. (inspired by LindyHopperGT's proposal)
     * I did partially accept a proposed update to the category layout. I updated the defaults, which are more flat than proposed, as this would be enough for projects starting with a limited number of project-specific nodes.
     * It feels good to refresh categories after a few years of using that palette. The `World` category has been effectively renamed `Actor` since a growing number of projects embrace ECS. It's useful to separate nodes tied to the OOP paradigm from multi-threaded ECS.
-    * **BREAKING CHANGE**. Flow Node source files have been moved to matching folder names. You might need to update your includes if you have C++ classes referencing built-it Flow Node classes in your code.
-* Removed `BlueprintReadWrite` specifier from `FFlowPin` properties as this wouldn't truly work, but would block users from compiling out cosmetic properties in non-editor builds.
+    * **BREAKING CHANGE**. Flow Node source files have been moved to matching folder names. If your code contains C++ classes referencing built-it Flow Node classes, you might need to update your includes.
+* Added custom Make/Break implementation for the `FFlowPin` struct to avoid using the "BlueprintReadWrite" specific - since that would block users from compiling out cosmetic properties in non-editor builds. (contributed by LindyHopperGT)
+* Added additional constructors for `FFlowDataPinResult_Enum(`) used in an AI Flow node: "GetBlackboardValues". (contributed by LindyHopperGT)
 
 ## Flow Component
 * Added `TriggerRootFlowCustomInput` method. (contributed by Soraphis)
