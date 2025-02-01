@@ -18,11 +18,6 @@
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Visual-Diff">Visual Diff</a></li>
  </ul>
 </li>
-<li>Legacy
- <ul>
-  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Call-Blueprint-Owner-Function">Call Blueprint Owner Function</a></li>
- </ul>
-</li>
 <li>API
  <ul>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Flow-Node">Flow Node</a></li>
