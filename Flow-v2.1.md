@@ -15,11 +15,12 @@ This is the first release for UE 5.6.
     * `FlowGraphSchemaAction_NewNode::CreateNode` now runs ReconstructNode() instead of only spawning default pins.
     * `UFlowGraphNode::OnGraphRefresh` now runs ReconstructNode() instead of RefreshContextPins(), on all nodes.
     * `UFlowGraphNode::RefreshContextPins` - no longer runs if an editor transaction is in progress (running undo/redo).
-    * `UFlowGraphNode::HavePinsChanged - now disregards any orphaned pin connections.
+    * `UFlowGraphNode::HavePinsChanged` - now disregards any orphaned pin connections.
     * Added a new delegate `UFlowGraphNode::OnReconstructNodeCompleted` to trigger the rebuild of SFlowGraphNode widgets whenever ReconstructNode is called.
     * `SFlowGraphNode` added destructor to unbind from UFlowGraphNode delegates.
     * `UFlowGraphSchema`added virtual bool ShouldAlwaysPurgeOnModification() const override { return false; } to reduce unnecessary graph refreshes.
     * `UFlowNodeAddOn` - GetContextInput/OutputPins functions changed to ignore invalid pins and write a log warning for invalid pins.
+* Added "Select" button which will select and focus Custom Event node with the same name. If such a node does not exist in the graph, the button will be inactive. (submitted by Maksym Kapelianovych)
 
 ## Flow Node
 * `UFlowNode::TriggerOutput` won't execute its logic if a given node is deactivated. (contributed by 39M)
