@@ -1,8 +1,11 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: 39M (Nil), HomerJohnston (Kyle Wilcox), LindyHopperGT, Maksym Kapelianovych, Ryan DowlingSoka, Soraphis.
+This release includes pull requests from the community: 39M (Nil), fchampoux (pixelchamp), HomerJohnston (Kyle Wilcox), LindyHopperGT, Maksym Kapelianovych, Ryan DowlingSoka, Soraphis.
 
 This is the first release for UE 5.6.
+
+## Flow Subsystem
+* Modified `UFlowSubsystem::RemoveSubFlow`. Now we're invalidating the `AssetInstance->NodeOwningThisAssetInstance` pointer after calling `AssetInstance->FinishFlow`, as this point may be needed in the FinishFlow method. (contributed by fchampoux)
 
 ## Flow Asset
 * Graph refresh refactored. (contributed by HomerJohnston)
