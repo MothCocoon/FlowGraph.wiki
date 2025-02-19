@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: 39M (Nil), fchampoux (pixelchamp), HomerJohnston (Kyle Wilcox), LindyHopperGT, Maksym Kapelianovych, Ryan DowlingSoka, Soraphis.
+This release includes pull requests from the community: 39M (Nil), fchampoux (pixelchamp), HomerJohnston (Kyle Wilcox), LindyHopperGT, Maksym Kapelianovych, Rhillion, Ryan DowlingSoka, Soraphis.
 
 This is the first release for UE 5.6.
 
@@ -29,7 +29,9 @@ This is the first release for UE 5.6.
 ## Flow Node
 * `UFlowNode::TriggerOutput` won't execute its logic if a given node is deactivated. (contributed by 39M)
 * Fixed `UFlowNode::Branch` never deactivating after checking its condition. (fix suggested by Geckostya)
-* Several improvements to copy/pasting nodes. (submitted by MaksymKapelianovych)
+* Added missing calls to parent class `Cleanup` method. This fixes calling Cleanup on the attached AddOns. (contributed by Rhillion)
+* Fixed: node pass-through does not work under closed-loop conditions. (contributed by MaksymKapelianovych)
+* Several improvements to copy/pasting nodes. (contributed by MaksymKapelianovych)
     * Reset EventName in `UFlowNode_CustomInput` after duplicating or copying/pasting.
     * Fix pasting nodes into Flow Asset when Flow Asset cannot accept such nodes (node or asset class is denied).
     *  If among selected nodes there are nodes that cannot be deleted, they will stay in the graph as is and all "deletable" nodes will be deleted (currently none of the nodes will be deleted in such case).
