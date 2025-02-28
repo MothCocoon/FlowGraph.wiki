@@ -7,6 +7,8 @@ This is the first release for UE 5.6.
 ## Flow Subsystem
 * Modified `UFlowSubsystem::RemoveSubFlow`. Now we're invalidating the `AssetInstance->NodeOwningThisAssetInstance` pointer after calling `AssetInstance->FinishFlow`, as this point may be needed in the FinishFlow method. (contributed by fchampoux)
 * Exposed `CreateFlowInstance` as a public method. Useful in projects where Root-SubGraph relations are "replaced" with a loose set of graphs, i.e. card games.
+    * Moved `LoadSynchronous()` calls out of this method, so external code is allowed to use async asset loading.
+    * Methods operating on asset templates - `AddInstancedTemplate`, `RemoveInstancedTemplate` - turned back to `protected`. It turns out it doesn't make sense to duplicate the logic of the CreateFlowInstance method.
 
 ## Flow Asset
 * Graph refresh refactored. (contributed by HomerJohnston)
