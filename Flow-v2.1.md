@@ -48,7 +48,7 @@ This is the first release for UE 5.6.
 ## Flow Debugger
 * There are several improvements to Flow breakpoints.
     * Node and pin breakpoints are now stored locally for every user. This is thanks to moving data structures out of `UFlowGraphNode`, we no longer need to save assets to remember added breakpoints. Data is now stored in .ini and handled by created for this purpose `UFlowDebuggerSettings`. (contributed by Maksym Kapelianovych)
-    * Added a new module to Flow plugin, `FlowDebugger` which is a `DeveloperTool` module. This might help with building a separate cook-only graph debugger. If anyone would be willing to implement such a feature, of course.
+    * Added a new module to Flow plugin, `FlowDebugger` which is a `DeveloperTool` module. This might help with building a separate cook-only graph debugger. If anyone would be willing to implement such a feature, of course. This would require a lot of work, but Flow Graph community keeps surprising!
     * POTENTIALLY BREAKING CHANGE: `FFlowPinTrait` struct has been renamed to `FFlowBreakpoint` and moved to the `FlowDebugger` module. If you utilize this struct in your custom code, please re-add it to your project code.
     
 ## Flow Component
