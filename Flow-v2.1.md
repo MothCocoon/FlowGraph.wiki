@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: 39M (Nil), fchampoux (pixelchamp), HomerJohnston (Kyle Wilcox), LindyHopperGT, Maksym Kapelianovych, Rhillion, Ryan DowlingSoka, Soraphis.
+This release includes pull requests from the community: 39M (Nil), fchampoux (pixelchamp), HomerJohnston (Kyle Wilcox), jnucc, LindyHopperGT, Maksym Kapelianovych, Rhillion, Ryan DowlingSoka, Soraphis.
 
 This is the first release for UE 5.6.
 
@@ -24,7 +24,7 @@ This is the first release for UE 5.6.
     * `SFlowGraphNode` added destructor to unbind from UFlowGraphNode delegates.
     * `UFlowGraphSchema`added virtual bool ShouldAlwaysPurgeOnModification() const override { return false; } to reduce unnecessary graph refreshes.
     * `UFlowNodeAddOn` - GetContextInput/OutputPins functions changed to ignore invalid pins and write a log warning for invalid pins.
-* Added "Select" button which will select and focus Custom Event node with the same name. If such a node does not exist in the graph, the button will be inactive. (submitted by Maksym Kapelianovych)
+* Added "Select" button which will select and focus Custom Event node with the same name. If such a node does not exist in the graph, the button will be inactive. (contributed by Maksym Kapelianovych)
 
 ## Flow Node
 * `UFlowNode::TriggerOutput` won't execute its logic if a given node is deactivated. (contributed by 39M)
@@ -43,7 +43,14 @@ This is the first release for UE 5.6.
 * Added custom Make/Break implementation for the `FFlowPin` struct to avoid using the "BlueprintReadWrite" specific - since that would block users from compiling out cosmetic properties in non-editor builds. (contributed by LindyHopperGT)
 * Added additional constructors for `FFlowDataPinResult_Enum(`) used in an AI Flow node: "GetBlackboardValues". (contributed by LindyHopperGT)
 * Removed a deprecated `Call Owner Function` feature.
+* Adaptive Build fix for when all FlowGraph is built as separate source files. (contributed by jnucc)
 
+## Flow Debugger
+* There are several improvements to Flow breakpoints.
+    * Node and pin breakpoints are now stored locally for every user. This is thanks to moving data structures out of `UFlowGraphNode`, we no longer need to save assets to remember added breakpoints. Data is now stored in .ini and handled by created for this purpose `UFlowDebuggerSettings`. (contributed by Maksym Kapelianovych)
+    * Added a new module to Flow plugin, `FlowDebugger` which is a `DeveloperTool` module. This might help with building a separate cook-only graph debugger. If anyone would be willing to implement such a feature, of course.
+    * POTENTIALLY BREAKING CHANGE: `FFlowPinTrait` struct has been renamed to `FFlowBreakpoint` and moved to the `FlowDebugger` module. If you utilize this struct in your custom code, please re-add it to your project code.
+    
 ## Flow Component
 * Added `TriggerRootFlowCustomInput` method. (contributed by Soraphis)
 * Renamed methods related to Custom Output events, now called `BP_OnRootFlowCustomEvent` and `OnRootFlowCustomEvent`.
