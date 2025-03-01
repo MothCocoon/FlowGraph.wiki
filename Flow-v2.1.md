@@ -49,9 +49,15 @@ This is the first release for UE 5.6.
 
 ## Flow Debugger
 * There are several improvements to Flow breakpoints.
-    * Node and pin breakpoints are now stored locally for every user. This is thanks to moving data structures out of `UFlowGraphNode`, we no longer need to save assets to remember added breakpoints. Data is now stored in .ini and handled by created for this purpose `UFlowDebuggerSettings`. (contributed by Maksym Kapelianovych)
-    * Added a new module to Flow plugin, `FlowDebugger` which is a `DeveloperTool` module. This might help with building a separate cook-only graph debugger. If anyone would be willing to implement such a feature, of course. This would require a lot of work, but Flow Graph community keeps surprising!
-    * POTENTIALLY BREAKING CHANGE: `FFlowPinTrait` struct has been renamed to `FFlowBreakpoint` and moved to the `FlowDebugger` module. If you utilize this struct in your custom code, please re-add it to your project code.
+    * Node and pin breakpoints are now stored locally for every user. This is thanks to moving data structures out of `UFlowGraphNode`, we no longer need to save assets to remember added breakpoints. Data is now stored in .ini created for this purpose `UFlowDebuggerSettings`. Logic is handled by the new `UFlowDebuggerSubsystem` class. (contributed by Maksym Kapelianovych)
+        * Any breakpoints set on older plugin versions will vanish.
+        * POTENTIALLY BREAKING CHANGE: `FFlowPinTrait` struct has been renamed to `FFlowBreakpoint` and moved to the `FlowDebugger` module. If you utilize this struct in your custom code, please re-add it to your project code.
+        * Added a new module to Flow plugin, `FlowDebugger` which is a `DeveloperTool` module. This is where `UFlowDebuggerSubsystem` lives. This is extended by pre-existing editor class: `UFlowDebugEditorSubsystem`.
+    * Refactored old breakpoint logic to open doors to building a separate cook-only graph debugger. If anyone would be willing to implement such a feature, of course. This would require much work, but the Flow Graph community keeps surprising!
+        * Decoupled triggering breakpoints from the Flow Editor module. `UFlowGraphNode` no longer operates on breakpoints. Instead, `UFlowDebuggerSubsystem` binds directly to the runtime `OnPinTriggered` delegate.
+        * Pin breakpoint is now identified as `NodeGuid` and `PinName` instead of `UEdGraphPin`. Thanks to this it's now possible to bind to `OnPinTriggered` delegate outside of the editor! Events shall be received in the Standalone game, non-shipping game builds.
+        * Wrapped `UEdGraphNod` pointer in runtime Flow Node class with `WITH_EDITORONLY_DATA` since this isn't even loaded in a Standalone game.
+        * Now it's possible to add custom logic to "On Pin Triggered" logic outside of the runtime module. You can add what you want by extending UFlowDebuggerSubsystem or UFlowDebugEditorSubsystem.
     
 ## Flow Component
 * Added `TriggerRootFlowCustomInput` method. (contributed by Soraphis)
