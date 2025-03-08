@@ -13,7 +13,7 @@ This is the first release for UE 5.6.
 ## Flow Asset
 * Graph refresh refactored. (contributed by HomerJohnston)
    * The goal of this PR is to make the graph editor stop refreshing the entire graph during as many events as possible. It also fixes minor bugs related to orphaned pins, running undo/redo commands on edge cases, and unnecessary graph dirtying on edge cases such as when nodes contain orphaned or invalid pins.
-   * **BREAKING CHANGE**. Public void `UFlowGraphNode::RefreshContextPins(bool)` changed to protected void `UFlowGraphNode::RefreshContextPins()`.      The existing system has some logic that could result in attempts to recursively call ReconstructNode -> RefreshContextPins -> ReconstructNode -> RefreshContextPins. Currently, there are bools to guard against this, but both methods are exposed and this felt unclean to me.
+   * **BREAKING CHANGE**. Public void `UFlowGraphNode::RefreshContextPins(bool)` changed to protected void `UFlowGraphNode::RefreshContextPins()`.      The existing system has some logic that could result in attempts to recursively call ReconstructNode -> RefreshContextPins -> ReconstructNode -> RefreshContextPins. Currently, there are bools to guard against this, but both methods are exposed and this feels unclean.
     * `UFlowGraphNode::PostLoad` now rebuilds the unserialized InputPins and OutputPins arrays using the serialized Pins array.
     * `UFlowAsset::HarvestNodeConnections` - made this function able to harvest a single node, or harvest the whole graph (pass in nullptr to harvest the whole graph, or pass in a single node to harvest just that node). Then `UFlowGraphNode::NodeConnectionListChanged` updates node connections for only a single node when its connections are changed.
     * Changed the right-click context menu command, "Refresh Context Pins", to "Reconstruct Node".
@@ -44,6 +44,7 @@ This is the first release for UE 5.6.
     * **BREAKING CHANGE**. Flow Node source files have been moved to matching folder names. If your code contains C++ classes referencing built-it Flow Node classes, you might need to update your includes.
 * Added custom Make/Break implementation for the `FFlowPin` struct to avoid using the "BlueprintReadWrite" specific - since that would block users from compiling out cosmetic properties in non-editor builds. (contributed by LindyHopperGT)
 * Added additional constructors for `FFlowDataPinResult_Enum(`) used in an AI Flow node: "GetBlackboardValues". (contributed by LindyHopperGT)
+* `SubGraph` node: added null checks to fix crash while attempting to load Flow Asset removed with "Force Delete" option.
 * Removed a deprecated `Call Owner Function` feature.
 * Adaptive Build fix for when all FlowGraph is built as separate source files. (contributed by jnucc)
 
