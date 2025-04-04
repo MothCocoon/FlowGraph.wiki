@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly, after pushing changes to the repository.
 
-This release includes pull requests from the community: 39M (Nil), fchampoux (pixelchamp), HomerJohnston (Kyle Wilcox), jnucc, LindyHopperGT, Maksym Kapelianovych, Rhillion, Ryan DowlingSoka, Soraphis.
+This release includes pull requests from the community: 39M (Nil), Deams51 (Mickaël), fchampoux (pixelchamp), HomerJohnston (Kyle Wilcox), jnucc, LindyHopperGT, Maksym Kapelianovych, MichaelCenger (Michael Cenger), Rhillion, Ryan DowlingSoka, Soraphis.
 
 This is the first release for UE 5.6.
 
@@ -59,7 +59,14 @@ This is the first release for UE 5.6.
         * Pin breakpoint is now identified as `NodeGuid` and `PinName` instead of `UEdGraphPin`. Thanks to this it's now possible to bind to `OnPinTriggered` delegate outside of the editor! Events shall be received in the Standalone game, non-shipping game builds.
         * Wrapped `UEdGraphNod` pointer in runtime Flow Node class with `WITH_EDITORONLY_DATA` since this isn't even loaded in a Standalone game.
         * Now it's possible to add custom logic to "On Pin Triggered" logic outside of the runtime module. You can add what you want by extending UFlowDebuggerSubsystem or UFlowDebugEditorSubsystem.
+* Prevented occasional crashes while dispatching permanent error messages. (contributed by jnucc and Deams51) 
     
 ## Flow Component
 * Added `TriggerRootFlowCustomInput` method. (contributed by Soraphis)
 * Renamed methods related to Custom Output events, now called `BP_OnRootFlowCustomEvent` and `OnRootFlowCustomEvent`.
+* Fixed a few issues with `IdentityTags` replication. (contributed by MichaelCenger)
+    * Changes to identity tags while offline (NM_Standalone) did not replicate to clients if they went online at some later point.
+    * Changes to identity tags on the server before BeginPlay was called on the Flow Component would never replicate to clients.
+    * Multiple calls to `AddIdentityTag(s)` or `RemoveIdentityTag(s)` within a single net update did not get replicated properly. It would only replicate the last of each respective operation.
+
+
