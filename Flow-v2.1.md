@@ -26,6 +26,7 @@ This is the first release for UE 5.6.
     * `SFlowGraphNode` added destructor to unbind from UFlowGraphNode delegates.
     * `UFlowGraphSchema`added virtual bool ShouldAlwaysPurgeOnModification() const override { return false; } to reduce unnecessary graph refreshes.
     * `UFlowNodeAddOn` - GetContextInput/OutputPins functions changed to ignore invalid pins and write a log warning for invalid pins.
+    * Post-refactor fix: copy-paste breaking reroute node directionality. (contributed by Ryan-DowlingSoka)
 * Added "Select" button which will select and focus Custom Event node with the same name. If such a node does not exist in the graph, the button will be inactive. (contributed by Maksym Kapelianovych)
 
 ## Flow Node
