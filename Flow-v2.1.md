@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly after pushing changes to the repository.
 
-This release includes pull requests from the community: 39M (Nil), Deams51 (Mickaël), fchampoux (pixelchamp), HomerJohnston (Kyle Wilcox), jnucc, LindyHopperGT, Maksym Kapelianovych, MichaelCenger (Michael Cenger), Rhillion, Ryan DowlingSoka, Soraphis.
+This release includes pull requests from the community: 39M (Nil), Deams51 (Mickaël), fchampoux (pixelchamp), HomerJohnston (Kyle Wilcox), IRSMsoso, jnucc, LindyHopperGT, Maksym Kapelianovych, MichaelCenger (Michael Cenger), Numblaze, Rhillion, Ryan DowlingSoka, Soraphis.
 
 This is the first release for UE 5.6.
 
@@ -8,12 +8,13 @@ This is the first release for UE 5.6.
 * Modified `UFlowSubsystem::RemoveSubFlow`. Now we're invalidating the `AssetInstance->NodeOwningThisAssetInstance` pointer after calling `AssetInstance->FinishFlow`, as this point may be needed in the FinishFlow method. (contributed by fchampoux)
 * Exposed `CreateFlowInstance` as a public method. Useful in projects where Root-SubGraph relations are "replaced" with a loose set of graphs, i.e. card games.
     * Moved `LoadSynchronous()` calls out of this method, so external code is allowed to use async asset loading.
-    * Methods operating on asset templates - `AddInstancedTemplate`, `RemoveInstancedTemplate` - turned back to `protected`. It turns out it doesn't make sense to duplicate the logic of the CreateFlowInstance method.
+    * Methods operating on asset templates - `AddInstancedTemplate`, `RemoveInstancedTemplate` - turned back to `protected`. It turns out, it doesn't make sense to duplicate the logic of the CreateFlowInstance method.
+* Allow multiple instances on loading Root Flow. (contributed by Numblaze)
 
 ## Flow Asset
 * Graph refresh refactored. (contributed by HomerJohnston)
    * The goal of this PR is to make the graph editor stop refreshing the entire graph during as many events as possible. It also fixes minor bugs related to orphaned pins, running undo/redo commands on edge cases, and unnecessary graph dirtying on edge cases, such as when nodes contain orphaned or invalid pins.
-   * **BREAKING CHANGE**. Public void `UFlowGraphNode::RefreshContextPins(bool)` changed to protected void `UFlowGraphNode::RefreshContextPins()`.      The existing system has some logic that could result in attempts to recursively call ReconstructNode -> RefreshContextPins -> ReconstructNode -> RefreshContextPins. Currently, there are booleans to guard against this, but both methods are expose,d and this feels unclean.
+   * **BREAKING CHANGE**. Public void `UFlowGraphNode::RefreshContextPins(bool)` changed to protected void `UFlowGraphNode::RefreshContextPins()`.      The existing system has some logic that could result in attempts to recursively call ReconstructNode -> RefreshContextPins -> ReconstructNode -> RefreshContextPins. Currently, there are booleans to guard against this, but both methods are exposed and this feels unclean.
     * `UFlowGraphNode::PostLoad` now rebuilds the unserialized InputPins and OutputPins arrays using the serialized Pins array.
     * `UFlowAsset::HarvestNodeConnections` - made this function able to harvest a single node, or harvest the whole graph (pass in nullptr to harvest the whole graph, or pass in a single node to harvest just that node). Then `UFlowGraphNode::NodeConnectionListChanged` updates node connections for only a single node when its connections are changed.
     * Changed the right-click context menu command, "Refresh Context Pins", to "Reconstruct Node".
@@ -29,6 +30,7 @@ This is the first release for UE 5.6.
     * Post-refactor fix: copy-paste breaking reroute node directionality. (contributed by Ryan-DowlingSoka)
 * Added "Select" button, which will select and focus the Custom Event node with the same name. If such a node does not exist in the graph, the button will be inactive. (contributed by Maksym Kapelianovych)
 * Added menu and toolbar extensibility managers. This allows new options to be added to the menu and toolbar for custom flow asset types without the need to extend/override FFlowAssetEditor. (contributed by MaksymKapelianovych)
+* Fixed Linux packaged build by passing by reference. (contributed by IRSMsoso)
 
 ## Flow Node
 * `UFlowNode::TriggerOutput` won't execute its logic if a given node is deactivated. (contributed by 39M)
@@ -49,7 +51,7 @@ This is the first release for UE 5.6.
 * Added additional constructors for `FFlowDataPinResult_Enum(`) used in an AI Flow node: "GetBlackboardValues". (contributed by LindyHopperGT)
 * `SubGraph` node: added null checks to fix crash while attempting to load Flow Asset removed with "Force Delete" option.
 * Removed a deprecated `Call Owner Function` feature.
-* Adaptive Build fix for when all FlowGraph is built as separate source files. (contributed by jnucc)
+* Adaptive Build fix for when the entire FlowGraph is built as separate source files. (contributed by jnucc)
 
 ## Flow Debugger
 * There are several improvements to Flow breakpoints.
