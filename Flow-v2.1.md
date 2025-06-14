@@ -1,8 +1,8 @@
-This is the upcoming release. This page is updated regularly after pushing changes to the repository.
+June 14, 2025.
 
 This release includes pull requests from the community: 39M (Nil), Deams51 (Mickaël), fchampoux (pixelchamp), HomerJohnston (Kyle Wilcox), IRSMsoso, jnucc, LindyHopperGT, Maksym Kapelianovych, MichaelCenger (Michael Cenger), Numblaze, Rhillion, Ryan DowlingSoka, Soraphis.
 
-This is the first release for UE 5.6.
+This is the first release for UE 5.6, and the last for UE 5.4.
 
 ## Flow Subsystem
 * Modified `UFlowSubsystem::RemoveSubFlow`. Now we're invalidating the `AssetInstance->NodeOwningThisAssetInstance` pointer after calling `AssetInstance->FinishFlow`, as this point may be needed in the FinishFlow method. (contributed by fchampoux)
