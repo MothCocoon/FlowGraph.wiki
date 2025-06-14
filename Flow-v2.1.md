@@ -76,8 +76,7 @@ Flow Solo (sample project) releases
 * Prevented occasional crashes while dispatching permanent error messages. (contributed by jnucc and Deams51)
 * Added `CanPlaceBreakpoints()` functionality in `UFlowGraphNode`, return false on `UFlowGraphNode_Reroute`. (contributed by jnucc)
     * Added conditions to check if `CanPlaceBreakpoint()` on the selected node is true. Also, since multiple breakpoints on nodes can be set/unset at the same time, added the checks in these functions too. Since they are in a for loop, don't return immediately at the first element, but check if it makes sense to return true on the first item that returns true.
-
-Fix breakpoints that could erroneously be added on reroute nodes through the context menu, or through F9, while not being visible at all.
+* Fixed breakpoints that could erroneously be added on reroute nodes through the context menu, or through F9, while not being visible at all.
     
 ## Flow Component
 * Added `TriggerRootFlowCustomInput` method. (contributed by Soraphis)
