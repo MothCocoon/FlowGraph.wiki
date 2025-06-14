@@ -4,6 +4,15 @@ This release includes pull requests from the community: 39M (Nil), Deams51 (Mick
 
 This is the first release for UE 5.6, and the last for UE 5.4.
 
+* [Flow 5.6](https://github.com/MothCocoon/FlowGraph/releases/tag/v2.1-5.6)
+* [Flow 5.5](https://github.com/MothCocoon/FlowGraph/releases/tag/v2.1-5.5)
+* [Flow 5.4](https://github.com/MothCocoon/FlowGraph/releases/tag/v2.1-5.4)
+
+Flow Solo (sample project) releases
+* [Flow Solo 5.6](https://github.com/MothCocoon/FlowSolo/releases/tag/v2.1-5.6)
+* [Flow Solo 5.5](https://github.com/MothCocoon/FlowSolo/releases/tag/v2.1-5.5)
+* [Flow Solo 5.4](https://github.com/MothCocoon/FlowSolo/releases/tag/v2.1-5.4)
+
 ## Flow Subsystem
 * Modified `UFlowSubsystem::RemoveSubFlow`. Now we're invalidating the `AssetInstance->NodeOwningThisAssetInstance` pointer after calling `AssetInstance->FinishFlow`, as this point may be needed in the FinishFlow method. (contributed by fchampoux)
 * Exposed `CreateFlowInstance` as a public method. Useful in projects where Root-SubGraph relations are "replaced" with a loose set of graphs, i.e. card games.
