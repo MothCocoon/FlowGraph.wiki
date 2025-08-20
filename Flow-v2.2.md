@@ -5,7 +5,7 @@ This release includes pull requests from the community: bohdon (Bohdon Sayre), G
 This is the first release for UE 5.7.
 
 # Flow Asset
-* Added UFlowAsset::GatherNodesConnectedToAllInputs helper function. (contributed by Riot Games)
+* Added `UFlowAsset::GatherNodesConnectedToAllInputs` helper function. (contributed by Riot Games)
 
 # Flow Node
 * Added `UFlowNode_FormatText` that formats text using input pins and FText formatting engine. (contributed by Riot Games)
