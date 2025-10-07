@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly after changes are pushed to the repository.
 
-This release includes pull requests from the community: bohdon (Bohdon Sayre), GreggoryAddison-AntiHeroGameStudio (Greggory Addison), Riot Games.
+This release includes pull requests from the community: bohdon (Bohdon Sayre), DemonViglu, GreggoryAddison-AntiHeroGameStudio (Greggory Addison), Numblaze, Riot Games.
 
 This is the first release for UE 5.7.
 
@@ -23,7 +23,9 @@ This is the first release for UE 5.7.
 * Fixed `UFlowNode_ExecuteComponent` to conform to the new style of pin generation, now using ContextPins (the old method didn't work after a refactor with flow graph node reconstruction). (contributed by Riot Games)
 * Updated `UFlowNode_ExecuteComponent` to allow the component to supply data pin output values. (contributed by Riot Games)
 * Extracted `UFlowNodeAddOn::FindOwningFlowNode()` functionality into a function. (contributed by Riot Games)
+* Fixed some Datapin result logic. (contributed by DemonViglu)
 
 ## Misc
-* Non-unity build fixes. (contributed by bohdon)
 * Fixed an issue where breakpoint overlay brushes weren't showing properly due to deprecated code in 5.6. (contributed by Greggory Addison)
+* Preventing a crash while using Ctrl + Shift + X shortcut of the `BlueprintAssist` plugin. (contributed by Numblaze)
+* Non-unity build fixes. (contributed by bohdon)
