@@ -4,8 +4,16 @@ This release includes pull requests from the community: bohdon (Bohdon Sayre), D
 
 This is the first release for UE 5.7.
 
-# Flow plugin is now DISABLED BY DEFAULT.
+# Flow plugin is now DISABLED by default
 Change suggested Riot Games, but the idea isn't new. This plugin tends to be part of codebase shared between projects in studios. In that case, it is desired to have this plugin as part of a shared codebase or repository, but it's not desired to have the plugin enabled for every project.
+
+The easiest way to re-enable the plugin in your project is to edit your .uproject file and add this section to the Plugins list.
+``` 
+{
+    "Name": "Flow",
+    "Enabled": true
+},
+```
 
 # Flow Asset
 * Added `UFlowAsset::GatherNodesConnectedToAllInputs` helper function. (contributed by Riot Games)
