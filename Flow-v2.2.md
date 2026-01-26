@@ -1,11 +1,11 @@
 This is the upcoming release. This page is updated regularly after changes are pushed to the repository.
 
-This release includes pull requests from the community: ameaninglessname, bohdon (Bohdon Sayre), DemonViglu, GreggoryAddison-AntiHeroGameStudio (Greggory Addison), gregorhcs (Gregor Sönnichsen), Numblaze, LindyHopperGT (from Riot Games), SilentGodot (Mor Ohana).
+This release includes pull requests from the community: ameaninglessname, bohdon (Bohdon Sayre), DemonViglu, GreggoryAddison-AntiHeroGameStudio (Greggory Addison), gregorhcs (Gregor Sönnichsen), LindyHopperGT (from Riot Games), Maksym Kapelianovych, Numblaze, SilentGodot (Mor Ohana).
 
 This is the first release for UE 5.7.
 
 # Flow plugin is now DISABLED by default
-Change suggested Riot Games, but the idea isn't new. This plugin tends to be part of codebase shared between projects in studios. In that case, it is desired to have this plugin as part of a shared codebase or repository, but it's not desired to have the plugin enabled for every project.
+Change suggested Riot Games, but the idea isn't new. This plugin tends to be part of the codebase shared between projects in studios. In that case, it is desired to have this plugin as part of a shared codebase or repository, but it's not desired to have the plugin enabled for every project.
 
 The easiest way to re-enable the plugin in your project is to edit your .uproject file and add this section to the Plugins list.
 ``` 
@@ -18,6 +18,7 @@ The easiest way to re-enable the plugin in your project is to edit your .uprojec
 # Flow Asset
 * Added `UFlowAsset::GatherNodesConnectedToAllInputs` helper function. (contributed by Riot Games)
 * Made `UFlowAsset::IsBoundToWorld()` const. (contributed by gregorhcs)
+* Removed the old way of injecting own Main Menu items into the Flow Asset editor, by using `FExtensibilityManager`. The deprecation message tells the programmer how exactly the code should be updated.
 
 # Flow Node
 * Added `UFlowNode_FormatText` that formats text using input pins and the FText formatting engine. (contributed by Riot Games)
@@ -47,7 +48,7 @@ Benefits
 * Less boilerplate for nodes, etc. that interact with data pins.
 * "Mostly" backward compatible with the old `FFlowDataPinProperty` classes and old TryResolveDataPin functions. The data side should auto-convert your flow graph pins without hand-fixes. It "should" work with the older classes and API in blueprint and Flow Graph data-space, but you will want to convert your pin properties to the new wrapper classes `FFlowDataPinValue` and the new, unified results signature.  There's a suite of new blueprint functions to make using data pins in blueprint Flow Nodes, etc. easier. The backward compatibility support is designed to preserve authored data through the transition process, and it worked for internal Riot Games use cases. Riot intends to preserve the legacy support code for one UE minor release (~3 months) to allow projects to update.
 
-Detailed changelong
+Detailed changelog
 * Incremented `UFlowGraph::GraphVersion` to 2, created a data migration function (UpgradeAllFlowNodePins).
 * `FlowPinType` namespace templates for the bulk of the "Supply/Resolve" pipeline support for data pins.
 * Updated standard `FFlowPinType` and `FFlowDataPinValue` subclasses to use them with the new resolve pipeline.
@@ -72,6 +73,20 @@ Detailed changelong
 * Created new test classes and assets in `FlowGraph_DataPinsTest`.
 
 Contributed by Riot Games.
+
+## Breakpoint debugger
+Functional changes
+* Open the Flow Asset editor on breakpoint hit instead of just freezing.
+* Node breakpoint is no longer triggered if there is a triggered breakpoint for any pin at the same time.
+* Added Debug Menu allowing to enable/disable/remove all breakpoints in the graph.
+* Added initial support for filtering out inspected instances by world. This is primarily for multiplayer to separate server instances from client ones.
+* Select the correct flow asset instance, instead of the first one spawned with the same name in multiplayer.
+
+Visual changes
+* In the top right corner of the graph, the PIE status will be displayed, based on the selected world/instance.
+* Visual changes for breadcrumbs (added trailing delimiter, background color, max width).
+* Clicking on a breadcrumb now will focus the `SubGraph` node that created the inspected instance.
+* The button `Go to Parent` was removed from the toolbar (the same can be achieved with breadcrumbs), but the command was kept to retain the ability to use a shortcut for this action.
 
 ## Flow Subsystem
 * Exposed `UFlowSubsystem` runtime state fields to subclasses. (contributed by gregorhcs)
