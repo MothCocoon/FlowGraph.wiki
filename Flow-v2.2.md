@@ -21,24 +21,31 @@ The easiest way to re-enable the plugin in your project is to edit your .uprojec
 * Removed the old way of injecting own Main Menu items into the Flow Asset editor, by using `FExtensibilityManager`. The deprecation message tells the programmer how exactly the code should be updated.
 
 # Flow Node
+* Added an `IsFinishedState()` classifier function for `EFlowNodeState`, to error-proof checking node state for "finished" states. (contributed by Riot Games)
+* Added `GetRandomSeed()` function to UFlowNode. The default version uses the hash from the node's GUID. This can be overridden in subclasses (which we do) to any implementation that suits the client code. (contributed by Riot Games)
+* `OnNodeDoubleClicked` logic moved to the Graph Node itself, allowing for overriding the default logic.
+* Updated the ForEachAddOn templates to support a parameter to control how the function should recurse into child addons (or not). (contributed by Riot Games)
+* Extracted `UFlowNodeAddOn::FindOwningFlowNode()` functionality into a function. (contributed by Riot Games)
+* Added `FLOW_API` to `GetFlowPinType()` functions to allow them to be called from extension plugins. (contributed by Riot Games)
+* Added enum-based constructors for `FFlowDataPinResult` structs. (contributed by Riot Games)
+* Renamed `FFlowNamedDataPinOutputPropertyCustomization`, which is now also used for input pins. (contributed by Riot Games)
+* Fixed some Datapin result logic. (contributed by DemonViglu)
+* Fixed rare crash in LogError(..) caused by invalid flow node self or owner. (contributed by gregorhcs)
+* Improvements to node validation. (contributed by Numblaze)
+    * Added support for node validation via Blueprints using a new `K2_ValidateNode()` function.
+    * Blueprints can now log validation messages (errors, warnings, notes) using new `LogValidation` functions exposed on `UFlowNodeBase`.
+    * Flow Asset Validation Logs All Severities. Before the fix, validation logged only warnings and notes if at least one error was present. After fix: UFlowAsset validation logic ensures that all node validation messages are logged, regardless of their severity
+    * The node validation code has been moved from UFlowNode to UFlowNodeBase to allow validation of Flow Node AddOns.
+
+# Specific Flow Nodes
 * Added `UFlowNode_FormatText` that formats text using input pins and the FText formatting engine. (contributed by Riot Games)
 * Changed the `UFlowNode_Log` to format text (a la `UFlowNode_FormatText`) to generate its logged output string. (contributed by Riot Games)
 * Changed `UFlowNode_Log` to inherit from `UFlowNode_DefineProperties`, so that it can have input properties added on the instance. (contributed by Riot Games)
 * Renamed `UFlowNode_DefineProperties::OutputProperties` to `NamedProperties`, so that it can be used as the super class for `UFlowNode_FormatText`. (contributed by Riot Games)
-* Renamed `FFlowNamedDataPinOutputPropertyCustomization`, which is now also used for input pins. (contributed by Riot Games)
-* Added enum-based constructors for `FFlowDataPinResult` structs. (contributed by Riot Games)
-* Added `FLOW_API` to `GetFlowPinType()` functions to allow them to be called from extension plugins. (contributed by Riot Games)
-* Added `GetRandomSeed()` function to UFlowNode. The default version uses the hash from the node's GUID. This can be overridden in subclasses (which we do) to any implementation that suits the client code. (contributed by Riot Games)
-* Added an `IsFinishedState()` classifier function for `EFlowNodeState`, to error-proof checking node state for "finished" states. (contributed by Riot Games)
-* `OnNodeDoubleClicked` logic moved to the Graph Node itself, allowing for overriding the default logic.
-* Updated the ForEachAddOn templates to support a parameter to control how the function should recurse into child addons (or not). (contributed by Riot Games)
 * Fixed `UFlowNode_OnNotifyFromActor` node not using identity tag match type. (contributed by SilentGodot)
 * Fixed `UFlowNode_ExecuteComponent` to handle injected components correctly in validation. (contributed by Riot Games)
 * Fixed `UFlowNode_ExecuteComponent` to conform to the new style of pin generation, now using ContextPins (the old method didn't work after a refactor with flow graph node reconstruction). (contributed by Riot Games)
 * Updated `UFlowNode_ExecuteComponent` to allow the component to supply data pin output values. (contributed by Riot Games)
-* Extracted `UFlowNodeAddOn::FindOwningFlowNode()` functionality into a function. (contributed by Riot Games)
-* Fixed some Datapin result logic. (contributed by DemonViglu)
-* Fixed rare crash in LogError(..) caused by invalid flow node self or owner. (contributed by gregorhcs)
 
 ## Data Pins refactor
 Benefits
@@ -75,18 +82,17 @@ Detailed changelog
 Contributed by Riot Games.
 
 ## Breakpoint debugger
-Functional changes
-* Open the Flow Asset editor on breakpoint hit instead of just freezing.
-* Node breakpoint is no longer triggered if there is a triggered breakpoint for any pin at the same time.
-* Added Debug Menu allowing to enable/disable/remove all breakpoints in the graph.
-* Added initial support for filtering out inspected instances by world. This is primarily for multiplayer to separate server instances from client ones.
-* Select the correct flow asset instance, instead of the first one spawned with the same name in multiplayer.
-
-Visual changes
-* In the top right corner of the graph, the PIE status will be displayed, based on the selected world/instance.
-* Visual changes for breadcrumbs (added trailing delimiter, background color, max width).
-* Clicking on a breadcrumb now will focus the `SubGraph` node that created the inspected instance.
-* The button `Go to Parent` was removed from the toolbar (the same can be achieved with breadcrumbs), but the command was kept to retain the ability to use a shortcut for this action.
+* Functional improvements. (based on the changelist submitted by Maksym Kapelianovych)
+    * Open the Flow Asset editor on breakpoint hit instead of just freezing.
+    * Node breakpoint is no longer triggered if there is a triggered breakpoint for any pin at the same time.
+    * Added Debug Menu allowing to enable/disable/remove all breakpoints in the graph.
+    * Added initial support for filtering out inspected instances by world. This is primarily for multiplayer to separate server instances from client ones.
+    * Select the correct flow asset instance, instead of the first one spawned with the same name in multiplayer.
+* Visual improvements. (submitted by Maksym Kapelianovych)
+    * In the top right corner of the graph, the PIE status will be displayed, based on the selected world/instance.
+    * Visual changes for breadcrumbs (added trailing delimiter, background color, max width).
+    * Clicking on a breadcrumb now will focus the `SubGraph` node that created the inspected instance.
+    * The button `Go to Parent` was removed from the toolbar (the same can be achieved with breadcrumbs), but the command was kept to retain the ability to use a shortcut for this action.
 
 ## Flow Subsystem
 * Exposed `UFlowSubsystem` runtime state fields to subclasses. (contributed by gregorhcs)
