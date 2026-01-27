@@ -20,6 +20,9 @@ The easiest way to re-enable the plugin in your project is to edit your .uprojec
 * Made `UFlowAsset::IsBoundToWorld()` const. (contributed by gregorhcs)
 * Removed the old way of injecting own Main Menu items into the Flow Asset editor, by using `FExtensibilityManager`. The deprecation message tells the programmer how exactly the code should be updated.
 
+## Flow Subsystem
+* Exposed `UFlowSubsystem` runtime state fields to subclasses. (contributed by gregorhcs)
+
 # Flow Node
 * Added an `IsFinishedState()` classifier function for `EFlowNodeState`, to error-proof checking node state for "finished" states. (contributed by Riot Games)
 * Added `GetRandomSeed()` function to UFlowNode. The default version uses the hash from the node's GUID. This can be overridden in subclasses (which we do) to any implementation that suits the client code. (contributed by Riot Games)
@@ -80,7 +83,7 @@ Detailed changelog
 * Slighly reworked `FFlowPinSubsystem` API.
 * Created new test classes and assets in `FlowGraph_DataPinsTest`.
 
-Contributed by Riot Games.
+(Contributed by LindyHopperGT)
 
 ## Breakpoint debugger
 * Functional improvements. (based on the changelist submitted by Maksym Kapelianovych)
@@ -95,8 +98,14 @@ Contributed by Riot Games.
     * Clicking on a breadcrumb now will focus the `SubGraph` node that created the inspected instance.
     * The button `Go to Parent` was removed from the toolbar (the same can be achieved with breadcrumbs), but the command was kept to retain the ability to use a shortcut for this action.
 
-## Flow Subsystem
-* Exposed `UFlowSubsystem` runtime state fields to subclasses. (contributed by gregorhcs)
+## Flow Search
+* Updated Search UX, displays the source(s) where the search terms were found.
+* Multi-asset search capability (same time or all flow assets).
+* Increased number of search sources (Eg, tooltips or property values).
+* Filters to control which search sources to include.
+* Improved inline object, struct and subgraph search capabilities.
+* Caching search metadata for each Flow Asset, for faster re-searches, updated when the asset changes.
+(Contributed by LindyHopperGT)
 
 ## Misc
 * Fixed an issue where breakpoint overlay brushes weren't showing properly due to deprecated code in 5.6. (contributed by Greggory Addison)
