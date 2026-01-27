@@ -27,6 +27,7 @@ The easiest way to re-enable the plugin in your project is to edit your .uprojec
 * Updated the ForEachAddOn templates to support a parameter to control how the function should recurse into child addons (or not). (contributed by Riot Games)
 * Extracted `UFlowNodeAddOn::FindOwningFlowNode()` functionality into a function. (contributed by Riot Games)
 * Added `FLOW_API` to `GetFlowPinType()` functions to allow them to be called from extension plugins. (contributed by Riot Games)
+* Exposed methods to `public` to enable Flow Node status display in runtime debuggers. (contributed by gregorhcs)
 * Added enum-based constructors for `FFlowDataPinResult` structs. (contributed by Riot Games)
 * Renamed `FFlowNamedDataPinOutputPropertyCustomization`, which is now also used for input pins. (contributed by Riot Games)
 * Fixed some Datapin result logic. (contributed by DemonViglu)
