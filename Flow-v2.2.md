@@ -24,6 +24,7 @@ The easiest way to re-enable the plugin in your project is to edit your .uprojec
 * Exposed `UFlowSubsystem` runtime state fields to subclasses. (contributed by gregorhcs)
 
 # Flow Node
+* Added a virtual method to allow saving non-executing flow nodes. (contributed by Riot Games)
 * Added an `IsFinishedState()` classifier function for `EFlowNodeState`, to error-proof checking node state for "finished" states. (contributed by Riot Games)
 * Added `GetRandomSeed()` function to UFlowNode. The default version uses the hash from the node's GUID. This can be overridden in subclasses (which we do) to any implementation that suits the client code. (contributed by Riot Games)
 * `OnNodeDoubleClicked` logic moved to the Graph Node itself, allowing for overriding the default logic.
@@ -31,6 +32,7 @@ The easiest way to re-enable the plugin in your project is to edit your .uprojec
 * Extracted `UFlowNodeAddOn::FindOwningFlowNode()` functionality into a function. (contributed by Riot Games)
 * Added `FLOW_API` to `GetFlowPinType()` functions to allow them to be called from extension plugins. (contributed by Riot Games)
 * Exposed methods to `public` to enable Flow Node status display in runtime debuggers. (contributed by gregorhcs)
+* Added option to tone down on-screen error messages. (contributed by gregorhcs)
 * Added enum-based constructors for `FFlowDataPinResult` structs. (contributed by Riot Games)
 * Renamed `FFlowNamedDataPinOutputPropertyCustomization`, which is now also used for input pins. (contributed by Riot Games)
 * Fixed some Datapin result logic. (contributed by DemonViglu)
