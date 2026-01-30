@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly after changes are pushed to the repository.
 
-This release includes pull requests from the community: ameaninglessname, bohdon (Bohdon Sayre), DemonViglu, GreggoryAddison-AntiHeroGameStudio (Greggory Addison), gregorhcs (Gregor Sönnichsen), LindyHopperGT (from Riot Games), Maksym Kapelianovych, Numblaze, SilentGodot (Mor Ohana).
+This release includes pull requests from the community: ameaninglessname, bohdon (Bohdon Sayre), Danamarik, DemonViglu, GreggoryAddison-AntiHeroGameStudio (Greggory Addison), gregorhcs (Gregor Sönnichsen), LindyHopperGT (from Riot Games), Maksym Kapelianovych, Numblaze, SilentGodot (Mor Ohana).
 
 This is the first release for UE 5.7.
 
@@ -112,5 +112,6 @@ Detailed changelog
 ## Misc
 * Fixed an issue where breakpoint overlay brushes weren't showing properly due to deprecated code in 5.6. (contributed by Greggory Addison)
 * Preventing a crash while using Ctrl + Shift + X shortcut of the `BlueprintAssist` plugin. (contributed by Numblaze)
+* Exposed some methods related to `UFlowNodeBase` to other modules. It may be needed for creating custom blueprints and extending basic AddOns logic and functionality. (contributed by Danamarik)
 * Non-unity build fixes. (contributed by bohdon)
 * Fixed: build error when making installed build. (contributed by ameaninglessname)
