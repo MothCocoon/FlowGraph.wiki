@@ -2,7 +2,7 @@ This is the upcoming release. This page is updated regularly after changes are p
 
 This release includes pull requests from the community: ameaninglessname, bohdon (Bohdon Sayre), Danamarik, DemonViglu, GreggoryAddison-AntiHeroGameStudio (Greggory Addison), gregorhcs (Gregor Sönnichsen), LindyHopperGT (from Riot Games), Maksym Kapelianovych, Numblaze, SilentGodot (Mor Ohana).
 
-This is the first release for UE 5.7.
+This is the first release for UE 5.7, and the last for UE 5.5.
 
 # Flow plugin is now DISABLED by default
 Change suggested Riot Games, but the idea isn't new. This plugin tends to be part of the codebase shared between projects in studios. In that case, it is desired to have this plugin as part of a shared codebase or repository, but it's not desired to have the plugin enabled for every project.
@@ -90,10 +90,12 @@ Detailed changelog
 ## Breakpoint debugger
 * Functional improvements. (based on the changelist submitted by Maksym Kapelianovych)
     * Open the Flow Asset editor on breakpoint hit instead of just freezing.
-    * Node breakpoint is no longer triggered if there is a triggered breakpoint for any pin at the same time.
     * Added Debug Menu allowing to enable/disable/remove all breakpoints in the graph.
     * Added initial support for filtering out inspected instances by world. This is primarily for multiplayer to separate server instances from client ones.
     * Select the correct flow asset instance, instead of the first one spawned with the same name in multiplayer.
+* Functional improvements. (contributed by LindyHopperGT)
+    * Debugger will stop at breakpoints instead of continuing to trigger.
+    * Data Pin values are visible in the debugger as tooltips.
 * Visual improvements. (submitted by Maksym Kapelianovych)
     * In the top right corner of the graph, the PIE status will be displayed, based on the selected world/instance.
     * Visual changes for breadcrumbs (added trailing delimiter, background color, max width).
