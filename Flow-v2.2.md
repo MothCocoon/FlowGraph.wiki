@@ -114,6 +114,6 @@ Detailed changelog
 ## Misc
 * Fixed an issue where breakpoint overlay brushes weren't showing properly due to deprecated code in 5.6. (contributed by Greggory Addison)
 * Preventing a crash while using Ctrl + Shift + X shortcut of the `BlueprintAssist` plugin. (contributed by Numblaze)
-* Exposed some methods related to `UFlowNodeBase` to other modules. It may be needed for creating custom blueprints and extending basic AddOns logic and functionality. (contributed by Danamarik)
+* Exposed some methods related to custom blueprint nodes. (contributed by Danamarik)
 * Non-unity build fixes. (contributed by bohdon)
 * Fixed: build error when making installed build. (contributed by ameaninglessname)
