@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly after changes are pushed to the repository.
 
-This release includes pull requests from the community: ameaninglessname, bohdon (Bohdon Sayre), Danamarik, DemonViglu, GreggoryAddison-AntiHeroGameStudio (Greggory Addison), gregorhcs (Gregor Sönnichsen), LindyHopperGT (from Riot Games), Maksym Kapelianovych, Numblaze, SilentGodot (Mor Ohana).
+This release includes pull requests from the community: ameaninglessname, bohdon (Bohdon Sayre), Danamarik, DemonViglu, GreggoryAddison-AntiHeroGameStudio (Greggory Addison), gregorhcs (Gregor Sönnichsen), LindyHopperGT, Maksym Kapelianovych, Numblaze, SilentGodot (Mor Ohana).
 
 This is the first release for UE 5.7, and the last for UE 5.5.
 
@@ -24,17 +24,28 @@ The easiest way to re-enable the plugin in your project is to edit your .uprojec
 * Exposed `UFlowSubsystem` runtime state fields to subclasses. (contributed by gregorhcs)
 
 # Flow Node
-* Added a virtual method to allow saving non-executing flow nodes. (contributed by Riot Games)
-* Added an `IsFinishedState()` classifier function for `EFlowNodeState`, to error-proof checking node state for "finished" states. (contributed by Riot Games)
-* Added `GetRandomSeed()` function to UFlowNode. The default version uses the hash from the node's GUID. This can be overridden in subclasses (which we do) to any implementation that suits the client code. (contributed by Riot Games)
+* Trigger Outputs deferred while processing an Input Trigger (contributed by Riot Games: LindyHopperGT)
+    * This is a change to the core Flow input triggering logic to fix a category of sequencing bugs from the previous behavior. It would immediately fully process a triggered input and so on down the chain of Flow Nodes, without allowing the current Flow Node to finish executing, this caused a whole category of problems where the node wasn't able to finish its execution before being interrupted by a retirgger (from downstream) and AddOns wouldn't execute at the same time as their owning flow node reliably.
+    * Now, Flow Asset will queue any triggers generated while processing a trigger, and flush them when ending the processing of that trigger.
+    * Also integrated the debugger queued trigger caching mechanism to use the same system.
+    * Subclasses of `UFlowAsset` that do their own deferred asset triggering can disable this feature, except for the debugger portion, which is still processed using the `UFlowAsset` queue.
+* AddOns can now include data pins, which show up as pins on their owning node. (contributed by Riot Games: LindyHopperGT)
+* Added a virtual method to allow saving non-executing flow nodes. (contributed by Riot Games: LindyHopperGT)
+* Added an `IsFinishedState()` classifier function for `EFlowNodeState`, to error-proof checking node state for "finished" states. (contributed by Riot Games: LindyHopperGT)
+* Added `GetRandomSeed()` function to UFlowNode. The default version uses the hash from the node's GUID. This can be overridden in subclasses (which we do) to any implementation that suits the client code. (contributed by Riot Games: LindyHopperGT)
 * `OnNodeDoubleClicked` logic moved to the Graph Node itself, allowing for overriding the default logic.
-* Updated the ForEachAddOn templates to support a parameter to control how the function should recurse into child addons (or not). (contributed by Riot Games)
-* Extracted `UFlowNodeAddOn::FindOwningFlowNode()` functionality into a function. (contributed by Riot Games)
-* Added `FLOW_API` to `GetFlowPinType()` functions to allow them to be called from extension plugins. (contributed by Riot Games)
+* Added support for custom overlay icons for Flow Nodes. (contributed by Riot Games: LindyHopperGT)
+    * `FlowNodeBase::GetCornerIcon()` allows you to easily define an icon to draw in the top-right of the Node and handles positioning for you.
+    * `FlowNodeBase::GetOverlayIcons()` allows you to define any number of overlay icons and custom positioning.
+Added code in SFlowGraphNode to query and draw the custom overlay icons.
+* Updated the ForEachAddOn templates to support a parameter to control how the function should recurse into child addons (or not). (contributed by Riot Games: LindyHopperGT)
+* Extracted `UFlowNodeAddOn::FindOwningFlowNode()` functionality into a function. (contributed by Riot Games: LindyHopperGT)
+* Added `FLOW_API` to `GetFlowPinType()` functions to allow them to be called from extension plugins. (contributed by Riot Games: LindyHopperGT)
 * Exposed methods to `public` to enable Flow Node status display in runtime debuggers. (contributed by gregorhcs)
+* Made `CanFinishGraph` a BlueprintImplementableEvent. (contributed by Riot Games: EvanC4)
 * Added option to tone down on-screen error messages. (contributed by gregorhcs)
-* Added enum-based constructors for `FFlowDataPinResult` structs. (contributed by Riot Games)
-* Renamed `FFlowNamedDataPinOutputPropertyCustomization`, which is now also used for input pins. (contributed by Riot Games)
+* Added enum-based constructors for `FFlowDataPinResult` structs. (contributed by Riot Games: LindyHopperGT)
+* Renamed `FFlowNamedDataPinOutputPropertyCustomization`, which is now also used for input pins. (contributed by Riot Games: LindyHopperGT)
 * Fixed some Datapin result logic. (contributed by DemonViglu)
 * Fixed rare crash in LogError(..) caused by invalid flow node self or owner. (contributed by gregorhcs)
 * Improvements to node validation. (contributed by Numblaze)
@@ -44,14 +55,15 @@ The easiest way to re-enable the plugin in your project is to edit your .uprojec
     * The node validation code has been moved from UFlowNode to UFlowNodeBase to allow validation of Flow Node AddOns.
 
 # Specific Flow Nodes
-* Added `UFlowNode_FormatText` that formats text using input pins and the FText formatting engine. (contributed by Riot Games)
-* Changed the `UFlowNode_Log` to format text (a la `UFlowNode_FormatText`) to generate its logged output string. (contributed by Riot Games)
-* Changed `UFlowNode_Log` to inherit from `UFlowNode_DefineProperties`, so that it can have input properties added on the instance. (contributed by Riot Games)
-* Renamed `UFlowNode_DefineProperties::OutputProperties` to `NamedProperties`, so that it can be used as the super class for `UFlowNode_FormatText`. (contributed by Riot Games)
+* Added `UFlowNode_FormatText` that formats text using input pins and the FText formatting engine. (contributed by Riot Games: LindyHopperGT)
+* Changed the `UFlowNode_Log` to format text (a la `UFlowNode_FormatText`) to generate its logged output string. (contributed by Riot Games: LindyHopperGT)
+* Changed `UFlowNode_Log` to inherit from `UFlowNode_DefineProperties`, so that it can have input properties added on the instance. (contributed by Riot Games: LindyHopperGT)
+* Renamed `UFlowNode_DefineProperties::OutputProperties` to `NamedProperties`, so that it can be used as the super class for `UFlowNode_FormatText`. (contributed by Riot Games: LindyHopperGT)
 * Fixed `UFlowNode_OnNotifyFromActor` node not using identity tag match type. (contributed by SilentGodot)
-* Fixed `UFlowNode_ExecuteComponent` to handle injected components correctly in validation. (contributed by Riot Games)
-* Fixed `UFlowNode_ExecuteComponent` to conform to the new style of pin generation, now using ContextPins (the old method didn't work after a refactor with flow graph node reconstruction). (contributed by Riot Games)
-* Updated `UFlowNode_ExecuteComponent` to allow the component to supply data pin output values. (contributed by Riot Games)
+* Fixed `UFlowNode_ExecuteComponent` to handle injected components correctly in validation. (contributed by Riot Games: LindyHopperGT)
+* Fixed `UFlowNode_ExecuteComponent` to conform to the new style of pin generation, now using ContextPins (the old method didn't work after a refactor with flow graph node reconstruction). (contributed by Riot Games: LindyHopperGT)
+* Updated `UFlowNode_ExecuteComponent` to allow the component to supply data pin output values. (contributed by Riot Games: LindyHopperGT)
+* Added Reroute node support for Data Pins, only Exec pins were previously supported. (contributed by Riot Games: LindyHopperGT)
 
 ## Data Pins refactor
 Benefits
@@ -84,8 +96,17 @@ Detailed changelog
 * Updated some flow nodes to use new Resolve functions (eg, Log, DefineProperties, Start, FormatText, etc.).
 * Slighly reworked `FFlowPinSubsystem` API.
 * Created new test classes and assets in `FlowGraph_DataPinsTest`.
+* Converted FlowDataPinValueSupplierInterface to C++ only. The blueprint functionality for this has been removed.
+* Added FlowNode_BlueprintDataPinSupplierBase. This is a thin C++ class that exposes TrySupplyDataPin override capability for blueprint if they need it.
+* Flow Asset Params improvements.
+    * Can now statically assign AssetParams to use on a Subgraph node for the associated Flow Asset.
+    * Can also dynamically source the AssetParams to use via an input data pin for the Subgraph node.
+    * If the Subgraph node pins are connected, the connected supplier is preferred over the `FlowAssetParams`. Otherwise, the FlowAssetParams object (if chosen) will supply the value (this is the new part).
+    * If no assigned FlowAssetParams, the Start node in the subgraph's default values are used (this was pre-existing behavior).
+    * Fixed some code in and around sourcing subgraph Start node pin values to allow this sourcing to work properly.
+    * Fixed some issues preventing the tooltip inspection for data pins in subgraphs from correctly finding the correct source value.
 
-(Contributed by LindyHopperGT)
+(Contributed by Riot Games: LindyHopperGT)
 
 ## Breakpoint debugger
 * Functional improvements. (based on the changelist submitted by Maksym Kapelianovych)
@@ -93,7 +114,7 @@ Detailed changelog
     * Added Debug Menu allowing to enable/disable/remove all breakpoints in the graph.
     * Added initial support for filtering out inspected instances by world. This is primarily for multiplayer to separate server instances from client ones.
     * Select the correct flow asset instance, instead of the first one spawned with the same name in multiplayer.
-* Functional improvements. (contributed by LindyHopperGT)
+* Functional improvements. (Contributed by Riot Games: LindyHopperGT)
     * Debugger will stop at breakpoints instead of continuing to trigger.
     * Data Pin values are visible in the debugger as tooltips.
 * Visual improvements. (submitted by Maksym Kapelianovych)
@@ -109,9 +130,10 @@ Detailed changelog
 * Filters to control which search sources to include.
 * Improved inline object, struct and subgraph search capabilities.
 * Caching search metadata for each Flow Asset, for faster re-searches, updated when the asset changes.
-(Contributed by LindyHopperGT)
+(Contributed by Riot Games: LindyHopperGT)
 
 ## Misc
+* Made `UFlowComponent::NotifyFromGraph` a BlueprintCallable. (contributed by Riot Games: EvanC4)
 * Fixed an issue where breakpoint overlay brushes weren't showing properly due to deprecated code in 5.6. (contributed by Greggory Addison)
 * Preventing a crash while using Ctrl + Shift + X shortcut of the `BlueprintAssist` plugin. (contributed by Numblaze)
 * Exposed some methods related to custom blueprint nodes. (contributed by Danamarik)
