@@ -134,6 +134,9 @@ Detailed changelog
 
 ## Misc
 * Made `UFlowComponent::NotifyFromGraph` a BlueprintCallable. (contributed by Riot Games: EvanC4)
+* Deprecated redundant `UFlowSettings::Get()`, it's cleaner to call `GetDefault<UFlowSettings>()`.
+* Deprecated redundant `UFlowGraphSettings::Get()`, it's cleaner to call `GetDefault<UFlowGraphSettings>()`.
+* Deprecated redundant `UFlowGraphEditorSettings::Get()`, it's cleaner to call `GetDefault<UFlowGraphEditorSettings>()`.
 * Fixed an issue where breakpoint overlay brushes weren't showing properly due to deprecated code in 5.6. (contributed by Greggory Addison)
 * Preventing a crash while using Ctrl + Shift + X shortcut of the `BlueprintAssist` plugin. (contributed by Numblaze)
 * Exposed some methods related to custom blueprint nodes. (contributed by Danamarik)
