@@ -145,4 +145,11 @@ Detailed changelog
 * Preventing a crash while using Ctrl + Shift + X shortcut of the `BlueprintAssist` plugin. (contributed by Numblaze)
 * Exposed some methods related to custom blueprint nodes. (contributed by Danamarik)
 * Non-unity build fixes. (contributed by bohdon)
-* Fixed: build error when making installed build. (contributed by ameaninglessname)
+* Fixed: build error when making an installed build. (contributed by ameaninglessname)
+* Removed enforcing cpp20 in the `FlowEditor.Build.cs`. This an engine default since UE 5.3.
+* Code style update
+    * Using style for multi-line comments for all comments above method and property declarations. Sentences end with a dot.
+    * Using only a single asterisk to begin a multi-line comment as this lets us align text better.
+    * Update class, structs, enums and interfaces descriptions to use the style of multi-line comment.
+    * Removed parentheses in comments as this actually reduces cognitive load (while using multi-line comment style), I guess?
+    * Removed empty line between copyright and "#pragma once" to make these lines more compact.
