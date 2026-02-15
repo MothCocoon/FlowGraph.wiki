@@ -1,6 +1,6 @@
 This is the upcoming release. This page is updated regularly after changes are pushed to the repository.
 
-This release includes pull requests from the community: ameaninglessname, bohdon (Bohdon Sayre), Danamarik, DemonViglu, GreggoryAddison-AntiHeroGameStudio (Greggory Addison), gregorhcs (Gregor Sönnichsen), LindyHopperGT, Maksym Kapelianovych, Numblaze, Rhillion, SilentGodot (Mor Ohana).
+This release includes pull requests from the community: ameaninglessname, bohdon (Bohdon Sayre), Danamarik, DemonViglu, GreggoryAddison-AntiHeroGameStudio (Greggory Addison), gregorhcs (Gregor Sönnichsen), j0tt (Jeff Ott), LindyHopperGT, Maksym Kapelianovych, Numblaze, Rhillion, SilentGodot (Mor Ohana).
 
 This is the first release for UE 5.7, and the last for UE 5.5.
 
@@ -58,15 +58,16 @@ The easiest way to re-enable the plugin in your project is to edit your .uprojec
 * Fixed rare crash in LogError(..) caused by invalid flow node self or owner. (contributed by gregorhcs)
 
 # Specific Flow Nodes
+* Added `bUseAsyncSave` option to `UFlowNode_Checkpoint`. This option can be changed by adding an entry to the `DefaultGame.ini`. (based on changelist submitted by j0tt)
+* Fixed `UFlowNode_OnNotifyFromActor` node not using identity tag match type. (contributed by SilentGodot)
+* `UFlowNode_Reroute` now supports Data Pins. Previously, only Exec pins were supported. (contributed by Riot Games: LindyHopperGT)
 * Added `UFlowNode_FormatText` that formats text using input pins and the FText formatting engine. (contributed by Riot Games: LindyHopperGT)
 * Changed the `UFlowNode_Log` to format text (a la `UFlowNode_FormatText`) to generate its logged output string. (contributed by Riot Games: LindyHopperGT)
 * Changed `UFlowNode_Log` to inherit from `UFlowNode_DefineProperties`, so that it can have input properties added on the instance. (contributed by Riot Games: LindyHopperGT)
 * Renamed `UFlowNode_DefineProperties::OutputProperties` to `NamedProperties`, so that it can be used as the super class for `UFlowNode_FormatText`. (contributed by Riot Games: LindyHopperGT)
-* Fixed `UFlowNode_OnNotifyFromActor` node not using identity tag match type. (contributed by SilentGodot)
 * Fixed `UFlowNode_ExecuteComponent` to handle injected components correctly in validation. (contributed by Riot Games: LindyHopperGT)
 * Fixed `UFlowNode_ExecuteComponent` to conform to the new style of pin generation, now using ContextPins (the old method didn't work after a refactor with flow graph node reconstruction). (contributed by Riot Games: LindyHopperGT)
 * Updated `UFlowNode_ExecuteComponent` to allow the component to supply data pin output values. (contributed by Riot Games: LindyHopperGT)
-* Added Reroute node support for Data Pins, only Exec pins were previously supported. (contributed by Riot Games: LindyHopperGT)
 
 ## Data Pins refactor
 Benefits
