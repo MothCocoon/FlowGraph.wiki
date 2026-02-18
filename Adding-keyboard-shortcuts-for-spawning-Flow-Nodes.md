@@ -1,5 +1,5 @@
 1. Create `DefaultEditorPerProjectUserSettings.ini` in your project's Config folder, if you don't have this .ini yet.
-2.  Add this section the .ini
+2.  Add this section to the .ini
 ```
 [FlowSpawnNodes]
 ; Flow
@@ -17,6 +17,6 @@
 ; Comment
 +Node=(Name=Comment Key=C Shift=false Ctrl=false Alt=false)
 ```
-3. Restart the editor. Now you should see assigned shortcut letters in the Palette.
+3. Restart the editor. You should see the assigned shortcut in the Palette.
 
 ![BKCt3pDj9s](https://user-images.githubusercontent.com/5065057/114264581-062ee400-99ec-11eb-9ffc-ba3e6d901b3d.png)
