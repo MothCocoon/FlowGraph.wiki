@@ -1,1 +1,0 @@
-Feature available since version 1.4.
