@@ -1,5 +1,3 @@
-The upcoming release is [version 1.4](https://github.com/MothCocoon/FlowGraph/wiki/Flow-v1.4).
-
 | Unreal Engine | Flow Graph |
 | :-----------: | :--------: |
 | 5.7           | 2.2+       |
