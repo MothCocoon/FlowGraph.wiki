@@ -25,6 +25,7 @@ If you're using Data Pins, please:
 
 # Flow Asset
 * Added `UFlowAsset::GatherNodesConnectedToAllInputs` helper function. (contributed by Riot Games)
+* Fixed the issue with the unwanted multiplication of the Comment node while copy-pasting it.
 * Made `UFlowAsset::IsBoundToWorld()` const. (contributed by gregorhcs)
 * Removed the old way of injecting own Main Menu items into the Flow Asset editor, by using `FExtensibilityManager`. The deprecation message tells the programmer how exactly the code should be updated.
 
