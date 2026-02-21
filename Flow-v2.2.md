@@ -77,8 +77,17 @@ If you're using Data Pins, please:
 * Fixed `UFlowNode_ExecuteComponent` to handle injected components correctly in validation. (contributed by Riot Games: LindyHopperGT)
 * Fixed `UFlowNode_ExecuteComponent` to conform to the new style of pin generation, now using ContextPins (the old method didn't work after a refactor with flow graph node reconstruction). (contributed by Riot Games: LindyHopperGT)
 * Updated `UFlowNode_ExecuteComponent` to allow the component to supply data pin output values. (contributed by Riot Games: LindyHopperGT)
+* Updated FlowNode_Branch: AND/OR selectability and BranchCase support. (contributed by Riot Games: LindyHopperGT)
+    * Branch node can now be configured with AND/OR for the top-level combination rule (default is still AND).
+    * Branch node can now have BranchCase AddOns at its root addon level, these will be evaluated and can trigger prior to evaluating the root predicates (which serve as the "else" case for this sort of configuration).
+    * BranchCase adds a switch/case-like capability where each BranchCase can have its own output exec pin, if that case's predicates pass
+* Switch Case AddOns' names are authorable. (contributed by Riot Games: LindyHopperGT)
+    * If you set the name, it will match the pin 1:1 (unless duplicates).
+    * Default case name (and pin name) is "Case".
+    * Duplicates are disambiguated with numbers appended.
+    * Sets the title to the pin name, so it's easier to match the pin to the case
 
-## Data Pins refactor
+## Data Pins refactor and improvements
 Benefits
 * Arrays are now supported for data pins.
 * Cross-conversion between like-types is supported (eg, int<->float, tag<->tag container, etc.) when connecting pins, including all standard data pin types convertible to strings (primarily for logging and dev).
@@ -118,6 +127,7 @@ Detailed changelog
     * If no assigned FlowAssetParams, the Start node in the subgraph's default values are used (this was pre-existing behavior).
     * Fixed some code in and around sourcing subgraph Start node pin values to allow this sourcing to work properly.
     * Fixed some issues preventing the tooltip inspection for data pins in subgraphs from correctly finding the correct source value.
+* For a reroute node, connecting to a new type with a data pin will change its type and break any incompatible connections to the reroute. Also fixed copy/paste reroute nodes losing their type.
 
 (Contributed by Riot Games: LindyHopperGT)
 
