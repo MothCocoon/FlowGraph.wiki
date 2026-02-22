@@ -1,21 +1,10 @@
 <ul>
 <li>Overview
  <ul>
-  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/FAQ">FAQ</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Getting-Started">Getting Started</a></li>
  </ul>
-<li>Guides
- <ul>
-  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Asset-Search">Asset Search</a></li>
-  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Force-Pin-Activation">Force Pin Activation</a></li>
-  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Generic-Gameplay-Tag-events">Generic Gameplay Tag events</a></li>
-  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Save-Game-support">Save Game support</a></li>
-  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Signal-Modes">Signal Modes</a></li>
- </ul>
-</li>
 <li>Releases
  <ul>
-  <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Flow-v2.2">v2.2 (in works)</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Flow-v2.1">v2.1</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Flow-v2.0">v2.0</a></li>
   <li><a href="https://github.com/MothCocoon/FlowGraph/wiki/Flow-v1.6">v1.6</a></li>
